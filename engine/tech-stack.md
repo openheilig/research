@@ -1,10 +1,8 @@
 # The Linux port's tech stack
 
 **Status:** Solved
-**Purpose:** What the Linux port is actually built on, measured from the binary rather
+**Purpose:** What the Linux port is built on, measured from the binary rather
 than from documentation.
-
-Measured from the binary, not from documentation.
 
 `install/sacred` is a stripped 32-bit i386 ELF with **615 dynamic imports**.
 

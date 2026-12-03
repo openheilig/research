@@ -128,7 +128,7 @@ hash that works on short names and fails on long ones:
   product reaches ~1.1e11. The first character at which this can happen is the
   **fifth**.
 - **The `%` is x86 `idiv`** — C truncated division, so the remainder takes the
-  *dividend's* sign and `v` is genuinely negative between iterations.
+  *dividend's* sign and `v` is negative between iterations.
 - **The mask is applied once at the end**, not per iteration, so a negative
   final `v` comes back as `v + 0x80000000`.
 
