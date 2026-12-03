@@ -365,7 +365,7 @@ with witnesses; do NOT implement the creature branch until observed.~~
 
 **Selected ordinary wildlife closure, 2026-10-10:** LGP `81F4118`/
 `81F4FFA` and Gold ENG/RUS `5658F0`/`565BA0` independently establish
-the genuine base/live-attribute recomposition, source skill-rank gates and
+the base/live-attribute recomposition, source skill-rank gates and
 the nonstandard owned level curve. The creature tail is still a multiplication,
 but its earlier input is recomposed, not an unexplained carried maximum.
 The curve omits lower-breakpoint subtraction and retains its fourth-interval
@@ -857,7 +857,7 @@ reads as *Waffe* and is *Wendigkeit*; `R` reads as *Resistenz* and is
 looking entirely reasonable — and three of the four wrong answers would have
 put a weapon family on the wrong weapon.
 
-`KO` is the one prefix that is genuinely shared: its triple serves
+`KO` is the only shared prefix: its triple serves
 Concentration, Vampirism and Trap Lore, so an earlier reading of "KO =
 Vampirism" from a single call site was wrong twice over — wrong that it was
 one skill, and wrong about which.

@@ -3,10 +3,8 @@
 **Purpose:** One document per retail file format, field by field, with the state of each
 decode stated up front.
 
-What each retail file format is, field by field, with the status of the
-decode stated up front. Read the document before re-deriving anything: most
-questions here are already settled, and several were settled twice because
-nobody looked first.
+Read the document before re-deriving anything: most questions here are
+already settled, and several were settled twice because nobody looked first.
 
 | Document | Format | Status |
 |---|---|---|

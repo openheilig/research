@@ -101,7 +101,7 @@ deterministically instead, because a recorded run has to replay identically.
 Retail has **one life gauge and no mana pool/gauge** (row 1158). The life
 gauge is the red/grey portrait ring (`UI_CHR_HEALTH_01/_02`, gfx 42/43) in a
 separate portrait window. Same-process frames show it drain red to grey while
-the type-1 hero falls from 119/119 to 5/119. `cUI_Taskbar2` genuinely does not
+the type-1 hero falls from 119/119 to 5/119. `cUI_Taskbar2` does not
 reference this art or compute its fraction because it does not own the ring.
 
 The green ten-bead bar under the portrait is **experience**, not health or
@@ -571,7 +571,7 @@ Recorded because the obvious searches are already spent (row 1021).
 The two FILLED skill/spell slots are the last interface elements the port
 draws as empty rings. Their art is **not** in `GUI_MAIN_01`…`06`: matching
 retail's own 63×63 against all six sheets bottoms out at a mean per-channel
-error of 56, where a genuine find scores under 1.0.
+error of 56, where a match scores under 1.0.
 
 It lives one texture per art instead. `texture.pak` carries 440 `GUI_*`
 entries outside `GUI_MAIN_*`, named per art in German across four prefixes —

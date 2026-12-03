@@ -355,7 +355,7 @@ track counts (3420/3420). The two decoders agree on the whole corpus, not
 just the sample; the third decoder the two-reader rule wanted already
 existed.
 
-**The sweep's one actionable find for the port: interpolation modes.**
+**The sweep identified one change for the port: handling interpolation modes.**
 Every ordinary `0xCA5E1204` track declares position and quaternion mode
 **2 (quadratic)** — 255,461 of 255,461; scale-shear modes split
 1:171,384 / 2:82,815 / 0:1,262; 3,013 sampled records carry none. The
@@ -461,8 +461,8 @@ they are distinct node types.
 ## Two apparent defects that are not defects
 
 Both were reported by me from renders and both are refuted by measurement.
-Recorded because the renders are genuinely misleading and a later reader will
-see the same two things.
+Recorded because the renders are misleading and a later reader will see the
+same two things.
 
 **The dwarf is not distorted.** `DWARF.GRN` at the figure viewer's default yaw
 of 270 reads as a formless blob — he is simply very broad seen edge-on; at
@@ -610,7 +610,7 @@ The invariant is exact: across a submesh's groups the indices cover `0..n-1`
 once — measured on 442/868/385 triangles, no gaps, no repeats.
 
 Both are gated by `engine/checks/skin_check.gd` (joins 6 and 7), and the
-interleave gate additionally requires at least one submesh to be non-contiguous,
+interleave gate also requires at least one submesh to be non-contiguous,
 so it cannot be passed by the slice it replaced.
 
 ### Confirmed against retail, at pixel identity
@@ -1128,7 +1128,7 @@ placement. Activation follows matrix/channel content, never the model name.
 Worn meshes use their own binds; sockets, crop bounds and blob shadows consume
 the same full global pose. Ordinary TRS rigs retain the engine path.
 `affine_skin_check` protects the actual wolf's neck/head/clavicle transport;
-GPU probes additionally verify animated matrices and inspect four phases each
+GPU probes also verify animated matrices and inspect four phases each
 of its authored idle, walk and run.
 
 ### Native projection and lighting replace the flat actor approximation
