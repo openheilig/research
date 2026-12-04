@@ -981,6 +981,24 @@ a multiple of 100. It does not clamp overflow to a valid progression range.
 The entry and conversion fixtures exercised separate instruction ranges, not
 the full power-call chain or physical x87 rounding.
 
+### Six-attribute growth and numeric width
+
+For each attribute the original code treats the base word as unsigned,
+multiplies it by `(level - 1)` at 32-bit width, and interprets the wrapped
+product as signed for division by ten. Division truncates toward zero.
+It adds the base and allocation byte, then stores the low 16 bits.
+For base 255 at level 130 the stored result before any allocation is 3544;
+a signed 16-bit intermediate gives 62527 instead. Authored instruction
+fixtures matched the 32-bit model for all six fields, including wraparound
+cases. Those boundary cases do not admit such values to a runtime profile.
+
+A separate stat-scalar fixture found that the original x87 divide keeps its
+reciprocal in a register before multiplication. The tested result differs
+by one binary32 unit between 24-bit and higher x87 precision; the port
+matches the 24-bit case. The applicable control word for the live stat
+constructor was not established, so this is not a basis for an unconditional
+arithmetic change.
+
 ## Equipment references and visual callbacks
 
 Creature equipment slots and an item's visual-effect references are separate
@@ -1068,6 +1086,16 @@ list at `+262` (stride 38), the eight modifier slots at `+36`, and the recovery
 pair at `+0x138`/`+0x13C`.
 
 
+### Recompute from the original inputs
+
+Selected original-instruction fixtures recomputed coefficient-based art
+and spell totals from definitions and ranks, reset the per-row multiplier
+to one, and then applied skill reductions. Repeating that sequence produced
+the same row bytes in the exercised cases; using an already-reduced saved
+total as a fresh input would compound the reduction. Recompute is not a
+universal clamp on remaining time: an unselected spell retained its old
+remaining value even after it exceeded the rebuilt total.
+
 ## The per-frame delta — and this is where the two Regeneration attributes are (row 1046)
 
 Row 1045 left the countdown's `delta` as the whole remaining question. It is in
@@ -1101,6 +1129,17 @@ pause durations clamp to zero. The scheduler reads and clears the previous
 pause delta and shifts queued timestamps only above its roughly 0.01-second
 threshold. The due-time, priority, and pause fixtures exercise selected
 paths; the full locked queue-mutation loop and live cadence were not tested.
+
+Registration initializes the object pointer, removal flag, current and due
+timestamps, and counter without zeroing record padding. The interval is
+unsigned and converted from milliseconds into seconds for the due timestamp.
+The activation setter preserves the low seven priority bits and changes the
+high activation bit before calling the object's callback.
+
+On the exercised creature deactivation path, the callback resets equipment
+and can request re-registration under either of two source guards. The
+fixtures used no model, empty equipment, and no auxiliary attachment; they
+do not establish behavior for populated slots or live visual callbacks.
 
 ### The rates are built, then scaled by the attribute
 
