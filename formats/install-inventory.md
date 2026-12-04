@@ -931,6 +931,22 @@ native sound-effect preferences; an explicit `--nosound` still mutes the
 port. This is a settings interpretation, not a claim about malformed text,
 device output, or audio parity.
 
+### Which keys the Linux Options apply path writes
+
+Source inspection found fourteen keys written by the selected Options
+apply routine: `SFXVOLUME`, `VOICEVOLUME`, `MUSICVOLUME`, `DETAILLEVEL`,
+`PICKUPANIM`, `PICKUPAUTO`, `SOUND`, `SOUNDQUALITY`, `VIOLENCE`,
+`AUTOTRACKENEMY`, `FSAA_FILTER`, `NETWORK_SPEEDSETTINGS`, `AUTOSAVE`, and
+`EXPLOREMAP`. A separate slider callback passes `MINIMAP_ALPHA` to the
+configuration setter. Detail, pickup mode, and sound quality have explicit
+three-way branches; the gore setting is conditional.
+
+This identifies settings in the inspected Linux path, not every platform
+dialog or every configuration key. A key in the installed config or a
+third-party editor does not establish a retail Options control. In
+particular, the port's arbitrary window-resolution picker is not a
+recovered retail control. No retail interaction was run for this finding.
+
 ## Two external tables that check out against our own install, 2026-08-25
 
 Both came out of the VK file set. Neither is first-party; both are verified
