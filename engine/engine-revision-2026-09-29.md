@@ -223,7 +223,7 @@ Prioritized **candidates**, not measured speedup promises:
 5. Profile crowd palette updates, target resizing and unchanged render targets before batching/reuse. Preserve all nine scale/shear terms and native alpha/order semantics.
 6. Use GDExtension only for an isolated measured hot loop that remains expensive after algorithm/cache fixes. No engine rewrite or speculative native migration.
 
-DLSS depth experiments are opt-in, not a stock acceleration result; finding1276 reports unusable nonzero-depth output. Keep them outside fidelity and performance qualification.
+DLSS depth experiments are opt-in, not a stock acceleration result. The [depth experiment](dlss-depth-experiment.md) explains why the tested nonzero-depth path stays outside fidelity and performance qualification.
 
 ## 8. Retail resources, mods and modern engine contract
 
