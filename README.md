@@ -147,6 +147,19 @@ This is one of three repositories:
 - [tools](https://github.com/openheilig/tools) — the analysis and extraction tools, and the Python half
   of every parity gate.
 
+## Where work belongs
+
+Commit authored runtime code and its tests to `engine`, reusable tooling and
+its tests to `tools`, and authored findings to `research`. Start new work
+from the corresponding public `main`; publish reviewed changes through pull
+requests rather than merging private workspace history.
+
+Keep `donotpublish/` local for evidence and scratch data. Do not commit retail
+assets, saves, raw captures, decompiler exports, or credentials. Public notes
+may describe verified findings without embedding the underlying private
+payloads. Before publishing, review the outgoing diff and run the checks for
+the changed behavior.
+
 ## Licence
 
 CC BY-SA 4.0 — see [LICENSE](LICENSE). Covers our prose and tables only; it
