@@ -127,3 +127,26 @@ distinct node types.
 Provenance: every rule here traces to a `CORRECTION` row in
 `log/autoresearch-results.tsv`.
 
+
+## Separate loading from steady gameplay
+
+Start the sample window at the event that matches the question. A window
+that starts during world load measures initial streaming and settling. A
+window that starts after the scene is ready measures steady gameplay only
+if the recorded route actually moves and streams sectors. Report those
+windows separately; a quiet idle scene cannot rule out traversal hitches.
+
+Use the same route, warmup and sampling window for both arms. Record the
+build, rendering backend, actual GPU, display mode, refresh rate and
+whether VSync or a limiter is active. A capped run answers a pacing
+question, not how much uncapped rendering headroom the build has.
+
+Check background load before and after the sample. An empty X11 window
+list does not establish that a Wayland session is idle. Reject comparisons
+when the display mode, device, power state or competing load changed
+enough to affect the result. Check that the input timeline finishes after
+the sample window closes; otherwise the run can quit without exporting it.
+
+Report the sample count, frame-time percentiles and stalls. Label CPU and GPU
+timings separately and omit either if the instrument did not measure it.
+Frame intervals alone cannot attribute a stall to the GPU.
