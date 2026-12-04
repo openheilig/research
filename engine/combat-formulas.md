@@ -959,6 +959,41 @@ offsets. See
 
 
 
+## Nonhero level, permanent ranks, and XP
+
+The original level initializer applies its world and class caps before storing
+the 16-bit level, calculating XP, initializing permanent ranks, and rebuilding
+stats. For nonhero references above 16, it clears all eight permanent rank
+bytes first. Levels 0–2 enable zero slots; 3–6 enable one; 7–20 enable two;
+21–35 enable three; and 36 and above enable eight. Nonzero art IDs in those
+positions receive `floor(working_level / 3)` narrowed to a byte. Empty slots
+do not shift the enabled range. Temporary ranks are separate. The working
+level is unsigned 32-bit and is not always recoverable from the stored word.
+
+The XP helper narrows its argument to unsigned 16-bit and uses the stored
+level when that value is zero. Its initial linear term wraps at 32 bits and
+is then zero-extended. With the inspected executable's coefficients, the
+remaining terms are `150n² + 40n³ + n⁴ + 110 × 1ⁿ`. The observed call
+arguments and accumulation instructions contradict the decompiler's apparent
+discarded power results. The final conversion truncates toward zero to a
+64-bit integer, takes the low 32 bits, and rounds that unsigned value down to
+a multiple of 100. It does not clamp overflow to a valid progression range.
+The entry and conversion fixtures exercised separate instruction ranges, not
+the full power-call chain or physical x87 rounding.
+
+## Equipment references and visual callbacks
+
+Creature equipment slots and an item's visual-effect references are separate
+namespaces. In the tested equipment traversal, the original manager returned
+null for an out-of-range ordinal or an empty slot, and traversal left the
+creature and its references unchanged. This does not establish how a live
+owner should repair a mismatched reference.
+
+The base item callback at vtable offset 52 is a no-op. The constructor-bound
+armor override uses its coordinate-shaped arguments for magic-streak visuals;
+it is not a generic item-position setter. Weapon and arrow callbacks have
+separate implementations and are not covered by that conclusion.
+
 ## Combat-art regeneration — the total is linear, and no attribute enters it (row 1045)
 
 Row 1044 named `sub_820E04C` as the writer of the per-art regeneration total.
@@ -1056,6 +1091,16 @@ time to float32 for the creature callback. The callback caps that argument at
 the original float32 value near 0.3 seconds before the countdown call.
 Selected instruction fixtures establish the conversion and cap, not the
 effective update cadence in a live retail session.
+
+The ordinary scheduler keeps last and due timestamps in float64. Its
+asynchronous queue also tests whether a record is due and whether narrowed
+elapsed time is positive; both queues check removal state, pointer validity,
+and priority. Priority uses the low seven bits, not the high activation bit.
+The pause-start timestamp is a separate float32 field. On resume, negative
+pause durations clamp to zero. The scheduler reads and clears the previous
+pause delta and shifts queued timestamps only above its roughly 0.01-second
+threshold. The due-time, priority, and pause fixtures exercise selected
+paths; the full locked queue-mutation loop and live cadence were not tested.
 
 ### The rates are built, then scaled by the attribute
 
