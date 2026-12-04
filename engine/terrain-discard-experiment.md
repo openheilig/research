@@ -22,6 +22,24 @@ The capture probe tagged each frame with its displayed compositor generation, ch
 
 Ticks 137 and 138 shared a generation within each arm. The two arms were separate runs paired by tick and publication state, not identical GPU workloads. Matching index counts on three rows do not establish identical draw inputs. Three samples were faster and two were slightly slower; no performance gain is established.
 
+## Wayland viewport baseline
+
+Before the RenderDoc captures, two live runs on the same checkout and GPU
+measured whole-viewport GPU time with Godot's render timestamps. X11 failed to
+start, so Godot fell back to Wayland; the FloorCanvas target was 2880×1800,
+not the requested window size. Walking samples start at the first cell change.
+
+| Scenario | Samples per run | FloorCanvas GPU p50 / p95 | Root viewport GPU p50 / p95 | Wall frame p50 / p95 |
+|---|---:|---:|---:|---:|
+| Settled chapel | 120 | 1.03–1.07 / 1.24 ms | 1.74–1.75 / 1.80–1.81 ms | 9.03–10.31 / 10.81–12.67 ms |
+| Chapel walk | 376–377 | 0.99–1.03 / 1.30–1.32 ms | 1.62–1.63 / 1.75 ms | 15.65–15.96 / 20.65–21.11 ms |
+
+Ranges span the two runs. These figures cover the whole FloorCanvas viewport,
+not only terrain draws, and use a different presentation path from the
+XWayland captures. They are not comparable with the per-draw table above. The
+GPU query can also report a frame after the CPU-side generation tag, so it
+can't attribute GPU time to an individual compositor rebuild.
+
 ## Fidelity
 
 A side-by-side synthetic fixture fed both shaders identical input in one process. It produced byte-identical RGBA at 128×96, 256×192 and 384×288, with both masked and unmasked draws and with transparent, fractional and opaque coverage. The inputs included linearly filtered edges, repeated UVs, and drawing over a partially transparent background.

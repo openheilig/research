@@ -1159,6 +1159,14 @@ mana pool never had and Sacred never needed.
 `art[+0x0E]` is the per-art multiplier `sub_82047D4` resets to `1.0f` on every
 recompute — the hook an effect can bend without touching the total.
 
+Elapsed time starts from wall-clock milliseconds. The original compatibility
+wrapper calls `gettimeofday`, forms `1000 × tv_sec + tv_usec / 1000`, and
+subtracts a retained epoch. Its frequency source returns the integer 1000;
+the timer constructors store that value as float32 while also keeping the
+64-bit integer. The timer then publishes counter / frequency as float64
+seconds. A separate fixed-step mode advances in 1/24-second steps. These are
+source paths, not a measurement of which mode or cadence a live session uses.
+
 The ordinary scheduler subtracts float64 timestamps before narrowing elapsed
 time to float32 for the creature callback. The callback caps that argument at
 the original float32 value near 0.3 seconds before the countdown call.
