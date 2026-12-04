@@ -1008,14 +1008,19 @@ for each art whose kind matches:
     clamp remaining to [0, total]
 ```
 
-`delta` arrives from the caller, so the attributes act there. One caller is
-already legible — an item effect of kind 10 grants instant progress of
-`−magnitude × 4000 × k`, negative because it *reduces* the remaining — and a
-flag at `+320` bit 3 / bit 2 multiplies the delta by **0.8** for one art kind,
-which is a buff that regenerates one school 20 % faster.
+One caller is an item effect of kind 10, which supplies
+`−magnitude × 4000 × k`. In ordinary 22-byte rows, this helper applies the
+supplied delta to every matching effective kind, subject to its optional ID
+filter. IDs 1019, 1085, 1086 and 1087 count as kind 1 for this helper.
+Mask `0x08` at block `+320` scales kind 1's delta; mask `0x04` scales kind 2's.
+The helper multiplies by the original float64 `0.8` and narrows to float32.
+It scales the signed delta, not the per-row multiplier or total; this is
+not evidence that a buff universally speeds recovery.
 
-> Still unread: the per-frame delta itself, which is where Mental and Physical
-> Regeneration have to enter. That is now the whole remaining question.
+With a nonzero filter, a row passes when the IDs match or when both have the
+same membership in the union of IDs 1047–1053 and 1030–1037. Two outside IDs
+can therefore pass too. These results come from selected original
+instructions exercised on authored rows, not a live cadence measurement.
 
 ### The art list lives in the combat block
 
@@ -1045,6 +1050,12 @@ mana pool never had and Sacred never needed.
 
 `art[+0x0E]` is the per-art multiplier `sub_82047D4` resets to `1.0f` on every
 recompute — the hook an effect can bend without touching the total.
+
+The ordinary scheduler subtracts float64 timestamps before narrowing elapsed
+time to float32 for the creature callback. The callback caps that argument at
+the original float32 value near 0.3 seconds before the countdown call.
+Selected instruction fixtures establish the conversion and cap, not the
+effective update cadence in a live retail session.
 
 ### The rates are built, then scaled by the attribute
 
