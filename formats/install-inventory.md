@@ -921,6 +921,16 @@ established*. It is not an omission on our side.
 > Only `SOUND3D` is new — every other key it names was already in a config
 > file we hold, which makes the 56 a corroboration and not a discovery.
 
+### `SOUND` is enabled unless its numeric value is zero
+
+The inspected Linux settings reader looks up `SOUND`, not the separate
+`SOUND3D` key. A missing or empty `SOUND` enables audio. For canonical integer
+values it enables audio on any nonzero value, including `2` and `-1`, and
+disables it on `0`. The port uses the same predicate for startup sound and
+native sound-effect preferences; an explicit `--nosound` still mutes the
+port. This is a settings interpretation, not a claim about malformed text,
+device output, or audio parity.
+
 ## Two external tables that check out against our own install, 2026-08-25
 
 Both came out of the VK file set. Neither is first-party; both are verified
