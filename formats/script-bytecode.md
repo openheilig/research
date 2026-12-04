@@ -406,6 +406,14 @@ separately instead of inferring support or refusal from membership in one
 table. Static records do not measure runtime frequency or establish native
 semantics.
 
+Across the 16 installed campaign/class trees, the historical audit found
+nine distinct procedure blobs. Ancaria's eight trees measured 84.8–84.9%
+hook membership and 56.4–56.5% procedure membership. All eight Underworld
+trees measured 82.6% and 50.8%, respectively. These are historical opcode
+table membership rates, not playthrough coverage. Procedure spans can
+overlap; count unique content rather than adding repeated class trees
+when ranking implementation work.
+
 ## Running a quest: what four opcodes buy, and what refusing costs
 
 Choosing a quest to execute was done by measurement. Over all 601 quests in

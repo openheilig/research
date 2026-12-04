@@ -324,6 +324,14 @@ Retail ships no `GFX.PAK`; the 2D sprite archive became `mixed.pak` plus
 `texture.pak`. It is recorded only so that "the count is the `u32` at +4" is
 not treated as a rule of the family.
 
+## Runtime caches are not PAK containers
+
+The audited install's generated `models.tmp` and `texture.tmp` use `MDT` v2
+and `TXL` v1, respectively. Do not send them or exported bitmap files
+through the generic PAK reader. Validate magic before selecting a reader,
+then validate its layout separately: a recognized signature is not proof
+that a record table uses the generic indexed layout.
+
 ## Open
 
 Bink `.bik` (ffmpeg decodes it), Miles `.mss`.
