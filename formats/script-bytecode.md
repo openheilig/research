@@ -390,6 +390,22 @@ no case is skipped by its length field and does nothing. An interpreter that
 implements the head of this distribution and length-skips the rest behaves the
 way the shipped engine behaves on its own unhandled opcodes.
 
+### Static membership is not execution coverage
+
+A historical census framed 13,514 distinct script bodies without a malformed
+span and found 69 opcodes absent from the ordinary implementation table
+across the scanned trees. That is a static inventory, not 69 runtime
+refusals. The port selects reachable records before admitting a hook, and
+host-method and operand checks still apply to reachable records.
+
+The audited port handled control opcodes 58, 59, and 66 in reachability and
+bypassed host dispatch for NOP 62. The sector scheduler explicitly passed
+over 8 and 115. Selected forms of 4, 22, and 23 were handled by the
+declaration importer only within declaration scopes. Count those paths
+separately instead of inferring support or refusal from membership in one
+table. Static records do not measure runtime frequency or establish native
+semantics.
+
 ## Running a quest: what four opcodes buy, and what refusing costs
 
 Choosing a quest to execute was done by measurement. Over all 601 quests in
