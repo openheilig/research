@@ -959,6 +959,35 @@ offsets. See
 
 
 
+## Stat rebuild and max life are separate calls
+
+In the tested original post-clear `CalcResults` path, the stat rebuild
+returned with the authored max-life sentinel (777) unchanged. Calling the
+original life calculation separately then produced 121, matching the port's
+composed result for the same level-two creature. The sentinel mismatch
+compared different stages; it was not evidence of an HP bug.
+
+The post-clear fixture used empty equipment, effect, and art vectors.
+Separate full-entry cases stopped before the external clear call; this
+comparison does not establish behavior for populated vectors or live actors.
+
+## Life calculation: definition class and skill rank
+
+The original life calculation tests the definition's class 1 predicate before
+the ordinary nonhero curve and difficulty adjustment. It skips both operations
+even with an authored nonhero reference; definition class is not current hero
+identity. Selected instruction fixtures returned the same life across all five
+difficulty selectors at each tested level.
+
+For the tested class 3 path, life skill 10 uses the first matching slot and
+saturates permanent plus temporary rank at 255. Rank zero skips the effect.
+With the inspected balance values and positive rank `r`, the curve is
+`4 + 2 × (1 − 1 / (1 + (r − 1) / 50)) × (130 − 4)`, not a curve capped
+at 130. The contribution uses the original float32 percent conversion, adds
+to the already truncated base life, and truncates again before the ordinary
+nonhero difficulty adjustment. These are authored instruction results, not
+claims about live class support.
+
 ## Nonhero level, permanent ranks, and XP
 
 The original level initializer applies its world and class caps before storing
@@ -1095,6 +1124,16 @@ the same row bytes in the exercised cases; using an already-reduced saved
 total as a fresh input would compound the reduction. Recompute is not a
 universal clamp on remaining time: an unselected spell retained its old
 remaining value even after it exceeded the rebuilt total.
+
+In the original starting-skill application, skills 20 and 25 select rows by
+explicit art-ID lists (17 and 67 entries before their terminators), not by
+art kind or a known flag. Every matching row is visited, including duplicate
+rows. The skill rank is the sum of permanent and temporary bytes; unlike
+life skill 10, this path does not saturate the sum at 255. The helper divides
+total by `1 + curve × percent`, floors it at one, and lowers remaining only
+when it exceeds the new total. It does not enter the attack-speed branch.
+This is source and retained-template evidence, not a live equipment or
+effect test.
 
 ## The per-frame delta — and this is where the two Regeneration attributes are (row 1046)
 
