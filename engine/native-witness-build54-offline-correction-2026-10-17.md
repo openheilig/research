@@ -1,0 +1,21 @@
+# Build54 offline source-consumer correction
+
+**Scope:** Verified offline consumer change and retained-source arrival findings; no new native run or source/R0 promotion. The original [native outcome note](native-witness-build54-outcome-2026-10-17.md), its frozen supplement and raw6/7 failure remain immutable.
+
+## Procedural FIFO classification
+
+Main subsequently reviewed all of ordinary dispatcher`0x080e4ac2` (`analysis/decomp/linux1002/chunks/00012.c:1874-2941`), special dispatcher`0x080e7416` (`00012.c:2942-4084`) and selector1 producer`0x08102ffc` (`00013.c:1653-1798`). All three complete measured code ranges are byte-identical between the staged and live binaries. This is bounded source/byte binding, not global native CFG or semantic admission.
+
+Both dispatchers test bits4,8,1,2 before bit0x20. With none of those earlier bits set, the bit0x20 branch interprets word+4 as a selector: selector1 calls`0x08102ffc`, whose two original`0x08053194` calls return at`0x0810374f/0x0810376c`. Neither that branch nor the complete producer performs the static-cache lookup required by the former consumer. “Reference1” in the raw wire record is not an admitted actor/cache identity.
+
+The corrected`RE3/verify_mapping.py` uses that branch predicate and requires the matching original selector1 return and selector value. All existing current-FIFO, owner/phase, exact live CALL bytes, saved-stack, five argument/frame and consumed vertex/GL-input checks still run first. Higher-priority masks, relabelled dynamic/unknown kinds, wrong selectors, forged calls, broken stacks and wrong owners refuse. Real static arrays still require their captured cache record. Other procedural selectors remain unsupported and refuse.
+
+The failing-before regression observed two positive-case errors plus an incorrectly accepted dynamic relabelling. After the correction, all42 scene-consumer tests pass, including nine new behavioral regressions. The actual strict CLI with`--require-source-joins` exits0 on all seven retained build54 samples using consumer SHA256`0f55e4239de8a61d07e64a57aecfd482d997c7fe3b011b2f53e09662376e1630`. It still reports`source_admitted=false`, `route_qualified=false`, `R0_qualified=false`.
+
+Separate post-fix evidence lives in`tmp/milestone-0.0.1-source-closure-20261017/`: `fifo-native-owner-bindings.json`, `actual-kind32-call-stack-fifo.json`, `fifo-regression-before.json`, `scene-regressions-after.json`, `scene-cli-after.json` and `scene-cli-invocation.json`. No capture, original source export, frozen input, consumed card or original6/7 failure report was changed. This removes the offline classification refusal only; the failed encounter arrival, genuine generated equipment and fresh owned restart remain unresolved.
+
+## Offline arrival analysis and pending decision
+
+The complete ordinary-input/poll/steering owners and retained navigation evidence now identify a specific press-phase mismatch, not a complete endpoint cause. At frame2420 double-now572893618.967 minus the native float press stamp572893632 is−13.033 seconds. The source's first-held/release-specific age gate cannot be presumed from the13.4-second relay hold. Its independent periodic sender still retained eight mode1 entries and seven post-goal pairs; all seven exact original pointer/pan/u32 goal calculations were checked. No clock-cause, obstacle/path or FPS/loading explanation is promoted from this alone. Full source and exact live-range bindings are in`arrival-analysis.json` and`arrival-native-owner-bindings.json` under the separate source-closure directory.
+
+The completed`native-encounter-approach-proposal-2026-10-17.md` requests one finite ordinary state-guided final leg: source-clock arming/current press confirmation, confirmed-null ground WORLD, at most one13400ms hold and12 reaims, exact-cell release/settling and current native actor geometry/WORLD confirmation. Requested caps are33 captures/114 requests; all combat/generation/byte/deadline/privacy/source gates stay unchanged. The generation eligibility baseline remains the actual new precombat frame; approach finalizers cannot qualify. It is not implemented or launchable, and its distinct material decision is still outstanding.

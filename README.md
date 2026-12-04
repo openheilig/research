@@ -16,6 +16,29 @@ later implementation does not turn native-parity gaps into completed gates.
 Private workflow proposals, capture payloads and operational ledgers are not
 part of the source update.
 
+## Project status and evidence coverage
+
+The engine is a **playable early alpha**, not a complete Sacred replacement.
+Its strongest end-to-end evidence is a bounded Seraphim opening through
+dialogue/quests, combat, generated loot, equipment and Save/Load/Continue.
+Current inventory, interface and cursor work builds on recovered source
+contracts; broader class/campaign behavior and full retail parity remain open.
+
+This repository records why a statement is trusted, not just whether code exists:
+
+| Evidence | What it establishes | What it does not establish |
+|---|---|---|
+| Format decoding and independent comparisons | The named readers agree on the specified input/data shape | Complete campaign coverage or runtime behavior |
+| Recovered source contracts | Specific field widths, branches, ownership and rules, with stated limits | A complete native implementation or a matched runtime observation |
+| Played routes and rendered checks | The stated interaction/state or framebuffer result in its recorded scope | Whole-game gameplay, timing, audio or pixel parity |
+
+Priority gaps are broader creature/class and campaign-script behavior; remaining
+art, item, trade and mount rules; and matched-state presentation/audio comparisons.
+The [engine priorities](https://github.com/openheilig/engine#next-priorities)
+own the product build order. Research and test totals are not completion percentages.
+Consult [open questions](open-questions.md) and the
+[findings ledger](log/autoresearch-results.tsv) for specific unresolved claims.
+
 ## Start here — and what state each answer is in
 
 | I want… | Read | Status |
