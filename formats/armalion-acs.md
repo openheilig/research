@@ -98,17 +98,18 @@ same table as [armalion-script-api.tsv](../builds/armalion-script-api.tsv).
 | `ff 39 7f 02` | 57 | `trigger_setState(127, 2)` |
 | `ff 39 87 01` | 57 | `trigger_setState(135, 1)` |
 
-**`33 0 0 0 <cond> <target>` is a six-word branch.** `target` is a word index
-into the same function; the function's own length means "jump to the end", and
-no target in the container points outside its function. `cond` is **16 to jump
-when the test was false** — a plain `if (x)` — and **17 to jump when it was
-true** — `if (!x)`. Nothing else appears. The twin functions `spTrigger20` and
-`spTrigger21`, whose sources differ only in two constants, isolate it exactly:
+**The common six-word shape is two instructions:** `33 0 0 0` computes
+`r0 = (r0 & r0) != 0`; a separate `16/17 <target>` jumps on false/true.
+`33` takes an operand-mode word followed by a register and a register
+(`mode == 0`) or immediate. `target` is a word index into the same
+function; its length means jump to the end. The twin functions
+`spTrigger20` and `spTrigger21` differ only in their state mask and speech id:
 
 ```
   0  ff 3b            CALL 59 trigger_chkState
   2  134  1 / 2       its arguments
-  4  33 0 0 0 17 17   if (!…) -> jump-if-true to word 17 = end of function
+  4  33 0 0 0          boolean AND of r0 with itself
+  8  17 17            jump-if-true to word 17 = end of function
  10  ff 3f            CALL 63 playSpeechResource
  12  1098 / 1099      its argument
  13  ff 39            CALL 57 trigger_setState
@@ -121,8 +122,10 @@ now checkable at all. The field is the smallest multiple of 4 **strictly
 greater than length+1**, so there is always at least one NUL and always a
 partial or whole zero word at the end; that holds for all 118 inline strings.
 
-What `33`'s three zero operands select, and what `asm rsp`, `mov` and `movi`
-assemble to, are still undecoded.
+September `004CD2D0` handles `asm rsp`, `mov` and `movi` as opcodes 3,
+`0x40` and `0x41`. Opcode 3 puts the next RPC in register-argument mode
+and is consumed by that call. December `004F1CF0` implements it with a
+bitmask and also has opcode 6 to select individual register arguments.
 
 ## The check
 
@@ -195,21 +198,16 @@ name one of them.
 
 ## Open
 
-- **The argument encoding, narrowed but not closed.** When a string is the
-  call's **first** argument it is hoisted to the end and an extra word is
-  emitted first whose value is the **total argument count**: 30 calls fit,
-  e.g. `item_createOnPatch ("TYPE_FX_MAGICMARKER",4022,6173,0)` is
-  `ff 26 | 4 | 4022 6173 0 | "TYPE_FX_MAGICMARKER"`, and
-  `playSfx ("Baum2.mp3",1,0)` is `ff 3d | 3 | 1 0 | "Baum2.mp3"`. When the
-  string is **already last** there is still one extra word, but its value is
-  not the argument count and not a constant — `creature_setDialog (0, "…")`
-  emits `0 0`, while `creature_onDeath (0, "onDeathSkeleton01")` emits `0 1`.
-  Every string-last call in this container has all-zero scalar arguments
-  except that one, so there is not enough variation here to decide what the
-  word is. `creature_isItemEquiped (1,"OFFIZIERSRÜSTUNG")` in `script04.txt`
-  would discriminate, but its string is not present in `SCRIPT.PAK`.
-- The VM's own opcodes other than the branch: `33`'s three zero operands, and
-  what `asm rsp`, `mov` and `movi` assemble to.
+- **Inline strings.** For example, `playSfx ("Baum2.mp3",1,0)` uses
+  `ff 3d | 3 | 1 0 | "Baum2.mp3"`. A string operand is an offset in
+  words from its own slot, so the value is 1 when the string is the last
+  argument. Register mode changes numeric arguments, but the string
+  still resolves from its bytecode operand.
+- **RPC effects and mount scope.** Both primary archives now frame every
+  function in the Godot reader (September 59, December 18). The
+  build-specific ABI and consumer state still need execution tests.
+  December `SCRIPTS/SCRIPT.PAK` has no `init`; the loader's missing-name
+  lookup selects `invalid_function` (ID 0), not the separate `#026` archive.
 
 ---
 Provenance: `tools/formats/armascript.py`, whose ratchets fail below 58
