@@ -120,6 +120,12 @@ unknown creature ID 707. These are static candidates, not accepted
 invocations. Static placements, sector fills, dynamic variables, and
 chest, reward, shop, and drop producers were not enumerated by that pass.
 
+The two unresolved Underworld records use operand tags `0x01` and `0x1f`,
+not the ordinary literal-creature tag `0x02`. Their three-byte value `1000`
+is not evidence of a creature ID. Candidate `707` is a separate case: no
+creature definition is keyed to that value. Keep those cases unresolved
+rather than counting a new creature or substituting another definition.
+
 ## Open
 
 **HP is not in this file, and neither are the attack and defence ratings** the
