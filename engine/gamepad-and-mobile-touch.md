@@ -62,3 +62,15 @@ For Android later: left-thumb movement and direct world taps, separate simultane
 **Physical first:** enter the opening tutorial, steer and stop, confirm a dialogue, open the starting chest, collect its drops and use the exact healing bottle. Exercise attack and art independently. Hold the stick through a modal, focus loss, or disconnection; no stale movement resumes and a release cannot cancel an issued interaction. Switch between pad and mouse without a pointer warp. Run a Godot event-driven check and distinguish synthetic input from a real-device playthrough.
 
 **Later Android touch pass:** repeat the route with touch only, including simultaneous movement and casting, interrupted touches and background/resume. Test a handset with a cutout and an Android handheld with built-in controls. Follow [Android's controller test checklist](https://developer.android.com/games/sdk/game-controller/testing_controller) for wired/wireless pads, trigger duplication and drift. Desktop success is insufficient: Godot 4.7's desktop controller backend uses SDL3, while Android uses a different backend.
+
+## Android emulator preview — rendering smoke only
+
+Separate preview runs reported different Vulkan devices. One used the host
+GPU; a SwiftShader run reported Vulkan presentation errors; a later
+SwiftShader run logged sector initialization. The later log establishes that
+world setup reached that point, not that frames presented reliably. These
+were separate runs, not a controlled comparison of rendering backends.
+
+Record the actual Vulkan device and verify visible presentation separately
+from world initialization. Emulator startup does not establish handset
+compatibility, touch acceptance, or performance.
