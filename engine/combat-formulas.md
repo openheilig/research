@@ -988,6 +988,12 @@ to the already truncated base life, and truncates again before the ordinary
 nonhero difficulty adjustment. These are authored instruction results, not
 claims about live class support.
 
+The boss/champion life factor also depends on definition identity. The
+original life routine triples the selected factor for types 137 and 701
+before truncation. Type 137 is class 2, but the exception is keyed by type,
+not by class; class 10 and type 53 take separate source branches. Ordinary
+class 2 arithmetic alone is not sufficient to admit every class 2 profile.
+
 ## Nonhero level, permanent ranks, and XP
 
 The original level initializer applies its world and class caps before storing
@@ -1179,6 +1185,14 @@ On the exercised creature deactivation path, the callback resets equipment
 and can request re-registration under either of two source guards. The
 fixtures used no model, empty equipment, and no auxiliary attachment; they
 do not establish behavior for populated slots or live visual callbacks.
+
+Ordinary countdown is not the shared charge helper described above. It
+enters arithmetic only for positive remaining time, so a negative value
+can survive unchanged. It uses the mental rate for stored kind 1 or ID
+1019, but does not apply the charge helper's additional ID overrides or its
+flag-dependent `0.8` factor. Selected instruction fixtures produced the same
+countdown with either charge flag set; the positive-entry result is stored
+as float32 and clamped to the row's total and zero.
 
 ### The rates are built, then scaled by the attribute
 
