@@ -1,6 +1,8 @@
 # Terrain exact-zero discard experiment
 
-**Decision: keep the current blended shader.** The controlled fixture matched byte for byte, but the live captures did not establish equivalent output or a repeatable speedup. This is post-milestone research, not a 0.0.1 requirement.
+**Decision: keep the current blended shader.** Exact-zero discard preserved
+the output of four matched Vulkan replays but did not show a repeatable
+timing improvement. This is post-milestone research, not a 0.0.1 requirement.
 
 ## Setup
 
@@ -24,4 +26,29 @@ Ticks 137 and 138 shared a generation within each arm. The two arms were separat
 
 A side-by-side synthetic fixture fed both shaders identical input in one process. It produced byte-identical RGBA at 128×96, 256×192 and 384×288, with both masked and unmasked draws and with transparent, fractional and opaque coverage. The inputs included linearly filtered edges, repeated UVs, and drawing over a partially transparent background.
 
-The live FloorCanvas and presented captures were not byte-identical. The live scene state was not locked across arms, so those differences cannot be attributed to discard, and the synthetic fixture does not establish live fidelity. A follow-up should hold the draw inputs and frame state fixed, then require exact compositor and presented output before testing for a repeatable timing improvement.
+The initial live FloorCanvas and presented captures were not byte-identical.
+Those runs did not lock scene state across arms, so the differences cannot
+be attributed to discard. The matched replay below controls that variable.
+
+## Follow-up: identical draw inputs and frame state
+
+RenderDoc replayed the same four baseline Vulkan captures on the Radeon 890M
+with only the terrain fragment shader replaced. Within each capture, both
+arms used the same recorded commands, geometry, textures, and compositor
+generation. The replay verified that the replacement contained discard and
+the original did not. Each arm had six recorded timing samples per capture,
+with alternating arm order and a warmup counter read before each sample.
+
+| Capture tick | Generation state | Baseline median | Discard median |
+|---|---|---:|---:|
+| 60 | Settled | 1.049 ms | 1.057 ms |
+| 136 | Published | 0.817 ms | 0.819 ms |
+| 137 | Published | 0.800 ms | 0.808 ms |
+| 138 | Retained | 0.770 ms | 0.769 ms |
+
+FloorCanvas RGBA and presented-image hashes matched between arms for all four
+captures and matched again after removing the replacement. This establishes
+equivalence for these recorded frames on this backend, not for untested
+scenes or devices. The summed terrain-draw GPU durations did not show a
+repeatable improvement. They do not measure CPU rebuilds or end-to-end frame
+time. Keep discard out of the production renderer on this evidence.
