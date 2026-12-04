@@ -263,6 +263,25 @@ Asset-free release is technically distinct from distributing the game. Existing 
 
 **Modern:** the same rules core with optional high-DPI/responsive presentation, independent UI/world scaling, rebindable controls/controller navigation, subtitles/history, non-color-only information, reduced flash/motion, accessible semantic menus, safe saves, bounded streaming, explicit mod profiles and reproducible asset-free distribution. Modern options must not silently alter strict reference gameplay. Do not postpone safe saves or content identity until after mods depend on them.
 
+### Presentation: preserve the anchor, extend only the surroundings
+
+A historical interior-swap check reproduced a roof disappearing far from
+the player: the port matched an active tent by model family alone and hid
+exteriors of other instances in that family. The arena regression bound
+the swap to the owning region and toggled three local render runs and zero
+remote runs. Some pieces overhung their footprint by one or two cells, and
+adjacent tent rectangles overlapped, so containment alone was also
+ambiguous. This describes the historical regression, not a recommendation
+to restore its nearest-region fallback in the current engine.
+
+The widescreen menu prototype tested a different kind of isolation: keep
+the centered 4:3 title and selector composition and hitboxes, and extend
+only the side scenery out to 16:9. The added scenery was authored, not
+recovered retail art; beyond 16:9 the prototype retained outer gutters.
+Treat that as a layout decision, not a retail-parity claim. Check both
+campaign selectors and both art themes at 4:3, 16:9, and ultrawide before
+changing the default presentation.
+
 ## 10. Reference hierarchy and acceptance coverage
 
 Proposal: Windows Gold2.28ENG is the canonical shipping-behavior reference; RUS corroborates localization/source lineage; precisely identified patched LGP1.0.02 is the instrumentable runtime/GL reference. Where they differ, record the difference and choose an explicit compatibility profile rather than invent an average. Armalion/demo provide leads, not authority over shipping Gold. Existing Linux shim/VRAM patches and Windows dgVoodoo/RDP wrappers belong in every capture manifest.
