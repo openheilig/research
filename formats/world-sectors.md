@@ -261,10 +261,12 @@ directly comparable (above). The **sector data is not**. `Sectors.key` is
 cell layout differs: the tile id sits at `+0x04`, not `+0x00`, with a flag
 word at `+0x00`. That is exactly what the version bump predicts.
 
-For anyone who does want to read it: 1,201 sectors, the block offset is the
-`u32` at directory-record `+92`, blocks are 131,360 bytes = a 288-byte prefix
-followed by 4,096 × 32-byte cells, and the cells are stored **uncompressed** —
-retail's zlib came later.
+The `u32` at key-record `+92` points directly at the first uncompressed
+32-byte cell. The first file offset is 288; this is not a per-sector
+header. September `00489440` and December `004B1440` add the key offset to
+the WLD mapping; September `0048C950` reads from that pointer plus 32
+times the row-major cell ordinal (`004679A0`). A sector needs 131,072
+bytes of patch data, independently of any following substate tables.
 
 The v4 cell is retail's record **shifted by exactly one word**, with an extra
 flag word in front. Three of the four fields are pinned independently, each by
