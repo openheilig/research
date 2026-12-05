@@ -34,13 +34,15 @@ This repository records why a claim is trusted, not just whether code exists:
 Priority gaps include creature/class and campaign-script breadth; remaining art,
 item, trade and mount rules; and matched-state presentation/audio comparisons.
 The [engine priorities](https://github.com/openheilig/engine#next-priorities)
-own product build order. The engine README separately labels
-[unpublished local work](https://github.com/openheilig/engine#unpublished-local-development);
-do not assume it is already present in the public source snapshot.
+describe the next playable handoffs. The December 5 engine snapshot documents
+ordinary Ancaria play to Quest 44 and Underworld play to the Quest 32 cold save,
+with mounted coverage of later Underworld transitions.
 
 Consult [open questions](open-questions.md) and the
 [findings ledger](log/autoresearch-results.tsv) for specific unresolved claims.
-Research and test totals are not completion percentages.
+Findings 1682 and 1683 document the preserved legacy ledger exceptions. The
+paired [log checker](https://github.com/openheilig/tools/blob/main/parity/log_check.py)
+checks the original records and validates new entries against the current format.
 
 ## Start here — and what state each answer is in
 
@@ -82,9 +84,9 @@ open-questions.md   every open item from every document, in one list
 
 ## The shape of a document
 
-Every document in this repository, and every `README` in
-[tools](https://github.com/openheilig/tools), opens and closes the same way, so its state is readable
-without reading its body:
+For a new research note or a [tools](https://github.com/openheilig/tools)
+directory `README`, use this format when it fits. Historical reports, generated
+tables and dated experiments retain their own structure:
 
 ```markdown
 # <subject>
@@ -126,9 +128,8 @@ settled, or already dead.
 
 ## How to read the distilled documents
 
-These are distilled from a much larger body of dated working notes that is
-not published. Each document states what is true now. Where a claim was later
-corrected, the correction follows as a blockquote:
+These notes draw on a larger private record. Read a measurement with its
+original build, inputs and date. Later corrections may appear as blockquotes:
 
 > **Earlier belief.** Why it was wrong, and what measurement refuted it.
 

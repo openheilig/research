@@ -15,9 +15,9 @@ what its rules actually compute.
 | [granny-runtime-oracle.md](granny-runtime-oracle.md) | The attempt to check our `.GRN` decode against RAD's own converter, and the null dereference that ended it. A negative result with a control. |
 | [decompilation-corpus.md](decompilation-corpus.md) | The machine-readable corpus: every retail build (LGP Linux, Gold 2.28 eng+rus, USA demo, three Armalion builds, sacredserver) fully decompiled under `analysis/decomp/` — 74,592 functions, identity joins, vftable layouts, and the cross-binary class matrix. |
 
-`combat-formulas.md` is also where the project's most interesting negative
-result lives: a clamp that exists in the code and is absent from retail
-behaviour.
+`combat-formulas.md` now covers damage, life, progression and art recovery as
+well as the to-hit calculation. The clamp in that calculation is a useful
+negative control: its presence in a function did not prove retail used it.
 
 ## Related
 

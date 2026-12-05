@@ -3,7 +3,7 @@
 **Purpose:** The append-only findings log: what was asked, what was measured, what the
 verdict was.
 
-`autoresearch-results.tsv`, 800+ rows, append-only. One row per investigated
+`autoresearch-results.tsv` is append-only. One row per investigated
 question: what was asked, what was measured, what the verdict was — including
 the refutations, which are kept deliberately.
 
