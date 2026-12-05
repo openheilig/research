@@ -312,7 +312,7 @@ Whether they are ever written, read from a savegame, or are dead paths like
 `capture\world_spawn` (row 1074) is open.
 
 The same region names a fixup pass over the symbol table that
-[`vectoren.bin`](#vectoren-bin) holds:
+[`vectoren.bin`](#vectorenbin) holds:
 
     Funks Vector Korrektur (%d Durchlaeufe)
     - Changes in Funks [%d]   - Overwrites in Funks [%d]   - New members in Funks [%d]
