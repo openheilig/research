@@ -62,6 +62,7 @@ checks the original records and validates new entries against the current format
 | what the Linux port is built on | [engine/tech-stack.md](engine/tech-stack.md) | Solved |
 | whether RAD's own runtime can check our `.GRN` decode | [engine/granny-runtime-oracle.md](engine/granny-runtime-oracle.md) | Blocked |
 | which binary to open | [builds/build-survey.md](builds/build-survey.md) | Solved |
+| **how far decompilation has come** | [progress.md](progress.md) | Living dashboard, regenerated from the binary |
 | how to name a function | [method/naming-oracle.md](method/naming-oracle.md) | Standing |
 | which instrument to reach for | [method/instruments.md](method/instruments.md) | Standing |
 | **how not to fool yourself** | [method/discipline.md](method/discipline.md) | Standing |
