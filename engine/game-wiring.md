@@ -10,6 +10,11 @@ Provenance: the new-game trace through `install/sacred` (findings log rows
 were added from rows 1036–1051; the gap list is row 1052. Function addresses are
 virtual (`vaddr = 0x08048000 + file_offset`).
 
+For the December 19 candidate, follow [development status](../../engine/docs/development-status.md).
+The [Quest 32 trace](../formats/script-bytecode.md#underworld-quest-32)
+separates named script calls from operand admission and committed effects.
+The older MVP gaps below describe the cited measurements, not today's queue.
+
 ---
 
 ## The chain, in retail's order
@@ -68,7 +73,7 @@ reached through the name hash at `sub_80ACC3E`.
 
 ---
 
-## Link by link, against this port
+## Link by link, against the historical port
 
 | # | Link | Retail's file | Ours | Gate |
 |---|---|---|---|---|
@@ -131,7 +136,7 @@ a research gap — so this list no longer describes what is left.
 | 6 | The AT/PA base | **Closed.** `0.5·(STR+DEX)` and `0.2·STR + 0.8·DEX`. The MVP fight is 31%, entirely derived. |
 | 7 | Clip selection | **Closed.** The action is readable from the clip name even though the character is not; all five buildable bodies now play their IDLE instead of whatever scored highest. |
 
-### The current gap list (row 1052)
+### Historical gap list (row 1052)
 
 Ranked by effort, then by how much each unblocks. Each row cites what shows the
 gap is real, because the previous list stayed on this page for four days after

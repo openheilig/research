@@ -1,6 +1,6 @@
 # Seraphim native opening route — 0.0.1 oracle
 
-**Status:** Historical native route observations retained, not a currently admitted R0 reference. Required RE2–RE4 equipment/current-scene/owned Save/fresh continuity and a separate corrected R0 remain open under the current release plan; engine, full-frame/audio and resource-performance qualification are also incomplete.
+**Status:** Historical native route observations, not an admitted R0 reference. Equipment, current-scene and fresh-save continuity, corrected R0, full-frame/audio and performance qualification remain open. The [whole-game plan](../../engine/docs/full-reimplementation-plan.md) uses the opening as regression evidence; W7's mounted Underworld work does not close these gates.
 **Purpose:** Freeze the native causality and identity used by the bounded 0.0.1 Seraphim route without substituting the port's quest-74 demonstration.
 
 ## Evidence boundary

@@ -3,13 +3,20 @@
 **Purpose:** The append-only findings log: what was asked, what was measured, what the
 verdict was.
 
-`autoresearch-results.tsv`, 800+ rows, append-only. One row per investigated
+`autoresearch-results.tsv` is append-only. One row per investigated
 question: what was asked, what was measured, what the verdict was — including
 the refutations, which are kept deliberately.
 
 **If you are about to test a hypothesis, grep this first.** It may already be
 settled, or already dead. The log stands in for the git history of an analysis
 workspace that is not published.
+
+**Worktree boundary · 2026-12-19.** Rows 1712–1714 retain the sibling's
+December 4 movement retrospectives. Row 1715 records this candidate's
+[Quest 32 refusal](../formats/script-bytecode.md#underworld-quest-32).
+Row 1716 records the later integrated 4.8 result, not a reclassification of 1715.
+The two histories are not interchangeable. Never overwrite an earlier row
+to make the worktrees match.
 
 ## Writing a row
 

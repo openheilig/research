@@ -8,15 +8,23 @@ in this repository — no extracted assets, no decompiler output, no symbol
 tables, no memory dumps. Those stay in a private workspace by design, and the
 `.gitignore` is an allowlist so they cannot arrive by accident.
 
-Public development research, not a claim of a finished game. Current engine
-behavior is recorded in the
-[engine development status](https://github.com/openheilig/engine/blob/main/docs/development-status.md).
+This is the private research worktree. Follow the [candidate status](../engine/docs/development-status.md)
+for this engine and the [public development status](https://github.com/openheilig/engine/blob/main/docs/development-status.md)
+for the separate source snapshot.
 The September29 audit and older milestone documents are historical evidence;
 later implementation does not turn native-parity gaps into completed gates.
 Private workflow proposals, capture payloads and operational ledgers are not
 part of the source update.
 
 ## Project status and evidence coverage
+
+**December 19, 2026:** [Quest 32](formats/script-bytecode.md#underworld-quest-32)
+now passes in the integrated 4.8 mounted fixture through the Quest 37 reload.
+The former death-twelve refusal belongs to the pre-merge candidate. The
+[native corpus](engine/decompilation-corpus.md) now
+indexes the mount helpers individually. Neither result changes the dated
+[identity census](engine/decompilation-coverage.md). The [RE dashboard](../../../../research/progress.md)
+and its generator live in the top-level checkouts, not this worktree.
 
 The engine is a **playable early alpha**, not a complete Sacred replacement.
 Its strongest end-to-end evidence is a bounded Seraphim opening through
@@ -34,8 +42,9 @@ This repository records why a statement is trusted, not just whether code exists
 
 Priority gaps are broader creature/class and campaign-script behavior; remaining
 art, item, trade and mount rules; and matched-state presentation/audio comparisons.
-The [engine priorities](https://github.com/openheilig/engine#next-priorities)
-own the product build order. Research and test totals are not completion percentages.
+For the private candidate, use the [engine work queue](../engine/docs/full-reimplementation-work-queue.json).
+The [public engine priorities](https://github.com/openheilig/engine#next-priorities)
+describe that checkout. A retained private result is not automatically a public pass.
 Consult [open questions](open-questions.md) and the
 [findings ledger](log/autoresearch-results.tsv) for specific unresolved claims.
 
@@ -140,7 +149,7 @@ Anything not stated is not claimed. Open questions are marked as open.
 This is one of three repositories:
 
 - [engine](https://github.com/openheilig/engine) — the reimplementation: an open Sacred Gold engine on
-  Godot 4.7 that reads your own retail install.
+  Godot that reads your own retail install. Use the private 4.8 integration branch for development.
 - [tools](https://github.com/openheilig/tools) — the analysis and extraction tools, and the Python half
   of every parity gate.
 

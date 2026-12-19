@@ -9,10 +9,11 @@ what its rules actually compute.
 | Document | What |
 |---|---|
 | [tech-stack.md](tech-stack.md) | What the Linux port is made of, measured from the binary rather than from documentation — 615 dynamic imports, what LGP swapped in for the Windows middleware, and the class information that survived stripping. |
-| [combat-formulas.md](combat-formulas.md) | One formula recovered end to end and confirmed in two binaries. Offered as the worked example of what the method yields, not as a combat model — the rest of the system is not decoded. |
+| [combat-formulas.md](combat-formulas.md) | Prerelease and Linux retail hit rules, ratings, damage, life, XP and regeneration. Resistance and elemental samples remain open. |
 | [decompilation-coverage.md](decompilation-coverage.md) | How much of the retail binary has a recovered identity (17.6% of callables), which recovery routes are exhausted and which are open, and what a name must survive to count. |
 | [granny-runtime-oracle.md](granny-runtime-oracle.md) | The attempt to check our `.GRN` decode against RAD's own converter, and the null dereference that ended it. A negative result with a control. |
-| [decompilation-corpus.md](decompilation-corpus.md) | The machine-readable corpus: every retail build (LGP Linux, Gold 2.28 eng+rus, USA demo, three Armalion builds, sacredserver) fully decompiled under `analysis/decomp/` — 74,592 functions, identity joins, vftable layouts, and the cross-binary class matrix. |
+| [decompilation-corpus.md](decompilation-corpus.md) | Eight builds, 74,592 original owners, 1,044 null bodies and 38 warnings. Later supplements and effective source are separate from the original audit. |
+| [Underworld Quest 32](../formats/script-bytecode.md#underworld-quest-32) | What the Dwarf tree declares, which native owners interpret it and where the mounted fixture stops. |
 
 `combat-formulas.md` is also where the project's most interesting negative
 result lives: a clamp that exists in the code and is absent from retail

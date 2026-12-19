@@ -20,6 +20,18 @@ manifest/header/summary joins, availability, warnings and a targeted repair
 queue. `decompile_dump.py` now rejects null/empty returns and records truthful
 statuses/exit codes. Original corpora are preserved, not rewritten as green.
 
+## Private index · 2026-12-19
+
+`native.sqlite` preserves all eight original manifests, 1,082 annotations
+and 174,744 lexical edges. Its **35 variants beyond the originals** are 22
+recovery supplements (including three truncated demo records), eight
+December 17 dispatch/group/NPCstate notes and five December 19 mount-related
+notes. The latter index the resource operand, relation 1384 reader and
+writer, level writer and NPCstate branch. The branch has two dated notes
+for one owner. None of the notes replaces original pseudocode or establishes
+a live identity. See the [complete rebuild inputs](../../engine/docs/workflow.md#canonical-native-reference-source)
+and the [script evidence](../formats/script-bytecode.md#underworld-quest-32).
+
 ## The builds
 
 | label | binary | role | funcs | historical header-ok | vftables (slots) | structurally best-named |
@@ -60,8 +72,11 @@ supplement; the new navigation index classifies19 as unwarned and3 truncated.
 Original exports/ledgers remain unchanged. These labels are not semantics.
 All original manifest/header joins still pass. Legacy summaries remain
 hash-unbound; current input hashes do not establish historical export provenance.
-The 11 patch-series builds are **not** dumped: UPX-packed with a tampered
-packer and closed as provenance-only (RESEARCH §16).
+The 11 earlier patch distributions (10 distinct clients) are **not** dumped.
+The old UPX identification based on section names is superseded. The clients
+carry VOB ProtectCD/DVD signatures and wrapper builds 1042, 1046, 1050 or
+1118. `win_patch_coverage` records the build stamp and client hash separately
+from companion server evidence. This does not identify an inner compressor.
 
 ## What is on disk
 

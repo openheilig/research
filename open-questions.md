@@ -8,6 +8,13 @@ Each entry is the `## Open` section of the document it names — that document
 is the authority, this is the index. If you close one, close it there and
 strike it here.
 
+### Underworld Dwarf — 2026-12-19
+
+The [decoded chain](formats/script-bytecode.md#underworld-quest-32) now
+passes the integrated fixture, including the reciprocal bind, Percy handoff
+and victory reload. The exact native level adjustments and ordinary route
+through the pirate camp remain open. See the [W7 queue](../engine/docs/full-reimplementation-work-queue.json).
+
 ### Native Seraphim route — 2026-10-06
 
 [The bounded native route](engine/seraphim-native-route.md) now establishes

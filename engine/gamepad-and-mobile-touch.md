@@ -1,6 +1,6 @@
 # Gamepad and Android touch controls for OpenHeilig
 
-**Implementation order: physical gamepad first; Android touch later.** No virtual sticks, on-screen buttons, controller glyphs or new HUD surfaces in the first pass. These layouts are references and port design choices, not claims about retail Sacred Gold.
+**Design reference, not a support matrix.** The original proposal put physical gamepad before Android touch. See the [candidate controls](../../engine/README.md#running-it) and [physical Android gates](../../engine/docs/full-reimplementation-plan.md) for implemented input and required device checks. These layouts do not establish retail behaviour or phone qualification.
 
 ## Evidence worth reusing
 

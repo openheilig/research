@@ -15,6 +15,13 @@ the numbers can be re-derived rather than believed.
 > retain their own dated definitions; the current private reference index adds
 > deterministic build/address/source lookup without changing qualification.
 
+**December 19 reconciliation.** The [supplements](decompilation-corpus.md#private-index--2026-12-19)
+describe existing owners, not new call targets. The original 2,413/13,716
+identity result and zero behavioural confirmations remain the dated baseline.
+The [dashboard](../../../../../research/progress.md) checks the installed image's
+frame, vtable and assert-string measurements, not the whole callable union.
+Its installed-image digest is not the staged `linux1002` index key.
+
 ## Coverage
 
 | | Count |

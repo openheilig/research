@@ -312,7 +312,7 @@ Whether they are ever written, read from a savegame, or are dead paths like
 `capture\world_spawn` (row 1074) is open.
 
 The same region names a fixup pass over the symbol table that
-[`vectoren.bin`](#vectoren-bin) holds:
+[`vectoren.bin`](#vectorenbin) holds:
 
     Funks Vector Korrektur (%d Durchlaeufe)
     - Changes in Funks [%d]   - Overwrites in Funks [%d]   - New members in Funks [%d]
@@ -819,6 +819,28 @@ without callback replay, and checks malformed arithmetic and the unselected
 completion arm refuse without mutation. The presentation regression checks
 mode0's exact independent subtype and shared queue. Checks are authored here;
 their runtime verdict belongs to the integration run, not this source recovery.
+
+## Underworld Quest 32
+
+**December 19, 2026 · Dwarf tree only.** `od_3201` starts with
+`GroupDead(3201)` at 74484. While a member lives, the callback prunes the
+dead and stops before the completion records. The two opcode-22 calls
+at 74493 and 57827 lead through `enable_uw_nq_pirate_region` to
+`Piraten_Pferdehaendler`. Do not identify a refused opcode by number alone:
+
+| FunkCode offset | Opcode 3 operation |
+|---|---|
+| 57769 | Bind horse 19598 to trader 19597 with tags 99 and 31 (value 40, not the 1000 stable sentinel). |
+| 74549 | Rebind Percy 17816 by dialogue name (tag 9). |
+
+Side-quest setup also runs in this chain. The pre-merge 4.7.2 fixture
+refused opcode 3 on death twelve without identifying the failing offset.
+The integrated 4.8 check now verifies the reciprocal link, level 40, Percy
+rebind and reload. Victory enables `eq_32`; the reply, not the death alone,
+ends Quest 32. See
+[record map and receipts](../../../glyph-quest25-probe/boundary-findings.md)
+and [owner supplements](../engine/decompilation-corpus.md). Decode and
+runtime execution remain distinct.
 
 ## Open
 
