@@ -4,8 +4,9 @@
 **Purpose:** How a `.GRN` is laid out -- meshes, skeletons, per-bone animation
 -- and which parts of it the engine consumes.
 
-3413 of 3421 kind-65 entries decode under the current reader; row 1159 shows
-only **two** are genuine decoder gaps, while six are correct refusals.
+The 2026-09-07 census (finding 1235) decoded 3,415 of 3,421 kind-65 entries,
+with six refusals. This supersedes the earlier 3,413 count. Entry decoding
+does not establish that a body can play a given clip or match a native pose.
 
 The entries live inside `models.pak` (4993 of them). Two independent walkers
 exist and agree — `tools/formats/grn_tagwalk.py` in Python and the reader in
@@ -355,7 +356,7 @@ track counts (3420/3420). The two decoders agree on the whole corpus, not
 just the sample; the third decoder the two-reader rule wanted already
 existed.
 
-**The sweep's one actionable find for the port: interpolation modes.**
+**The sweep identified one change for the port: handling interpolation modes.**
 Every ordinary `0xCA5E1204` track declares position and quaternion mode
 **2 (quadratic)** — 255,461 of 255,461; scale-shear modes split
 1:171,384 / 2:82,815 / 0:1,262; 3,013 sampled records carry none. The
@@ -461,8 +462,8 @@ they are distinct node types.
 ## Two apparent defects that are not defects
 
 Both were reported by me from renders and both are refuted by measurement.
-Recorded because the renders are genuinely misleading and a later reader will
-see the same two things.
+Recorded because the renders are misleading and a later reader will see the
+same two things.
 
 **The dwarf is not distorted.** `DWARF.GRN` at the figure viewer's default yaw
 of 270 reads as a formless blob — he is simply very broad seen edge-on; at
@@ -520,10 +521,9 @@ its identity is not in doubt:
 | Linux `sacred` | 122 | carries **all 101**, plus 21 `Granny*` error-enum names — statically linked |
 | DLL exports unused by either | — | **none** |
 
-So the export surface is exactly Sacred's Granny API. A harness against this
-DLL would read `.GRN` **natively** and remove the `grn2gr2` conversion from
-between our reader and the vendor's, which is the one step in the present
-chain nobody has audited.
+The later [native 1.x control observations](../engine/granny-runtime-oracle.md)
+used the DLL's exports without the blocked `grn2gr2` conversion. Those
+observations cover selected controls, not the entire animation pipeline.
 
 ~~Two open items above are the obvious first questions for it: the eight of
 3421 animation clips that do not decode, and `DUNKELELVE.GRN` and
@@ -610,7 +610,7 @@ The invariant is exact: across a submesh's groups the indices cover `0..n-1`
 once — measured on 442/868/385 triangles, no gaps, no repeats.
 
 Both are gated by `engine/checks/skin_check.gd` (joins 6 and 7), and the
-interleave gate additionally requires at least one submesh to be non-contiguous,
+interleave gate also requires at least one submesh to be non-contiguous,
 so it cannot be passed by the slice it replaced.
 
 ### Confirmed against retail, at pixel identity
@@ -1128,7 +1128,7 @@ placement. Activation follows matrix/channel content, never the model name.
 Worn meshes use their own binds; sockets, crop bounds and blob shadows consume
 the same full global pose. Ordinary TRS rigs retain the engine path.
 `affine_skin_check` protects the actual wolf's neck/head/clavicle transport;
-GPU probes additionally verify animated matrices and inspect four phases each
+GPU probes also verify animated matrices and inspect four phases each
 of its authored idle, walk and run.
 
 ### Native projection and lighting replace the flat actor approximation

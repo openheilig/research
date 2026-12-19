@@ -1,6 +1,6 @@
 # Gamepad and Android touch controls for OpenHeilig
 
-**Design reference, not a support matrix.** The original proposal put physical gamepad before Android touch. See the [candidate controls](../../engine/README.md#running-it) and [physical Android gates](../../engine/docs/full-reimplementation-plan.md) for implemented input and required device checks. These layouts do not establish retail behaviour or phone qualification.
+**Implementation order: physical gamepad first; Android touch later.** No virtual sticks, on-screen buttons, controller glyphs or new HUD surfaces in the first pass. These layouts are references and port design choices, not claims about retail Sacred Gold.
 
 ## Evidence worth reusing
 
@@ -51,14 +51,30 @@ For Android later: left-thumb movement and direct world taps, separate simultane
 
 ## Godot integration and failure modes
 
+The local engine snapshot targets Godot 4.8 stable. The 4.7 references below document
+the original design. Check the [engine's development status](https://github.com/openheilig/engine/blob/main/docs/development-status.md)
+for implementation evidence; the acceptance steps here are not device results.
+
 1. Bind gameplay buttons in `InputMap`, separate from camera `iso_*` and menu `ui_*`. Read stick events from the active device rather than merging devices through [`Input.get_vector()`](https://docs.godotengine.org/en/4.7/tutorials/inputs/controllers_gamepads_joysticks.html). Apply a radial deadzone, keep the magnitude for walk/run, and use the native isometric transform independently of the mouse.
-2. Give each input source ownership of holds and releases. [`GameSession.steer_command` and `end_steering`](../../engine/world/game_session.gd) cancel pending interactions. An idle stick must not send zero continuously, and a stale release must not cancel a newer open/pickup order. Keep one-shot commands distinct from held movement. Display and execute the same target, subject to existing range, visibility and action checks.
+2. Give each input source ownership of holds and releases. [`GameSession.steer_command` and `end_steering`](https://github.com/openheilig/engine/blob/main/world/game_session.gd) cancel pending interactions. An idle stick must not send zero continuously, and a stale release must not cancel a newer open/pickup order. Keep one-shot commands distinct from held movement. Display and execute the same target, subject to existing range, visibility and action checks.
 3. Use [`InputEventScreenTouch.index` and `canceled`](https://docs.godotengine.org/en/4.7/classes/class_inputeventscreentouch.html) for finger ownership. Movement and casting must work simultaneously; releasing one source cannot release another's action. Route a touch or its emulated mouse event to gameplay, never both. On modal entry, disconnect or backgrounding, release owned inputs without issuing a destination or attack.
-4. Use [`TouchScreenButton`](https://docs.godotengine.org/en/4.7/classes/class_touchscreenbutton.html) for simultaneous gameplay buttons, not menus: it is a `Node2D`, not an anchorable `Control`. Menus need [explicit focus neighbors and initial focus](https://docs.godotengine.org/en/4.7/tutorials/ui/gui_navigation.html). Extend the [dialogue release guard](../../engine/view/dialogue_view.gd) so confirming a choice cannot also attack the NPC underneath.
+4. Use [`TouchScreenButton`](https://docs.godotengine.org/en/4.7/classes/class_touchscreenbutton.html) for simultaneous gameplay buttons, not menus: it is a `Node2D`, not an anchorable `Control`. Menus need [explicit focus neighbors and initial focus](https://docs.godotengine.org/en/4.7/tutorials/ui/gui_navigation.html). Extend the [dialogue release guard](https://github.com/openheilig/engine/blob/main/view/dialogue_view.gd) so confirming a choice cannot also attack the NPC underneath.
 5. Keep the touch overlay separate from retail HUD art and zoom. Convert the [display safe area](https://docs.godotengine.org/en/4.7/classes/class_displayserver.html#class-displayserver-method-get-display-safe-area) into overlay coordinates. Aim for [at least 48 × 48 dp hit targets](https://developer.android.com/guide/topics/ui/accessibility/views/apps-views), not 48 reference-canvas pixels. Offer left-handed mirroring, size, opacity and reset. Reserve a way to reach settings without a controller; neither hover nor long-press should be required for essential actions.
 
 ## Acceptance
 
 **Physical first:** enter the opening tutorial, steer and stop, confirm a dialogue, open the starting chest, collect its drops and use the exact healing bottle. Exercise attack and art independently. Hold the stick through a modal, focus loss, or disconnection; no stale movement resumes and a release cannot cancel an issued interaction. Switch between pad and mouse without a pointer warp. Run a Godot event-driven check and distinguish synthetic input from a real-device playthrough.
 
-**Later Android touch pass:** repeat the route with touch only, including simultaneous movement and casting, interrupted touches and background/resume. Test a handset with a cutout and an Android handheld with built-in controls. Follow [Android's controller test checklist](https://developer.android.com/games/sdk/game-controller/testing_controller) for wired/wireless pads, trigger duplication and drift. Desktop success is insufficient: Godot 4.7's desktop controller backend uses SDL3, while Android uses a different backend.
+**Android touch acceptance:** repeat the route with touch only, including simultaneous movement and casting, interrupted touches and background/resume. Test a handset with a cutout and an Android handheld with built-in controls. Follow [Android's controller test checklist](https://developer.android.com/games/sdk/game-controller/testing_controller) for wired/wireless pads, trigger duplication and drift. Desktop results do not qualify Android input.
+
+## Android emulator preview — rendering smoke only
+
+Separate preview runs reported different Vulkan devices. One used the host
+GPU; a SwiftShader run reported Vulkan presentation errors; a later
+SwiftShader run logged sector initialization. The later log establishes that
+world setup reached that point, not that frames presented reliably. These
+were separate runs, not a controlled comparison of rendering backends.
+
+Record the actual Vulkan device and verify visible presentation separately
+from world initialization. Emulator startup does not establish handset
+compatibility, touch acceptance, or performance.

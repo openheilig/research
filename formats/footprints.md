@@ -8,6 +8,11 @@ below describe that investigation, not an accepted Gold implementation spec.
 In particular, the claim that `byte26 != 1 && byte26 != 4` is correct for every
 non-door Gold cell is withdrawn.
 
+[Findings 1712–1714](../log/autoresearch-results.tsv) add movement observations,
+not a replacement predicate. A nested rejection is not the whole route
+result, and crossing intermediate cells is not proof of terminal arrival
+under the same request.
+
 Gold LGP `0x080EE194`, ENG `0x00636C10`, and RUS `0x00637040` agree on a
 different base predicate: resolve the support-aware cell; reject missing cells,
 low-nibble `cell[31]` classes 1/2, or `cell[30] & 8`; otherwise allow. With

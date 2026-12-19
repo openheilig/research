@@ -46,6 +46,22 @@ Families present: `ProzAW` / `ProzHP` / `ProzDmg` / `ProzRes`; `FernAW*`
 `SpawnEnemysMP` / `SP`; `skilllearn1..6`; class codes `DAEM DWAR VAMP WELF
 DELF MAGE SERA`; and `_w` / `_s` / `off` triples for ~30 skills.
 
+### What the German guide can corroborate
+
+The German guide describes Sword Lore as improving attack rating and attack
+speed, which agrees with the executable's separate `SK…AW` and `SK…SP`
+paths. It also confirms *Gift* as poison. Use the executable's skill-table
+join for the prefixes themselves: a plausible expansion alone would confuse
+`FK` (unarmed combat) with `FEK` (ranged combat).
+
+The guide's printed skill milestones constrain candidate curves but do not
+identify the runtime function. An early fit reproduced selected middle and
+top columns for Weapon Lore, Sword Lore, and the magic schools, while
+leaving the level-one `off` rule unresolved. The
+[executable-derived curve](../engine/combat-formulas.md#the-level-curve-and-the-two-numbers-that-tune-it)
+supersedes that fit: `off` is the level-one value, and `w` is reached at
+level `1 + s`, not at the asymptote.
+
 ## Cross-build identity
 
 - **380/380** retail balance keys are present in `install/sacred`, the Linux

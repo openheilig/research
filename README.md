@@ -23,30 +23,51 @@ now passes in the integrated 4.8 mounted fixture through the Quest 37 reload.
 The former death-twelve refusal belongs to the pre-merge candidate. The
 [native corpus](engine/decompilation-corpus.md) now
 indexes the mount helpers individually. Neither result changes the dated
-[identity census](engine/decompilation-coverage.md). The [RE dashboard](../../../../research/progress.md)
-and its generator live in the top-level checkouts, not this worktree.
+[identity census](engine/decompilation-coverage.md). Maintain the [dashboard](progress.md)
+here on `integration/research` with the [integrated generator](../tools/binary/progress_report.py).
+The append-only private ledger retains rows 1715–1716 and its original wording;
+the public versions of 1688–1711 remain in snapshot `8092190`.
 
-The engine is a **playable early alpha**, not a complete Sacred replacement.
+As of 2026-12-19, the local engine checkout is a **playable early alpha**
+targeting Godot 4.8 stable. The three local checkouts differ from their
+respective public `main` branches; use the engine revision you have for
+build requirements. The results below are dated observations, not a release.
 Its strongest end-to-end evidence is a bounded Seraphim opening through
 dialogue/quests, combat, generated loot, equipment and Save/Load/Continue.
-Current inventory, interface and cursor work builds on recovered source
-contracts; broader class/campaign behavior and full retail parity remain open.
+Broader classes, campaigns and full retail parity remain open.
 
-This repository records why a statement is trusted, not just whether code exists:
+This repository records why a claim is trusted, not just whether code exists:
 
 | Evidence | What it establishes | What it does not establish |
 |---|---|---|
-| Format decoding and independent comparisons | The named readers agree on the specified input/data shape | Complete campaign coverage or runtime behavior |
-| Recovered source contracts | Specific field widths, branches, ownership and rules, with stated limits | A complete native implementation or a matched runtime observation |
+| Format decoding and independent comparisons | Named readers agree on the specified owned input/data shape | Complete campaign coverage or runtime behavior |
+| Recovered source contracts | Specific field widths, branches, ownership and rules, with stated limits | A complete native implementation or matched runtime observation |
 | Played routes and rendered checks | The stated interaction/state or framebuffer result in its recorded scope | Whole-game gameplay, timing, audio or pixel parity |
 
-Priority gaps are broader creature/class and campaign-script behavior; remaining
-art, item, trade and mount rules; and matched-state presentation/audio comparisons.
-For the private candidate, use the [engine work queue](../engine/docs/full-reimplementation-work-queue.json).
-The [public engine priorities](https://github.com/openheilig/engine#next-priorities)
-describe that checkout. A retained private result is not automatically a public pass.
+Priority gaps include creature/class and campaign-script breadth; remaining art,
+item, trade and mount rules; and matched-state presentation/audio comparisons.
+The [engine priorities](https://github.com/openheilig/engine#next-priorities)
+describe the next playable handoffs. The December 5 engine snapshot documents
+ordinary Ancaria play to Quest 44 and Underworld play to the Quest 32 cold save,
+with mounted Underworld checks through Quest 37. The mounted checks do not
+extend the ordinary-play result or establish native parity.
+
+The [research dashboard](progress.md) combines dated measurements with
+repeatable binary checks. Its [identity census](engine/decompilation-coverage.md)
+counts Linux call targets; the [export audit](engine/decompilation-corpus.md)
+counts records across eight builds. Neither measures how much of the game is
+implemented. Likewise, a reading for every [script record](formats/script-bytecode.md)
+in the census does not mean every hook runs in the port.
+
+[Findings 1712–1714](log/autoresearch-results.tsv) distinguish observing
+movement and passing intermediate cells from completing the requested move.
+Those native attempts did not establish the later encounter or save sequence.
+
 Consult [open questions](open-questions.md) and the
 [findings ledger](log/autoresearch-results.tsv) for specific unresolved claims.
+Findings 1682 and 1683 document the preserved legacy ledger exceptions. The
+paired [log checker](https://github.com/openheilig/tools/blob/main/parity/log_check.py)
+checks the original records and validates new entries against the current format.
 
 ## Start here — and what state each answer is in
 
@@ -60,16 +81,17 @@ Consult [open questions](open-questions.md) and the
 | hero saves | [formats/pax-saves.md](formats/pax-saves.md) | Read |
 | script bytecode and opcodes | [formats/script-bytecode.md](formats/script-bytecode.md) | Read |
 | the rules and tunables | [formats/balance-bin.md](formats/balance-bin.md) | Read |
-| to draw the interface | [formats/ui-taskbar.md](formats/ui-taskbar.md) | Partial |
+| to draw the interface | [formats/ui-taskbar.md](formats/ui-taskbar.md) | Read |
 | how combat resolves | [engine/combat-formulas.md](engine/combat-formulas.md) | Partial |
 | the Seraphim quest/encounter/item/save source findings | [engine/seraphim-native-route.md](engine/seraphim-native-route.md) | Native/engine parity remains unqualified |
 | what the Linux port is built on | [engine/tech-stack.md](engine/tech-stack.md) | Solved |
-| whether RAD's own runtime can check our `.GRN` decode | [engine/granny-runtime-oracle.md](engine/granny-runtime-oracle.md) | Blocked |
+| whether RAD's own runtime can check our `.GRN` decode | [engine/granny-runtime-oracle.md](engine/granny-runtime-oracle.md) | Native 1.x controls exercised; Granny 2 conversion blocked |
 | which binary to open | [builds/build-survey.md](builds/build-survey.md) | Solved |
+| **how far decompilation has come** | [progress.md](progress.md) | Generated dashboard: dated censuses and repeatable checks |
 | how to name a function | [method/naming-oracle.md](method/naming-oracle.md) | Standing |
 | which instrument to reach for | [method/instruments.md](method/instruments.md) | Standing |
 | **how not to fool yourself** | [method/discipline.md](method/discipline.md) | Standing |
-| everything still unanswered | [open-questions.md](open-questions.md) | — |
+| unresolved claims and corrections | [open-questions.md](open-questions.md) | Index |
 
 Read `method/discipline.md` before doing any measurement. Every rule in it
 was learned by getting it wrong first.
@@ -83,14 +105,15 @@ engine/             engine behaviour: tech stack, recovered formulas, oracles
 builds/             retail/prerelease build roles and independent references
 method/             the techniques, and the mistakes that shaped them
 log/                the append-only findings log
-open-questions.md   every open item from every document, in one list
+open-questions.md   index of open items and corrections
+progress.md         generated research dashboard
 ```
 
 ## The shape of a document
 
-Every document in this repository, and every `README` in
-[tools](https://github.com/openheilig/tools), opens and closes the same way, so its state is readable
-without reading its body:
+For a new research note or a [tools](https://github.com/openheilig/tools)
+directory `README`, use this format when it fits. Historical reports, generated
+tables and dated experiments retain their own structure:
 
 ```markdown
 # <subject>
@@ -132,9 +155,8 @@ settled, or already dead.
 
 ## How to read the distilled documents
 
-These are distilled from a much larger body of dated working notes that is
-not published. Each document states what is true now. Where a claim was later
-corrected, the correction follows as a blockquote:
+These notes draw on a larger private record. Read a measurement with its
+original build, inputs and date. Later corrections may appear as blockquotes:
 
 > **Earlier belief.** Why it was wrong, and what measurement refuted it.
 
@@ -152,6 +174,19 @@ This is one of three repositories:
   Godot that reads your own retail install. Use the private 4.8 integration branch for development.
 - [tools](https://github.com/openheilig/tools) — the analysis and extraction tools, and the Python half
   of every parity gate.
+
+## Where work belongs
+
+Commit authored runtime code and its tests to `engine`, reusable tooling and
+its tests to `tools`, and authored findings to `research`. Start new work
+from the corresponding public `main`; publish reviewed changes through pull
+requests rather than merging private workspace history.
+
+Keep `donotpublish/` local for evidence and scratch data. Do not commit retail
+assets, saves, raw captures, decompiler exports, or credentials. Public notes
+may describe verified findings without embedding the underlying private
+payloads. Before publishing, review the outgoing diff and run the checks for
+the changed behavior.
 
 ## Licence
 

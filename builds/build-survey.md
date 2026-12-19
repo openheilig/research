@@ -24,8 +24,9 @@ behaviour there, then confirm it against the binary that actually ships.
 | Gold 2.28 retail (2006-10-13) | What the rules layer actually looks like when shipped: tunables moved out of code into `balance.bin`, 380 named keys, the Excel exporter. |
 | LGP Linux `sacred` 1.0.02 (2010) | **The binary this project runs.** Stripped, but Itanium RTTI intact — 318 classes recovered. Confirm here; recover elsewhere. |
 
-Two builds were closed on cheap external measurement without an IDA session
-at all — Gold 2.28 Russian retail among them.
+The initial survey answered two build comparisons without an IDA session,
+including Gold 2.28 Russian retail. The later [export audit](../engine/decompilation-corpus.md)
+includes a separate Russian export; its build list serves a different purpose.
 
 ## A third debug build, from its `DEBUG.LOG` alone, 2026-08-25
 
@@ -108,6 +109,25 @@ are present in the Linux binary.
 **Does not transfer:** the thunk-table hop (`/INCREMENTAL` builds only), the
 hardcoded to-hit clamp (absent from retail), the Excel balance exporter
 (Windows-only).
+
+### Trigger data and runtime observations
+
+The tested Linux and Windows Gold copies of the world static, floor, and
+trigger resources matched byte for byte, as did the tile, texture, mixed,
+item, and model resources checked alongside them. Switching between those
+Gold installs does not supply different building data. The older Armalion
+trigger resource also uses TRG v1 but is a different file.
+
+The Linux source distinguishes ordinary trigger state changes from an
+explicit portal event carrying destination coordinates. That establishes
+separate handlers, not which handler a click through a particular tent door
+reaches. Keep the route question separate from the resource comparison.
+
+Armalion's `DEBUG.LOG` was also a negative result for movement tracing:
+two runs with different movement inputs produced 1,323 lines each and the
+same line-class histogram, with no movement-specific class observed.
+Useful loader output and trace-like strings in the executable did not turn
+that log into a per-action trace.
 
 ## Data in this directory
 

@@ -53,6 +53,32 @@ value, over the world, and look at where it is set. Two `WldxEntry` fields
 were settled this way after statistics stalled on both. A distribution hides
 spatial structure; a picture of the same data does not.
 
+## Change one shader in a Vulkan replay
+
+Use RenderDoc to isolate a shader change when two live runs cannot hold scene
+state fixed. Capture the unchanged renderer and verify the backend in the
+capture; discard any capture that silently fell back to another API. Record
+the frame and displayed generation at both capture boundaries. A stable
+generation tag identifies the displayed content, not the CPU frames that
+built it.
+
+1. Identify the draw events by shader and render target. Verify the relevant
+   operations in the disassembly rather than relying on draw names.
+2. Replay the baseline capture and replace only the target shader with a
+   compiled variant that preserves its pipeline interface. Confirm that the
+   intended instruction change is active at the selected events. This keeps
+   the recorded commands, geometry, textures, and frame state fixed.
+3. Compare raw compositor and presented output, including alpha. Remove the
+   replacement and verify that replay returns to the original output.
+4. Warm up both arms, alternate their order, and repeat the same GPU counter
+   queries. Report per-capture medians and keep the sample count and event
+   IDs. Summed draw durations are not CPU rebuild or end-to-end frame time.
+
+A matching output on replay qualifies only the captured frames and backend.
+If timing differences aren't repeatable, don't claim a speedup. See the
+[terrain discard experiment](../engine/terrain-discard-experiment.md) for a
+case that preserved pixels without establishing a performance benefit.
+
 ## Related
 
 - [naming-oracle.md](naming-oracle.md) — turning function naming from a

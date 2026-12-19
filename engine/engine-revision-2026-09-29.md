@@ -223,7 +223,7 @@ Prioritized **candidates**, not measured speedup promises:
 5. Profile crowd palette updates, target resizing and unchanged render targets before batching/reuse. Preserve all nine scale/shear terms and native alpha/order semantics.
 6. Use GDExtension only for an isolated measured hot loop that remains expensive after algorithm/cache fixes. No engine rewrite or speculative native migration.
 
-DLSS depth experiments are opt-in, not a stock acceleration result; finding1276 reports unusable nonzero-depth output. Keep them outside fidelity and performance qualification.
+DLSS depth experiments are opt-in, not a stock acceleration result. The [depth experiment](dlss-depth-experiment.md) explains why the tested nonzero-depth path stays outside fidelity and performance qualification.
 
 ## 8. Retail resources, mods and modern engine contract
 
@@ -262,6 +262,25 @@ Asset-free release is technically distinct from distributing the game. Existing 
 **Literal whole-product1:1:** also requires multiplayer/service/save/protocol behavior. Standing project policy excludes multiplayer, so the proposed implementation must be named **single-player Sacred Gold parity**, not unqualified1:1. The full-product gap remains visible and needs an explicit future scope decision; no networking implementation or new network RE was undertaken here. Dead original internet services cannot honestly be advertised as reproduced.
 
 **Modern:** the same rules core with optional high-DPI/responsive presentation, independent UI/world scaling, rebindable controls/controller navigation, subtitles/history, non-color-only information, reduced flash/motion, accessible semantic menus, safe saves, bounded streaming, explicit mod profiles and reproducible asset-free distribution. Modern options must not silently alter strict reference gameplay. Do not postpone safe saves or content identity until after mods depend on them.
+
+### Presentation: preserve the anchor, extend only the surroundings
+
+A historical interior-swap check reproduced a roof disappearing far from
+the player: the port matched an active tent by model family alone and hid
+exteriors of other instances in that family. The arena regression bound
+the swap to the owning region and toggled three local render runs and zero
+remote runs. Some pieces overhung their footprint by one or two cells, and
+adjacent tent rectangles overlapped, so containment alone was also
+ambiguous. This describes the historical regression, not a recommendation
+to restore its nearest-region fallback in the current engine.
+
+The widescreen menu prototype tested a different kind of isolation: keep
+the centered 4:3 title and selector composition and hitboxes, and extend
+only the side scenery out to 16:9. The added scenery was authored, not
+recovered retail art; beyond 16:9 the prototype retained outer gutters.
+Treat that as a layout decision, not a retail-parity claim. Check both
+campaign selectors and both art themes at 4:3, 16:9, and ultrawide before
+changing the default presentation.
 
 ## 10. Reference hierarchy and acceptance coverage
 

@@ -367,7 +367,7 @@ with witnesses; do NOT implement the creature branch until observed.~~
 
 **Selected ordinary wildlife closure, 2026-10-10:** LGP `81F4118`/
 `81F4FFA` and Gold ENG/RUS `5658F0`/`565BA0` independently establish
-the genuine base/live-attribute recomposition, source skill-rank gates and
+the base/live-attribute recomposition, source skill-rank gates and
 the nonstandard owned level curve. The creature tail is still a multiplication,
 but its earlier input is recomposed, not an unexplained carried maximum.
 The curve omits lower-breakpoint subtraction and retains its fourth-interval
@@ -859,7 +859,7 @@ reads as *Waffe* and is *Wendigkeit*; `R` reads as *Resistenz* and is
 looking entirely reasonable — and three of the four wrong answers would have
 put a weapon family on the wrong weapon.
 
-`KO` is the one prefix that is genuinely shared: its triple serves
+`KO` is the only shared prefix: its triple serves
 Concentration, Vampirism and Trap Lore, so an earlier reading of "KO =
 Vampirism" from a single call site was wrong twice over — wrong that it was
 one skill, and wrong about which.
@@ -961,6 +961,94 @@ offsets. See
 
 
 
+## Stat rebuild and max life are separate calls
+
+In the tested original post-clear `CalcResults` path, the stat rebuild
+returned with the authored max-life sentinel (777) unchanged. Calling the
+original life calculation separately then produced 121, matching the port's
+composed result for the same level-two creature. The sentinel mismatch
+compared different stages; it was not evidence of an HP bug.
+
+The post-clear fixture used empty equipment, effect, and art vectors.
+Separate full-entry cases stopped before the external clear call; this
+comparison does not establish behavior for populated vectors or live actors.
+
+## Life calculation: definition class and skill rank
+
+The original life calculation tests the definition's class 1 predicate before
+the ordinary nonhero curve and difficulty adjustment. It skips both operations
+even with an authored nonhero reference; definition class is not current hero
+identity. Selected instruction fixtures returned the same life across all five
+difficulty selectors at each tested level.
+
+For the tested class 3 path, life skill 10 uses the first matching slot and
+saturates permanent plus temporary rank at 255. Rank zero skips the effect.
+With the inspected balance values and positive rank `r`, the curve is
+`4 + 2 × (1 − 1 / (1 + (r − 1) / 50)) × (130 − 4)`, not a curve capped
+at 130. The contribution uses the original float32 percent conversion, adds
+to the already truncated base life, and truncates again before the ordinary
+nonhero difficulty adjustment. These are authored instruction results, not
+claims about live class support.
+
+The boss/champion life factor also depends on definition identity. The
+original life routine triples the selected factor for types 137 and 701
+before truncation. Type 137 is class 2, but the exception is keyed by type,
+not by class; class 10 and type 53 take separate source branches. Ordinary
+class 2 arithmetic alone is not sufficient to admit every class 2 profile.
+
+## Nonhero level, permanent ranks, and XP
+
+The original level initializer applies its world and class caps before storing
+the 16-bit level, calculating XP, initializing permanent ranks, and rebuilding
+stats. For nonhero references above 16, it clears all eight permanent rank
+bytes first. Levels 0–2 enable zero slots; 3–6 enable one; 7–20 enable two;
+21–35 enable three; and 36 and above enable eight. Nonzero art IDs in those
+positions receive `floor(working_level / 3)` narrowed to a byte. Empty slots
+do not shift the enabled range. Temporary ranks are separate. The working
+level is unsigned 32-bit and is not always recoverable from the stored word.
+
+The XP helper narrows its argument to unsigned 16-bit and uses the stored
+level when that value is zero. Its initial linear term wraps at 32 bits and
+is then zero-extended. With the inspected executable's coefficients, the
+remaining terms are `150n² + 40n³ + n⁴ + 110 × 1ⁿ`. The observed call
+arguments and accumulation instructions contradict the decompiler's apparent
+discarded power results. The final conversion truncates toward zero to a
+64-bit integer, takes the low 32 bits, and rounds that unsigned value down to
+a multiple of 100. It does not clamp overflow to a valid progression range.
+The entry and conversion fixtures exercised separate instruction ranges, not
+the full power-call chain or physical x87 rounding.
+
+### Six-attribute growth and numeric width
+
+For each attribute the original code treats the base word as unsigned,
+multiplies it by `(level - 1)` at 32-bit width, and interprets the wrapped
+product as signed for division by ten. Division truncates toward zero.
+It adds the base and allocation byte, then stores the low 16 bits.
+For base 255 at level 130 the stored result before any allocation is 3544;
+a signed 16-bit intermediate gives 62527 instead. Authored instruction
+fixtures matched the 32-bit model for all six fields, including wraparound
+cases. Those boundary cases do not admit such values to a runtime profile.
+
+A separate stat-scalar fixture found that the original x87 divide keeps its
+reciprocal in a register before multiplication. The tested result differs
+by one binary32 unit between 24-bit and higher x87 precision; the port
+matches the 24-bit case. The applicable control word for the live stat
+constructor was not established, so this is not a basis for an unconditional
+arithmetic change.
+
+## Equipment references and visual callbacks
+
+Creature equipment slots and an item's visual-effect references are separate
+namespaces. In the tested equipment traversal, the original manager returned
+null for an out-of-range ordinal or an empty slot, and traversal left the
+creature and its references unchanged. This does not establish how a live
+owner should repair a mismatched reference.
+
+The base item callback at vtable offset 52 is a no-op. The constructor-bound
+armor override uses its coordinate-shaped arguments for magic-streak visuals;
+it is not a generic item-position setter. Weapon and arrow callbacks have
+separate implementations and are not covered by that conclusion.
+
 ## Combat-art regeneration — the total is linear, and no attribute enters it (row 1045)
 
 Row 1044 named `sub_820E04C` as the writer of the per-art regeneration total.
@@ -1010,14 +1098,19 @@ for each art whose kind matches:
     clamp remaining to [0, total]
 ```
 
-`delta` arrives from the caller, so the attributes act there. One caller is
-already legible — an item effect of kind 10 grants instant progress of
-`−magnitude × 4000 × k`, negative because it *reduces* the remaining — and a
-flag at `+320` bit 3 / bit 2 multiplies the delta by **0.8** for one art kind,
-which is a buff that regenerates one school 20 % faster.
+One caller is an item effect of kind 10, which supplies
+`−magnitude × 4000 × k`. In ordinary 22-byte rows, this helper applies the
+supplied delta to every matching effective kind, subject to its optional ID
+filter. IDs 1019, 1085, 1086 and 1087 count as kind 1 for this helper.
+Mask `0x08` at block `+320` scales kind 1's delta; mask `0x04` scales kind 2's.
+The helper multiplies by the original float64 `0.8` and narrows to float32.
+It scales the signed delta, not the per-row multiplier or total; this is
+not evidence that a buff universally speeds recovery.
 
-> Still unread: the per-frame delta itself, which is where Mental and Physical
-> Regeneration have to enter. That is now the whole remaining question.
+With a nonzero filter, a row passes when the IDs match or when both have the
+same membership in the union of IDs 1047–1053 and 1030–1037. Two outside IDs
+can therefore pass too. These results come from selected original
+instructions exercised on authored rows, not a live cadence measurement.
 
 ### The art list lives in the combat block
 
@@ -1029,6 +1122,26 @@ the damage pipeline's inputs, the art list at `+250` (stride 22), the spell
 list at `+262` (stride 38), the eight modifier slots at `+36`, and the recovery
 pair at `+0x138`/`+0x13C`.
 
+
+### Recompute from the original inputs
+
+Selected original-instruction fixtures recomputed coefficient-based art
+and spell totals from definitions and ranks, reset the per-row multiplier
+to one, and then applied skill reductions. Repeating that sequence produced
+the same row bytes in the exercised cases; using an already-reduced saved
+total as a fresh input would compound the reduction. Recompute is not a
+universal clamp on remaining time: an unselected spell retained its old
+remaining value even after it exceeded the rebuilt total.
+
+In the original starting-skill application, skills 20 and 25 select rows by
+explicit art-ID lists (17 and 67 entries before their terminators), not by
+art kind or a known flag. Every matching row is visited, including duplicate
+rows. The skill rank is the sum of permanent and temporary bytes; unlike
+life skill 10, this path does not saturate the sum at 255. The helper divides
+total by `1 + curve × percent`, floors it at one, and lowers remaining only
+when it exceeds the new total. It does not enter the attack-speed branch.
+This is source and retained-template evidence, not a live equipment or
+effect test.
 
 ## The per-frame delta — and this is where the two Regeneration attributes are (row 1046)
 
@@ -1047,6 +1160,49 @@ mana pool never had and Sacred never needed.
 
 `art[+0x0E]` is the per-art multiplier `sub_82047D4` resets to `1.0f` on every
 recompute — the hook an effect can bend without touching the total.
+
+Elapsed time starts from wall-clock milliseconds. The original compatibility
+wrapper calls `gettimeofday`, forms `1000 × tv_sec + tv_usec / 1000`, and
+subtracts a retained epoch. Its frequency source returns the integer 1000;
+the timer constructors store that value as float32 while also keeping the
+64-bit integer. The timer then publishes counter / frequency as float64
+seconds. A separate fixed-step mode advances in 1/24-second steps. These are
+source paths, not a measurement of which mode or cadence a live session uses.
+
+The ordinary scheduler subtracts float64 timestamps before narrowing elapsed
+time to float32 for the creature callback. The callback caps that argument at
+the original float32 value near 0.3 seconds before the countdown call.
+Selected instruction fixtures establish the conversion and cap, not the
+effective update cadence in a live retail session.
+
+The ordinary scheduler keeps last and due timestamps in float64. Its
+asynchronous queue also tests whether a record is due and whether narrowed
+elapsed time is positive; both queues check removal state, pointer validity,
+and priority. Priority uses the low seven bits, not the high activation bit.
+The pause-start timestamp is a separate float32 field. On resume, negative
+pause durations clamp to zero. The scheduler reads and clears the previous
+pause delta and shifts queued timestamps only above its roughly 0.01-second
+threshold. The due-time, priority, and pause fixtures exercise selected
+paths; the full locked queue-mutation loop and live cadence were not tested.
+
+Registration initializes the object pointer, removal flag, current and due
+timestamps, and counter without zeroing record padding. The interval is
+unsigned and converted from milliseconds into seconds for the due timestamp.
+The activation setter preserves the low seven priority bits and changes the
+high activation bit before calling the object's callback.
+
+On the exercised creature deactivation path, the callback resets equipment
+and can request re-registration under either of two source guards. The
+fixtures used no model, empty equipment, and no auxiliary attachment; they
+do not establish behavior for populated slots or live visual callbacks.
+
+Ordinary countdown is not the shared charge helper described above. It
+enters arithmetic only for positive remaining time, so a negative value
+can survive unchanged. It uses the mental rate for stored kind 1 or ID
+1019, but does not apply the charge helper's additional ID overrides or its
+flag-dependent `0.8` factor. Selected instruction fixtures produced the same
+countdown with either charge flag set; the positive-entry result is stored
+as float32 and clamped to the row's total and zero.
 
 ### The rates are built, then scaled by the attribute
 

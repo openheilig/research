@@ -105,6 +105,27 @@ Actual reader/reward and real staged outer-prefix observations reproduce the
 old dummy-record behavior and verify the correction. These are bounded
 source/API results, not admission of a native current actor or loot route.
 
+## Definition and script-operand census
+
+The historical data census counted 474 distinct creature IDs, including
+zero, and 32,768 indexed item records. The 473 nonzero creature definitions
+are not the older count of 470 renderable bodies: a definition and a usable
+body are different predicates. Item category zero includes unused slots;
+record count does not measure usable inventory.
+
+The tolerant script reader found 6,316 `CreateNPC` operand candidates across
+content-deduplicated representatives, spanning all 14 nonzero creature
+classes. The census retained two unresolved records and a reference to
+unknown creature ID 707. These are static candidates, not accepted
+invocations. Static placements, sector fills, dynamic variables, and
+chest, reward, shop, and drop producers were not enumerated by that pass.
+
+The two unresolved Underworld records use operand tags `0x01` and `0x1f`,
+not the ordinary literal-creature tag `0x02`. Their three-byte value `1000`
+is not evidence of a creature ID. Candidate `707` is a separate case: no
+creature definition is keyed to that value. Keep those cases unresolved
+rather than counting a new creature or substituting another definition.
+
 ## Open
 
 **HP is not in this file, and neither are the attack and defence ratings** the

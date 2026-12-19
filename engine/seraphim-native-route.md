@@ -5,6 +5,13 @@
 
 ## Evidence boundary
 
+[Findings 1712–1714](../log/autoresearch-results.tsv) (2026-12-04) revisit
+selected native movement attempts. Seeing intermediate steps did not prove
+that the active move reached the requested destination and held idle in time.
+Those attempts do not extend the historical equipment or restart evidence.
+The [engine's playable route](https://github.com/openheilig/engine/blob/main/docs/development-status.md)
+is separate evidence, not a replacement for the corrected native run.
+
 Source-supported means the live LGP 1.0.02 reader/handler plus independent shipping Gold ENG/RUS code agree. Observed means the actual owned LGP retail process was driven and its presented frame and guarded memory read were retained privately. A file name, callback label, model render or passing engine repeat does not prove an executed quest consequence.
 
 The measured live executable SHA256 is `8784ae11f876d1c7aeb2f9afeb4d721c8c6ac0c1788ac71b5d817095812528a4`. Raw scripts, captures, logs, memory JSON and saves remain in `donotpublish/tmp/m001-oracle/native/`; no dialogue prose or replacement data is distributed here. The original game install is input, not a fixture to package.
@@ -708,7 +715,7 @@ Private result/source bindings live under `build53-results/` and execution
 - Complete the current source gates and a separate corrected R0 before qualifying the engine journey and aligned full-frame/animation/audio chronology. Historical native recordings and strict engine repeats do not establish current source admission or engine-to-retail equality.
 - Preserve actual random generated state and refuse replay runs lacking a qualifying same-instance pickup/equip, live save, valid binding/profile or reward-preserving continuation. The no-item natural control must not become PASS.
 - Physical height/support surface selection and scripted trigger details beyond captured cell/support identity remain separate movement/render qualification; a support ordinal is not height.
-- Engine ordinary talk/pickup/equip/save UI, renderer/continuous travel and state-owner gaps remain separate milestone blockers; this research does not implement or waive them.
+- Compare the port's ordinary dialogue, pickup, equip, save and travel against the same native state and timing. An engine playthrough alone does not establish that match.
 
 ---
 Provenance: selected retail bytecode via existing `tools/formats/startcode.py` and Vectoren layout; source joins in LGP/Gold ENG/RUS; private source/runtime controls named above, especially `continuous-native-07/08` and `continuous-restart-09/10`. Exact evidence remains in `donotpublish/tmp/m001-oracle/native/`. No raw retail writing, captures, item bytes or decompiler output is included.
