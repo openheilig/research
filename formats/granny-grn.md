@@ -4,8 +4,9 @@
 **Purpose:** How a `.GRN` is laid out -- meshes, skeletons, per-bone animation
 -- and which parts of it the engine consumes.
 
-3413 of 3421 kind-65 entries decode under the current reader; row 1159 shows
-only **two** are genuine decoder gaps, while six are correct refusals.
+The 2026-09-07 census (finding 1235) decoded 3,415 of 3,421 kind-65 entries,
+with six refusals. This supersedes the earlier 3,413 count. Entry decoding
+does not establish that a body can play a given clip or match a native pose.
 
 The entries live inside `models.pak` (4993 of them). Two independent walkers
 exist and agree — `tools/formats/grn_tagwalk.py` in Python and the reader in
@@ -520,10 +521,9 @@ its identity is not in doubt:
 | Linux `sacred` | 122 | carries **all 101**, plus 21 `Granny*` error-enum names — statically linked |
 | DLL exports unused by either | — | **none** |
 
-So the export surface is exactly Sacred's Granny API. A harness against this
-DLL would read `.GRN` **natively** and remove the `grn2gr2` conversion from
-between our reader and the vendor's, which is the one step in the present
-chain nobody has audited.
+The later [native 1.x control observations](../engine/granny-runtime-oracle.md)
+used the DLL's exports without the blocked `grn2gr2` conversion. Those
+observations cover selected controls, not the entire animation pipeline.
 
 ~~Two open items above are the obvious first questions for it: the eight of
 3421 animation clips that do not decode, and `DUNKELELVE.GRN` and

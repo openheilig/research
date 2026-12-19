@@ -10,16 +10,19 @@ already settled, and several were settled twice because nobody looked first.
 |---|---|---|
 | [pak-containers.md](pak-containers.md) | `.pak` archives, both shapes | Solved |
 | [world-sectors.md](world-sectors.md) | `sectors.keyx` / `sectors.wldx` | Solved |
-| [granny-grn.md](granny-grn.md) | Granny 1.x `.GRN` models, skeletons, animation | Read — 3413 of 3421 clips |
+| [granny-grn.md](granny-grn.md) | Granny 1.x `.GRN` models, skeletons, animation | Read — 3,415 of 3,421 motion entries (finding 1235) |
+| [creature-pak.md](creature-pak.md) | Creature records, distinct from derived combat stats | Solved |
+| [footprints.md](footprints.md) | Movement and cell admission | Partial — Gold transfer reopened |
+| [install-inventory.md](install-inventory.md) | Files by purpose, including audio | Read |
+| [ui-taskbar.md](ui-taskbar.md) | Taskbar assets and composition | Read |
 | [pax-saves.md](pax-saves.md) | `.pax` hero saves | Read |
-| [script-bytecode.md](script-bytecode.md) | `StartCode.bin` / `FunkCode.bin` | Read — format closed, semantics open |
+| [script-bytecode.md](script-bytecode.md) | `StartCode.bin` / `FunkCode.bin` | Read — framing and opcode readings do not establish campaign execution |
 | [balance-bin.md](balance-bin.md) | `balance.bin`, the rules dataset | Read |
 | [global-res.md](global-res.md) | `global.res`, the text resource tree and its two namespaces | Read |
 | [armalion-acs.md](armalion-acs.md) | `ACS` — Armalion's compiled scripts, checked against the source shipped beside them | Read — a vocabulary for retail's opcodes, not a key to them |
 
-Status words mean what [../README.md](../README.md) says they mean, and every
-document ends in a `## Open` section — read that before assuming a format is
-finished.
+See the [status definitions](../README.md). Read the open questions and
+dated corrections in each note before assuming a format is finished.
 
 ## Generated tables — `generated/`
 

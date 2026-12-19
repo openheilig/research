@@ -564,7 +564,7 @@ a mounted hero's slots show the mount's attack rather than her own arts.
 > says the slot picks one of three whole per-art images and SLICES it at the
 > regeneration waterline. The section is kept for the negative results in it.
 
-## Open — a filled art slot is a composite, not a blit
+### Earlier composite hypothesis — refuted by finding 1050
 
 Recorded because the obvious searches are already spent (row 1021).
 

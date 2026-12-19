@@ -6,6 +6,11 @@ Seven builds of Sacred were surveyed with the same battery. They are not
 interchangeable: each lost or kept different things, and picking the wrong one
 costs days.
 
+The seven survey entries are not the denominator for the
+[eight original exports](../engine/decompilation-corpus.md). The survey
+includes a German sibling compared by byte difference; the export audit
+lists Gold ENG and RUS separately and includes the server.
+
 | File | What |
 |---|---|
 | [build-survey.md](build-survey.md) | The survey and the rule that follows from it — what transfers between builds and what does not. |

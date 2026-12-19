@@ -62,10 +62,9 @@ not the opcode's identity — which is exactly the failure mode naming-by-payloa
 has. Opcode 58's `if IsNotVarBit:%s=%d` was closer: it is `IF`.
 
 **21 opcodes remain absent from the compiler keyword tables**: 0, 27–34,
-39–44, 47, 101, 102, 111, 122, 123. Row 1161 separates missing NAME from
-missing BEHAVIOUR: executable behaviour remains meaningfully unresolved only
-for handlers 40, 44 and 111; the rest are halt/no-op/control/template/stub
-roles described in `## Open`.
+39–44, 47, 101, 102, 111, 122, 123. Findings 1161 and 1169 separate missing
+keywords from handler behaviour. Later names from other sources do not
+change what the two compiler tables contain.
 
 The names make the language legible at a glance: `IF` / `ELSEIF` / `ELSE` /
 `NOP` (58/66/59/62), `SetVar` / `IncVar` / `DecVar` / `SetVarBit` /
@@ -384,13 +383,18 @@ use **53 distinct opcodes, of which 21 cover 98.1%**:
 distribution is a mystery. It is variables, conditionals, quest-log writes,
 compass targets, NPC and object creation, and triggers.
 
-**The tail is safe to ignore, and that is a property of retail rather than a
-concession.** The dispatcher's default case is `mov ecx,1; ret`: an opcode with
-no case is skipped by its length field and does nothing. An interpreter that
-implements the head of this distribution and length-skips the rest behaves the
-way the shipped engine behaves on its own unhandled opcodes.
+**Frequency does not decide which records can be skipped.** A rare branch
+can control a whole quest. Distinguish a proven retail default case from a
+handler the port has not implemented.
 
 ### Static membership is not execution coverage
+
+The [dashboard](../progress.md) reports finding 844's static census. Combining
+the static and behaviour tables gave readings for 116 opcodes. The other
+25 occurred in none of the 1,360,204 records counted. That is why record
+coverage was 100% even though the compiler named a different set of 120.
+It does not say which records executed, whether every reading was right,
+or whether the port reproduces the effects, timing and persistence.
 
 A historical census framed 13,514 distinct script bodies without a malformed
 span and found 69 opcodes absent from the ordinary implementation table
@@ -445,9 +449,9 @@ Three things one quest alone would have hidden:
   bytecode — a port needs its own flag.
 - **Every `Trigger` hook in the corpus is zero bytes.** Entry and exit are
   driven from outside the quest by something not yet identified.
-- The four `Res:` keys appear in `funkcode.bin` and **in no other file in the
-  install**, so 0 of 4 resolve through `global.res` — the same gap as the 389
-  symbolic keys in `credits.txt`.
+- The four `Res:` keys were not found as literal strings elsewhere. That
+  does not establish a lookup failure: [finding 954](global-res.md) corrected
+  the symbolic resource hash. Check the key actually requested at runtime.
 
 ### An interpreter must refuse, not skip
 
@@ -457,9 +461,9 @@ reason is opcode 58 `IF`: retail skipping an opcode it never implemented leaves
 behaviour it never had, but a port skipping `IF` runs the guarded body
 *unconditionally* — different behaviour, not less.
 
-So `engine/world/script.gd` refuses any hook containing an opcode outside its
-implemented set, before executing any of it. With four opcodes implemented,
-**481 of 496 non-empty OnEnter hooks are refused and 15 run.**
+In the historical four-opcode experiment, `engine/world/script.gd` refused
+hooks outside that set before executing them: **481 of 496 non-empty OnEnter
+hooks were refused and 15 ran.** This is not a current implementation count.
 
 An empty hook is *not* a refusal — every `Trigger` is zero bytes and must run
 vacuously, or no quest could ever be entered.
@@ -846,8 +850,8 @@ their runtime verdict belongs to the integration run, not this source recovery.
 
 ## Open
 
-The FORMAT is closed. The compiler keyword tables name 120 of 141; 21 remain
-unnamed. Their executable behaviour is nevertheless bounded (row 1161):
+The framing is closed. The compiler tables name 120 of 141 opcodes. For
+the other 21, findings 1161 and 1169 report these bounded readings:
 
 - 0 is script halt.
 - 27–30, 34, 101 and 102 have no dispatcher case and no shipped records;
@@ -862,29 +866,14 @@ unnamed. Their executable behaviour is nevertheless bounded (row 1161):
 - 111 tokenizes a string plus numbers and inserts or replaces a keyed 100-byte
   slot record in the interpreter table at `+820`.
 
-All 141 executable opcode behaviors are now bounded (row 1169). Of the 21
-compiler keyword names originally absent, 1 is now recovered: opcode 122
-is the script conditional `if IsInRgn` (row 1175). German source phrase: the
-per-handler preamble at loc_82A8A65 pushes the literal `"if IsInRgn:%s"`
-from 0x86ef651, which is the keyword the engine prints at runtime when the
-conditional fails; the handler reads [ecx+0xA86Ch] and compares against the
-resolved region id. Twenty names remain absent, but only as a
-language-vocabulary gap: sixteen of them (0, 27-34, 39-44, 47) sit below
-the 0x3A dispatch entirely, three (101, 102, 123) fall in the default-case
-column of jpt_82A781F, and one (111) has a non-German literal "hero" at
-its handler. The literal-byte case table at 0x86f4298 is pure binary, with
-Twelve of the 21 originally missing compiler names are now recovered. After
-row 1175 (opcode 122 = `if IsInRgn`), row 1176 (opcodes 27-34 named via
-the quest-config directive mappers sub_81B88CA / sub_81B8978 in the
-second quest-pool config parser sub_81BAF28: 27=MaxOffen, 28=Delay,
-29=Rettungsmission, 30=ToDoBloecke, 31=Dialog, 32=Belohnungen,
-33=HideTmpToDo, 34=Schatzsuche) and row 1177 (opcode 123 = SelfTriggerQuest,
-via the German runtime literal `"SelfTriggerQuest%d"` at 0x86e4550), nine
-names remain absent. They are: 0, 39, 40, 41, 42, 43, 44, 47 (no German
-runtime literal in their handlers), 101 and 102 (in the default-case
-column of jpt_82A781F), and 111 (handler literal is the English word
-`"hero"`). The literal-byte case table at 0x86f4298 is pure binary, with
-no German comments.
+Findings 1175–1177 identify ten of those 21 by other routes: the runtime
+literals for 122 (`if IsInRgn`) and 123 (`SelfTriggerQuest`), and the
+quest-config directives for 27–34 (`MaxOffen`, `Delay`, `Rettungsmission`,
+`ToDoBloecke`, `Dialog`, `Belohnungen`, `HideTmpToDo`, `Schatzsuche`).
+Those findings supply no compiler keyword for 0, 39–44, 47, 101, 102 or
+111. A shared number in another dispatcher does not by itself prove the
+same operation. The later two-stage dispatch analysis below qualifies
+these readings by interpreter and operand shape.
 
 Six were named this round from strings reachable *within two calls* of the
 handler rather than inside it — 17 award experience, 20 quest-in-sector
@@ -900,8 +889,7 @@ named "reset equipment" on the strings alone — but its operands are
 `(res:TEXT, small id)` carrying quest prose, so the string belongs to
 something deeper. It is left unnamed.
 
-The remaining lever for the rest is the decompiler, which has not been pointed
-at these handlers. Harvesting *named callees* instead of strings does not work
+Harvesting *named callees* instead of strings did not work
 here: the handlers reach C++ objects almost entirely through vtable dispatch,
 so 115 of 141 reach no named function at all and the 26 that do nearly all
 reach the same shared pair.

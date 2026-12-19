@@ -11,14 +11,17 @@ tables, no memory dumps. Those stay in a private workspace by design, and the
 Public development research, not a claim of a finished game. Current engine
 behavior is recorded in the
 [engine development status](https://github.com/openheilig/engine/blob/main/docs/development-status.md).
-The September29 audit and older milestone documents are historical evidence;
+The September 29 audit and older milestone documents are historical evidence;
 later implementation does not turn native-parity gaps into completed gates.
 Private workflow proposals, capture payloads and operational ledgers are not
 part of the source update.
 
 ## Project status and evidence coverage
 
-The engine is a **playable early alpha**, not a complete Sacred replacement.
+As of 2026-12-19, the local engine checkout is a **playable early alpha**
+targeting Godot 4.8 stable. The three local checkouts differ from their
+respective public `main` branches; use the engine revision you have for
+build requirements. The results below are dated observations, not a release.
 Its strongest end-to-end evidence is a bounded Seraphim opening through
 dialogue/quests, combat, generated loot, equipment and Save/Load/Continue.
 Broader classes, campaigns and full retail parity remain open.
@@ -36,7 +39,19 @@ item, trade and mount rules; and matched-state presentation/audio comparisons.
 The [engine priorities](https://github.com/openheilig/engine#next-priorities)
 describe the next playable handoffs. The December 5 engine snapshot documents
 ordinary Ancaria play to Quest 44 and Underworld play to the Quest 32 cold save,
-with mounted coverage of later Underworld transitions.
+with mounted Underworld checks through Quest 37. The mounted checks do not
+extend the ordinary-play result or establish native parity.
+
+The [research dashboard](progress.md) combines dated measurements with
+repeatable binary checks. Its [identity census](engine/decompilation-coverage.md)
+counts Linux call targets; the [export audit](engine/decompilation-corpus.md)
+counts records across eight builds. Neither measures how much of the game is
+implemented. Likewise, a reading for every [script record](formats/script-bytecode.md)
+in the census does not mean every hook runs in the port.
+
+[Findings 1712–1714](log/autoresearch-results.tsv) distinguish observing
+movement and passing intermediate cells from completing the requested move.
+Those native attempts did not establish the later encounter or save sequence.
 
 Consult [open questions](open-questions.md) and the
 [findings ledger](log/autoresearch-results.tsv) for specific unresolved claims.
@@ -56,17 +71,17 @@ checks the original records and validates new entries against the current format
 | hero saves | [formats/pax-saves.md](formats/pax-saves.md) | Read |
 | script bytecode and opcodes | [formats/script-bytecode.md](formats/script-bytecode.md) | Read |
 | the rules and tunables | [formats/balance-bin.md](formats/balance-bin.md) | Read |
-| to draw the interface | [formats/ui-taskbar.md](formats/ui-taskbar.md) | Partial |
+| to draw the interface | [formats/ui-taskbar.md](formats/ui-taskbar.md) | Read |
 | how combat resolves | [engine/combat-formulas.md](engine/combat-formulas.md) | Partial |
 | the Seraphim quest/encounter/item/save source findings | [engine/seraphim-native-route.md](engine/seraphim-native-route.md) | Native/engine parity remains unqualified |
 | what the Linux port is built on | [engine/tech-stack.md](engine/tech-stack.md) | Solved |
-| whether RAD's own runtime can check our `.GRN` decode | [engine/granny-runtime-oracle.md](engine/granny-runtime-oracle.md) | Blocked |
+| whether RAD's own runtime can check our `.GRN` decode | [engine/granny-runtime-oracle.md](engine/granny-runtime-oracle.md) | Native 1.x controls exercised; Granny 2 conversion blocked |
 | which binary to open | [builds/build-survey.md](builds/build-survey.md) | Solved |
-| **how far decompilation has come** | [progress.md](progress.md) | Living dashboard, regenerated from the binary |
+| **how far decompilation has come** | [progress.md](progress.md) | Generated dashboard: dated censuses and repeatable checks |
 | how to name a function | [method/naming-oracle.md](method/naming-oracle.md) | Standing |
 | which instrument to reach for | [method/instruments.md](method/instruments.md) | Standing |
 | **how not to fool yourself** | [method/discipline.md](method/discipline.md) | Standing |
-| everything still unanswered | [open-questions.md](open-questions.md) | — |
+| unresolved claims and corrections | [open-questions.md](open-questions.md) | Index |
 
 Read `method/discipline.md` before doing any measurement. Every rule in it
 was learned by getting it wrong first.
@@ -80,7 +95,8 @@ engine/             engine behaviour: tech stack, recovered formulas, oracles
 builds/             retail/prerelease build roles and independent references
 method/             the techniques, and the mistakes that shaped them
 log/                the append-only findings log
-open-questions.md   every open item from every document, in one list
+open-questions.md   index of open items and corrections
+progress.md         generated research dashboard
 ```
 
 ## The shape of a document
@@ -145,7 +161,7 @@ Anything not stated is not claimed. Open questions are marked as open.
 This is one of three repositories:
 
 - [engine](https://github.com/openheilig/engine) — the reimplementation: an open Sacred Gold engine on
-  Godot 4.7 that reads your own retail install.
+  Godot that reads your own retail install.
 - [tools](https://github.com/openheilig/tools) — the analysis and extraction tools, and the Python half
   of every parity gate.
 

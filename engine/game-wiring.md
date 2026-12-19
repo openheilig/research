@@ -1,9 +1,11 @@
-# How retail wires itself together, and where the port stands
+# How retail wires itself together
 
-**Status:** Standing
-**Purpose:** The one document that answers "what is linked to what" — retail's
-own call order, each link's file, and whether this port has it. Written because
-the project had eleven format documents and no map of how the formats meet.
+**Status:** Historical integration observations.
+**Purpose:** Map retail's call order to the files each step reads. Port support
+and gaps below refer to the cited findings. See the [engine development
+status](https://github.com/openheilig/engine/blob/main/docs/development-status.md)
+for current playable routes and [open questions](../open-questions.md) for
+later corrections.
 
 Provenance: the new-game trace through `install/sacred` (findings log rows
 954–963), plus the readers and gates named per row. Combat and regeneration
@@ -131,7 +133,7 @@ a research gap — so this list no longer describes what is left.
 | 6 | The AT/PA base | **Closed.** `0.5·(STR+DEX)` and `0.2·STR + 0.8·DEX`. The MVP fight is 31%, entirely derived. |
 | 7 | Clip selection | **Closed.** The action is readable from the clip name even though the character is not; all five buildable bodies now play their IDLE instead of whatever scored highest. |
 
-### The current gap list (row 1052)
+### Gap list at finding 1052
 
 Ranked by effort, then by how much each unblocks. Each row cites what shows the
 gap is real, because the previous list stayed on this page for four days after
@@ -762,4 +764,5 @@ derivation found before any of #2 can start.
   pixels (row 1104).
 
 - **`height_scale`** in `sector_view.gd` is still an admitted guess of 1.0.
-- **Eight of 3421 animation clips** do not decode.
+- ~~Eight of 3421 animation clips do not decode.~~ [Finding 1235](../formats/granny-grn.md)
+  records 3,415 decoded entries and six refusals after the storage-flag fix.

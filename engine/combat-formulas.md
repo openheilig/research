@@ -5,13 +5,11 @@ confirmed live on retail; resistances and elemental channels still unexercised
 **Purpose:** The combat arithmetic: to-hit end to end, the derived-stat kernel
 that feeds damage and resistance, and the resolution step that consumes them.
 
-Two things are recovered. **To-hit** is read end to end in two binaries —
-`armalion.exe` and `armalion_us.exe`, **both 2001 prerelease**, so "two
-binaries" is not "two generations", and **retail has never been checked**.
-Its call site in the prerelease also drops one of the four inputs; see the
-warning under *To-hit*. The **derived-stat pass** -- how a creature's damage
-and resistance numbers are built from its attributes and the balance table --
-is read off retail Linux and is confirmed only there.
+The first to-hit formula is from two **2001 prerelease** binaries,
+`armalion.exe` and `armalion_us.exe`. Their call site drops one of four
+inputs. Linux retail uses a different ratio, observed in combat (row 1035).
+Its derived-stat and damage samples do not establish nonzero resistance
+or elemental behaviour.
 
 ## To-hit
 

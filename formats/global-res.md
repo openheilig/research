@@ -63,7 +63,7 @@ Headline segmentation must use the same prepared sequence for tokens and
 raw substring offsets, otherwise `<n>` corrupts offsets or overruns the token array.
 
 
-## The symbolic namespace is NOT in this install
+## The symbolic namespace resolves after correcting the hash
 
 **This section previously concluded that the symbolic namespace was absent
 from the install. That was wrong, and the cause was our own arithmetic — see
@@ -266,10 +266,9 @@ shared with Vampirism (9419) and Trap Lore (9426). Dwarven Lore is **not**
 among them; that was an artefact of reading the switch cases in address order
 when the jump table is a permutation.
 
-## Why only numeric names resolve — closed
+## Numeric resource IDs in Armalion
 
-The by-name namespace holds only numeric names, and this is not an artefact of
-retail. The Armalion prerelease ships **`Scripts/us/resource.txt`, the source
+The Armalion prerelease ships **`Scripts/us/resource.txt`, the source
 `RESOURCE.PAK` was compiled from**, and every resource in it is declared by
 integer:
 
@@ -286,8 +285,8 @@ range is 1..8191, and the type field is `1` in every one. That is exactly the
 
 So resources were addressed by number from the beginning. Armalion indexed
 `RESOURCE.PAK` by that number directly; retail replaced the direct index with
-a hash of the number's decimal string. Nothing was ever named in words, so
-nothing was lost in the change — there is no missing vocabulary to look for.
+a hash of the number's decimal string. Numeric declarations in this earlier
+file do not rule out symbolic names in retail.
 
 Incidentally the file is the Armalion hero list, and it is *Das Schwarze
 Auge* to the bone: `AMAZON`, `MAGE`, `ELF`, `WITCH`, `BORON PRIESTESS`,
@@ -345,18 +344,11 @@ symbolic name recovered has to come from outside it.
 
 ## Open
 
-**Not every `res:` operand is numeric, and some resolve to nothing.** Of the
-1,521 `res:` display-name references the eight `startcode.bin` files carry,
-144 are `res:D1Dorf_01` … `res:D1Dorf_18` — 18 word names repeated across all
-eight character classes. They resolve under **neither** namespace: not by
-slot, because the tail is not an integer, and not by hash, because no such
-name is in the file (the substring `Dorf` appears in none of its 23,123
-entries). The retail engine cannot resolve them either — its tag handler
-`strtol`s the tail, which gives 0, and resource 0 does not exist. They are
-dangling references in the shipped data.
-
-That does not contradict the section above: `global.res` still contains only
-numeric names. It is the *references* that are not all numeric.
+The earlier claim that 144 village-name references were dangling was
+refuted by finding 954. The corrected hash resolves all 1,521 NPC names
+in the eight trees. For quest text, distinguish a static key from the key
+constructed at runtime: the static `QuestBook` count alone cannot show
+whether a particular message appears in play.
 
 ---
 Provenance: `tools/formats/globalres.py`, whose self-check runs on every

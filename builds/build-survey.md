@@ -24,8 +24,9 @@ behaviour there, then confirm it against the binary that actually ships.
 | Gold 2.28 retail (2006-10-13) | What the rules layer actually looks like when shipped: tunables moved out of code into `balance.bin`, 380 named keys, the Excel exporter. |
 | LGP Linux `sacred` 1.0.02 (2010) | **The binary this project runs.** Stripped, but Itanium RTTI intact — 318 classes recovered. Confirm here; recover elsewhere. |
 
-Two builds were closed on cheap external measurement without an IDA session
-at all — Gold 2.28 Russian retail among them.
+The initial survey answered two build comparisons without an IDA session,
+including Gold 2.28 Russian retail. The later [export audit](../engine/decompilation-corpus.md)
+includes a separate Russian export; its build list serves a different purpose.
 
 ## A third debug build, from its `DEBUG.LOG` alone, 2026-08-25
 
