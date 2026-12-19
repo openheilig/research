@@ -27,7 +27,7 @@ establish a grade. Keep the original and the correction. Legacy dates are
 not measurements. The private relation index distinguishes exact address
 candidates from interior references and unmatched values. Different builds,
 different entry boundaries and plain data can share a number. Only the
-explicit assessment registry assigns semantic credit.
+explicit assessment registry assigns credit above S1b.
 
 Each log ID also gets one **inferred** category from its result slug and
 opening clause. Missing bodies stay missing; corrections and refutations
@@ -45,7 +45,7 @@ candidates not already graded in a study. The source column is a log ID,
 a Markdown block's starting line or a JSON pointer. S0 here explicitly
 withholds credit: examples include range endpoints, constructor clones,
 unreachable code, grouped helper lists and superseded leads. S1 and S2
-are **inferred branch** assessments, capped at S1 for owner and byte
+are **inferred branch** assessments, capped at S1b for owner and byte
 coverage. Doctor checks each source still mentions that exact candidate.
 Do not infer function identity from an interior mention. The index covers
 recognizable address forms, not every possible shorthand in historical prose.
@@ -65,7 +65,7 @@ destruction chain, or another build's early return.
 
 ## Keep the evidence layers separate
 
-- **Recovery:** the [retained corpus](decompilation-corpus.md) accounts for source forms and external interfaces over eight builds. Pseudocode, disassembly, RTTI, names, and identity joins are inputs to research, not semantic credit on their own.
+- **Recovery:** the [retained corpus](decompilation-corpus.md) accounts for source forms and external interfaces over eight builds. Identity joins can establish identity or suggest purpose, not algorithm correctness.
 - **Semantics:** a registry `records` entry describes one original `linux1002` function start. `address` is a virtual address from the read-only `native.sqlite` `functions` table, with `build = 'linux1002'` and `variant = 'original'`. Normalize it to a lowercase `0x`-prefixed string. Do not enter an internal instruction, data constant, supplement, or address in another build as a second original function.
 - **Implementation and retail parity:** `behaviours` links matching scopes in the engine's catalogue, not equivalent functions in its source. Implementation evidence shows that a path exists and has been exercised; parity requires an applicable comparison against retail. A behaviour link does not confer either status. An unlinked original function can still be understood.
 
@@ -77,13 +77,23 @@ Levels are cumulative within the recorded scope. Use the lowest supported level 
 
 | Level | What the record establishes |
 |---|---|
-| S1 · Role | A defensible purpose for the function or selected branch. A name, slot, or matching offset alone is not enough. |
+| S1a · Structural identity | A symbol, RTTI class and slot, or stronger purpose evidence. |
+| S1b · Purpose | A documented role or a purpose inferred from an assertion, descriptive symbol or explicit cross-build correspondence. |
 | S2 · Interface | Relevant inputs, outputs, dependencies, and fields or state, beyond a role label. |
 | S3 · Algorithm | The calculation or state transition, including effects, ordering, and material guards or exceptions. |
 | S4 · Independent verification | S3 plus a separate check that could have disagreed: original runtime entry/exit values, a separate conformance measurement, or an applicable independent oracle. Name the cases actually exercised. |
 | S5 · Reimplementation spec | S4 plus a contract complete enough to implement the stated scope without translating the original code: inputs, outputs, effects and ordering, numeric rules or failure boundaries, exclusions, and acceptance cases. This does not certify that the port implements it. |
 
-`scope: function` grades the complete function at the stated level. `scope: branch` grades only the path named in `title` and documented in `spec`; report these levels separately and cap any whole-function role credit from them at S1. Keep one row per address per study. `progress_claim` retains every study.
+Version 3 counts S1a and S1b cumulatively, once per eligible Linux address.
+A generic slot such as `cCreature__vf27` gets S1a only. Assertion names such
+as `cCreature__pickupItem` support inferred S1b. Unqualified labels like
+`handler` do not. Matching Armalion class/method spelling corroborates a
+name, never a body. The `cross_build` entries cite specific Linux and Gold
+ENG/RUS starts in the [route study](seraphim-native-route.md); identical
+slot numbers or class names alone do not transfer a purpose. Automated
+evidence does not count as reviewed. Earlier snapshots retain unsplit S1.
+
+`scope: function` grades the complete function at the stated level. `scope: branch` grades only the path named in `title` and documented in `spec`; report these levels separately and cap any whole-function role credit from them at S1b. Keep one row per address per study. `progress_claim` retains every study.
 For the owner rollup, select the highest whole-function grade after the
 branch cap. Break ties by reviewed status, whole-function scope, then
 within-scope level and registry order. Merge behaviour links without

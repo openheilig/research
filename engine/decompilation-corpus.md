@@ -121,6 +121,12 @@ names. A document role is an annotation, not a `best_name` source. Neither
 ratio measures semantic recovery, and subtracting them does not measure
 progress.
 
+For the version 3 gameplay inventory, `progress_identity` retains the Linux
+name, evidence routes, exclusion status and specific cross-build references.
+RTTI-only slots are structural. Assertion-derived purposes are inferred.
+Legacy document fragments are not promoted simply because they mention
+an address; the scoped assessment records carry the document evidence.
+
 ## Cross-binary class matrix
 
 `analysis/rtti/class-sets/class-matrix.tsv` — 439 distinct class names over

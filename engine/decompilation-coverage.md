@@ -30,6 +30,11 @@ Version 2 indexes the full [findings log](../log/README.md) and includes
 separate scoped assessments from each study family. Neither address mentions
 nor negative or superseded findings automatically add a callable identity.
 
+Version 3 separates **S1a** (structural identity or better) from **S1b**
+(identified purpose or better) on eligible staged Linux owners. The
+[dashboard](../progress.md#identity-evidence) reconciles the overlapping
+sources. This does not revise the August callable census below.
+
 ## Coverage
 
 | | Count |

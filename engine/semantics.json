@@ -1,5 +1,13 @@
 {
-  "version": 2,
+  "version": 3,
+  "cross_build": [
+    {"linux1002":"0x0825e2f2","win228eng":"0x0046c160","gold228-rus":"0x0046c540","line":78,"role":"StartQuest lifecycle"},
+    {"linux1002":"0x0825ffe2","win228eng":"0x0046cbe0","gold228-rus":"0x0046cfc0","line":78,"role":"Finish quest lifecycle"},
+    {"linux1002":"0x080c6348","win228eng":"0x006172c0","gold228-rus":"0x00617640","line":94,"role":"Ground-press fallback command"},
+    {"linux1002":"0x08249872","win228eng":"0x004fb7e0","gold228-rus":"0x004fbbf0","line":292,"role":"Held-steering arithmetic"},
+    {"linux1002":"0x080c6172","win228eng":"0x00617030","gold228-rus":"0x006173b0","line":304,"role":"Stair command remapping"},
+    {"linux1002":"0x08106e7a","win228eng":"0x0040ca20","gold228-rus":"0x0040cb60","line":622,"role":"Mesh UV stream and diagonal offset"}
+  ],
   "assessments": ["assessments-combat.json", "assessments-formats.json", "assessments-log.json", "assessments-routes.json", "assessments-scripts.json"],
   "records": [
     {
