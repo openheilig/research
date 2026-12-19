@@ -52,8 +52,10 @@ ordinary Ancaria play to Quest 44 and Underworld play to the Quest 32 cold save,
 with mounted Underworld checks through Quest 37. The mounted checks do not
 extend the ordinary-play result or establish native parity.
 
-The [research dashboard](progress.md) combines dated measurements with
-repeatable binary checks. Its [identity census](engine/decompilation-coverage.md)
+The [progress dashboard](progress.md) separates source recovery, function
+identity, semantic understanding, implementation and retail parity. All
+74,592 retained records are accounted for; this includes external interfaces
+and disassembly. Its [identity census](engine/decompilation-coverage.md)
 counts Linux call targets; the [export audit](engine/decompilation-corpus.md)
 counts records across eight builds. Neither measures how much of the game is
 implemented. Likewise, a reading for every [script record](formats/script-bytecode.md)
@@ -87,7 +89,7 @@ checks the original records and validates new entries against the current format
 | what the Linux port is built on | [engine/tech-stack.md](engine/tech-stack.md) | Solved |
 | whether RAD's own runtime can check our `.GRN` decode | [engine/granny-runtime-oracle.md](engine/granny-runtime-oracle.md) | Native 1.x controls exercised; Granny 2 conversion blocked |
 | which binary to open | [builds/build-survey.md](builds/build-survey.md) | Solved |
-| **how far decompilation has come** | [progress.md](progress.md) | Generated dashboard: dated censuses and repeatable checks |
+| **recovery, implementation and retail parity** | [progress.md](progress.md) | Generated dashboard: dated censuses and repeatable checks |
 | how to name a function | [method/naming-oracle.md](method/naming-oracle.md) | Standing |
 | which instrument to reach for | [method/instruments.md](method/instruments.md) | Standing |
 | **how not to fool yourself** | [method/discipline.md](method/discipline.md) | Standing |
