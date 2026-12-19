@@ -7,6 +7,11 @@ Start with the [research dashboard](../progress.md) for the dated counts.
 The runtime observations, port experiments and design notes below have
 different scopes.
 
+The [corpus classification](progress-method.md#corpus-classification) covers
+this checkout's documents, data tables and finding IDs. The [registry](semantics.json)
+lists the assessment files; its reviewed claims are narrower than the search
+index. Read a record's scope and locator before relying on its grade.
+
 | Document | What |
 |---|---|
 | [tech-stack.md](tech-stack.md) | What the Linux port is made of, measured from the binary rather than from documentation — 615 dynamic imports, what LGP swapped in for the Windows middleware, and the class information that survived stripping. |

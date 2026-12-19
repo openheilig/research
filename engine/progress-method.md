@@ -2,10 +2,71 @@
 
 The [semantic registry](semantics.json) describes selected original Linux functions and individual research findings. It measures what can be explained or specified, not how much of the game works.
 
+## Corpus classification
+
+Version 2 keeps the initial registry and adds scoped assessments for
+[combat](assessments-combat.json), [formats](assessments-formats.json),
+[the findings log](assessments-log.json), [routes](assessments-routes.json)
+and [scripts](assessments-scripts.json). The locator identifies the actual
+claim. S0 means only that a source form is available. One Linux owner gets
+at most one score; higher branch grades are reported separately.
+
+Every tracked or newly authored non-ignored research source is indexed,
+except the license, Git policy, dashboard outputs and their two histories.
+Markdown headings, paragraphs, lists, table rows and fenced examples are
+located by starting line. TSV data rows use physical lines, including suffix
+IDs and the historically empty findings. JSON uses record/key pointers.
+Repeated compiler headers are not data. Later opcode readings are not
+compiler names. Mirrored JSON and TSV entries remain separate references,
+not new gameplay behaviours. Input hashes cover headers and whitespace too.
+
+Topics and evidence signals are overlapping search aids. In particular a
+finding can describe a failed attempt and a verified sub-operation. Search
+hits, proposed work, historical corrections and mentions of tests do not
+establish a grade. Keep the original and the correction. Legacy dates are
+not measurements. The private relation index distinguishes exact address
+candidates from interior references and unmatched values. Different builds,
+different entry boundaries and plain data can share a number. Only the
+explicit assessment registry assigns semantic credit.
+
+Each log ID also gets one **inferred** category from its result slug and
+opening clause. Missing bodies stay missing; corrections and refutations
+take priority over mentions of a passing probe. Topic tags may overlap.
+`progress_reference` links textual row/finding mentions to existing log
+IDs, not claims of agreement. A cross-reference can be a refutation.
+The 141 static opcode slots, 113 with records, 120 compiler names and
+later readings have different denominators. In particular opcode 42 has
+4,950 records but no dedicated handler.
+
+### Exact-start triage
+
+The [citation review](citation-review.tsv) covers eligible start-address
+candidates not already graded in a study. The source column is a log ID,
+a Markdown block's starting line or a JSON pointer. S0 here explicitly
+withholds credit: examples include range endpoints, constructor clones,
+unreachable code, grouped helper lists and superseded leads. S1 and S2
+are **inferred branch** assessments, capped at S1 for owner and byte
+coverage. Doctor checks each source still mentions that exact candidate.
+Do not infer function identity from an interior mention. The index covers
+recognizable address forms, not every possible shorthand in historical prose.
+
+### Constant success leaf
+
+The Linux leaf `0x082c3bc0` returns integer 1 regardless of arguments,
+receiver contents or previous return-register value. It reads no object or
+argument, changes no caller argument bytes, restores the frame and leaves
+argument cleanup to the caller. A port can return success without accessing
+a location or unregistering anything. Check distinct argument patterns
+and incoming return values, unchanged caller storage and balanced return.
+[Finding 1499](../log/autoresearch-results.tsv) records four independent
+call cases and a rejected zero-return mutation. It corrects 1498; 1500
+records the bounded verifier. This does not cover the caller, a recursive
+destruction chain, or another build's early return.
+
 ## Keep the evidence layers separate
 
 - **Recovery:** the [retained corpus](decompilation-corpus.md) accounts for source forms and external interfaces over eight builds. Pseudocode, disassembly, RTTI, names, and identity joins are inputs to research, not semantic credit on their own.
-- **Semantics:** a version-1 `records` entry describes one original `linux1002` function start. `address` is a virtual address from the read-only `native.sqlite` `functions` table, with `build = 'linux1002'` and `variant = 'original'`. Normalize it to a lowercase `0x`-prefixed string. Do not enter an internal instruction, data constant, supplement, or address in another build as a second original function.
+- **Semantics:** a registry `records` entry describes one original `linux1002` function start. `address` is a virtual address from the read-only `native.sqlite` `functions` table, with `build = 'linux1002'` and `variant = 'original'`. Normalize it to a lowercase `0x`-prefixed string. Do not enter an internal instruction, data constant, supplement, or address in another build as a second original function.
 - **Implementation and retail parity:** `behaviours` links matching scopes in the engine's catalogue, not equivalent functions in its source. Implementation evidence shows that a path exists and has been exercised; parity requires an applicable comparison against retail. A behaviour link does not confer either status. An unlinked original function can still be understood.
 
 The index contains 16,004 original Linux records; a function outside this selection is unassessed here. The staged Linux build identity in the index is SHA-256 `55ede8a88103672d48ecc28c440f59c92ec4365a77b0399ca95a67bd8681c995`. This is not a claim that the staged and installed images are byte-identical. Use the existing source/byte binding where a live finding applies, and keep Windows builds separate. The August callable census used a different, 13,716-callable denominator; do not combine it with this registry or present either as overall game completion.
@@ -22,7 +83,11 @@ Levels are cumulative within the recorded scope. Use the lowest supported level 
 | S4 · Independent verification | S3 plus a separate check that could have disagreed: original runtime entry/exit values, a separate conformance measurement, or an applicable independent oracle. Name the cases actually exercised. |
 | S5 · Reimplementation spec | S4 plus a contract complete enough to implement the stated scope without translating the original code: inputs, outputs, effects and ordering, numeric rules or failure boundaries, exclusions, and acceptance cases. This does not certify that the port implements it. |
 
-`scope: function` grades the complete function at the stated level. `scope: branch` grades only the path named in `title` and documented in `spec`; report these levels separately and cap any whole-function role credit from them at S1. Keep one row per address. If a checked arm does not cover its siblings, do not silently relabel it as a whole function. The `system` is the primary owner of the recorded claim, not an inventory of every subsystem that calls it.
+`scope: function` grades the complete function at the stated level. `scope: branch` grades only the path named in `title` and documented in `spec`; report these levels separately and cap any whole-function role credit from them at S1. Keep one row per address per study. `progress_claim` retains every study.
+For the owner rollup, select the highest whole-function grade after the
+branch cap. Break ties by reviewed status, whole-function scope, then
+within-scope level and registry order. Merge behaviour links without
+duplicating an address, its bytes or its role credit. If a checked arm does not cover its siblings, do not silently relabel it as a whole function. The `system` is the primary owner of the recorded claim, not an inventory of every subsystem that calls it.
 
 `reviewed` means the cited sources were checked against this particular claim, including known corrections. `inferred` means the record is a lead rather than a checked semantic conclusion. Neither label grants formal native source/CFG admission. Use a project-relative `research/` path for `spec` and, at S4 or S5, a path for the independently obtained evidence; otherwise `evidence` is null. A second write-up of the same static recovery, an available pseudocode body, or a port test against its own expected output is not independent verification. An actual failed route can verify a sub-operation without certifying arrival or a later action.
 

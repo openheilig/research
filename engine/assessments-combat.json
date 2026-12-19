@@ -1,0 +1,339 @@
+{
+  "records": [
+    {
+      "address": "0x080dc90c", "scope": "branch", "system": "ui",
+      "title": "Fetch attack and defence ratings for character-sheet text",
+      "level": 2, "review": "reviewed", "spec": "research/engine/combat-formulas.md",
+      "locator": "Retail's own shape — caller table, character-sheet text builder", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x0812ba04", "scope": "branch", "system": "combat",
+      "title": "Parse the six-integer OffLevel and LevelKap balance arrays",
+      "level": 3, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 958", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x08138200", "scope": "branch", "system": "items",
+      "title": "Family-22 definition eligibility under the worn-arm type guard",
+      "level": 2, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1549", "evidence": null, "behaviours": ["items-backpack-placement"]
+    },
+    {
+      "address": "0x0814d1cc", "scope": "branch", "system": "items",
+      "title": "Resolve an equipped definition's weapon row through its reverse index",
+      "level": 4, "review": "reviewed", "spec": "research/formats/granny-grn.md",
+      "locator": "Equipped weapon input; finding 1335 describes the reverse index; finding 1245 excludes its neighbour in two native snapshots",
+      "evidence": "research/log/autoresearch-results.tsv", "behaviours": []
+    },
+    {
+      "address": "0x0814d288", "scope": "branch", "system": "items",
+      "title": "Stamp weapon definition row links before generated-type inheritance",
+      "level": 3, "review": "reviewed", "spec": "research/formats/pak-containers.md",
+      "locator": "Generated weapon definitions — finding 1250, reverse-index stamping and inherited-field preservation", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x08150646", "scope": "function", "system": "characters",
+      "title": "Write creature definition records without a per-creature loot table",
+      "level": 1, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1323, 86-byte creature record writer", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x0815970c", "scope": "branch", "system": "characters",
+      "title": "Return no creature definition for a zero CIF link rather than record zero",
+      "level": 3, "review": "reviewed", "spec": "research/formats/creature-pak.md",
+      "locator": "Normalized links: zero is not the dummy record, lines 88–95", "evidence": null, "behaviours": ["combat-death-loot"]
+    },
+    {
+      "address": "0x08159742", "scope": "branch", "system": "characters",
+      "title": "Class lookup treats zero-link playable aliases 2, 8 and 9 as class 1",
+      "level": 3, "review": "reviewed", "spec": "research/formats/creature-pak.md",
+      "locator": "Normalized links: zero is not the dummy record, lines 96–99", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x08159afe", "scope": "function", "system": "items",
+      "title": "Supply a potion for the generic drop producer's consumable arm",
+      "level": 1, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1323, separate potion path", "evidence": null, "behaviours": ["combat-death-loot"]
+    },
+    {
+      "address": "0x0815d5ec", "scope": "branch", "system": "items",
+      "title": "Worn slot 5 delegates arm-equipment eligibility to the family predicate",
+      "level": 2, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1549, correction to the earlier family-22 exclusion", "evidence": null, "behaviours": ["items-backpack-placement"]
+    },
+    {
+      "address": "0x0815fa38", "scope": "branch", "system": "items",
+      "title": "Write an equipment owner reference and mark it with relation bit 0x400",
+      "level": 4, "review": "reviewed", "spec": "research/engine/generated-equipment-witness-proposal-2026-10-16.md",
+      "locator": "Complete selected code, owner 0815FA38; finding 1402 sees the paired owner and tag on live equip of the acquired weapon",
+      "evidence": "research/log/autoresearch-results.tsv", "behaviours": ["items-backpack-placement"]
+    },
+    {
+      "address": "0x081806dc", "scope": "branch", "system": "characters",
+      "title": "Clamp the highest hero level to an adjusted nonzero sector band, with an in-band zero-or-one increment",
+      "level": 3, "review": "reviewed", "spec": "research/engine/combat-formulas.md",
+      "locator": "The creature's level is a CLAMP on the hero's, not a draw; findings 956 and 958 resolve adjustment inputs", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x0819ae0e", "scope": "branch", "system": "combat",
+      "title": "Read an indexed cached, maximum or live HP word",
+      "level": 2, "review": "reviewed", "spec": "research/formats/ui-taskbar.md",
+      "locator": "Lines 642–649, 2026-10-06 HP channel attribution correction", "evidence": null, "behaviours": ["ui-health-gauge"]
+    },
+    {
+      "address": "0x0819ae2a", "scope": "branch", "system": "combat",
+      "title": "Address the selected HP pool for an explicit setter, distinct from the ordinary damage writer",
+      "level": 2, "review": "reviewed", "spec": "research/formats/ui-taskbar.md",
+      "locator": "Lines 642–649; finding 1398 locates ordinary damage in the separate resolution owner", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x0819ae44", "scope": "branch", "system": "combat",
+      "title": "Apply an explicit HP delta to one of three indexed pools with a shared maximum",
+      "level": 3, "review": "reviewed", "spec": "research/engine/combat-formulas.md",
+      "locator": "Hit points — shared add accessor; index bound, lower clamp and unindexed maximum", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x0819aec4", "scope": "function", "system": "characters",
+      "title": "Forward the creature's embedded combat block to the experience accumulator",
+      "level": 2, "review": "reviewed", "spec": "research/formats/ui-taskbar.md",
+      "locator": "Lines 637–639, addExperience wrapper and actor-to-block pointer adjustment", "evidence": null, "behaviours": ["characters-level-growth"]
+    },
+    {
+      "address": "0x081a6356", "scope": "branch", "system": "combat",
+      "title": "Handle type-selected special-death chest production separately from generic drops",
+      "level": 1, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1323, special-death champion chest switch", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x081a8636", "scope": "function", "system": "combat",
+      "title": "Base attack recovery on item property 13 and creature modifier 22, with an unarmed default",
+      "level": 3, "review": "reviewed", "spec": "research/formats/ui-taskbar.md",
+      "locator": "+0x4E0 / +0x4E4 is the RECOVERY timer, and its formula is recovered", "evidence": null, "behaviours": ["combat-melee-contact"]
+    },
+    {
+      "address": "0x081a98be", "scope": "branch", "system": "items",
+      "title": "Equip the same acquired instance into a worn slot and replace its world placement with an owner relation",
+      "level": 4, "review": "reviewed", "spec": "research/engine/generated-equipment-witness-proposal-2026-10-16.md",
+      "locator": "Complete selected code, owner 081A98BE; finding 1402 observes the live right-click, carried-to-worn change and owner/tag pair",
+      "evidence": "research/log/autoresearch-results.tsv", "behaviours": ["items-backpack-placement"]
+    },
+    {
+      "address": "0x081ada76", "scope": "branch", "system": "arts",
+      "title": "Use spell or combat-art definition resolution to assign record kind 1 or 2",
+      "level": 2, "review": "reviewed", "spec": "research/engine/combat-formulas.md",
+      "locator": "Which attribute is which — two checks agree; spell versus combat-art lookup", "evidence": null, "behaviours": ["arts-recovery-clocks"]
+    },
+    {
+      "address": "0x081ade98", "scope": "branch", "system": "items",
+      "title": "Ordinary carried pickup preserves the acquired instance and assigns the inventory owner",
+      "level": 4, "review": "reviewed", "spec": "research/engine/generated-equipment-witness-proposal-2026-10-16.md",
+      "locator": "Complete selected code, owner 081ADE98; finding 1402 observes the same generated instance move from ground to carried slot",
+      "evidence": "research/log/autoresearch-results.tsv", "behaviours": ["combat-death-loot", "items-backpack-placement"]
+    },
+    {
+      "address": "0x081f0da6", "scope": "branch", "system": "arts",
+      "title": "Apply a signed charge delta to matching art rows with kind overrides, ID grouping and flag-dependent scaling",
+      "level": 3, "review": "reviewed", "spec": "research/engine/combat-formulas.md",
+      "locator": "No creature attribute is in it, and that relocates the question, lines 1094–1113; not the ordinary per-frame countdown", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x081f55b0", "scope": "function", "system": "characters",
+      "title": "Evaluate the skill-rank balance curve, returning zero below rank one",
+      "level": 3, "review": "reviewed", "spec": "research/engine/combat-formulas.md",
+      "locator": "Where AT and PA come from — four-argument rank curve", "evidence": null, "behaviours": ["characters-learned-skill-ranks"]
+    },
+    {
+      "address": "0x081f596e", "scope": "branch", "system": "characters",
+      "title": "Multiply the attack and defence modifiers from the applicable owned skill slots",
+      "level": 3, "review": "reviewed", "spec": "research/engine/combat-formulas.md",
+      "locator": "Where AT and PA actually live; rank-curve calls and slot layout, with base ratings separately established in finding 959", "evidence": null, "behaviours": ["characters-learned-skill-ranks"]
+    },
+    {
+      "address": "0x081fa5aa", "scope": "branch", "system": "combat",
+      "title": "Return the hero attack rating from the base field and skill multiplier",
+      "level": 3, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 959, base attack × skill multiplier; finding 1035 distinguishes the inline fight path", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x081fa622", "scope": "branch", "system": "combat",
+      "title": "Return the hero defence rating from the base field and skill multiplier",
+      "level": 3, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 959, base defence × skill multiplier; finding 1035 distinguishes the inline fight path", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x081fa8d8", "scope": "branch", "system": "combat",
+      "title": "Apply the weapon effect range 0x321–0x328 as additive or percentage channel adjustments",
+      "level": 3, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1160, weapon effect decoding; no claim about the critical damage multiplier", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x0820e04c", "scope": "branch", "system": "characters",
+      "title": "Rebuild the six live attribute words with wrapped 32-bit growth and separate allocation bytes",
+      "level": 3, "review": "reviewed", "spec": "research/engine/combat-formulas.md",
+      "locator": "Six-attribute growth and numeric width, lines 1021–1029; separate from max-life recompute in the tested post-clear fixture", "evidence": null, "behaviours": ["characters-level-growth"]
+    },
+    {
+      "address": "0x0821369a", "scope": "branch", "system": "characters",
+      "title": "Use the original float32 factors at the ordinary XP difficulty, context and party bonus boundaries",
+      "level": 3, "review": "reviewed", "spec": "research/engine/combat-formulas.md",
+      "locator": "Ordinary XP bonus difficulty width — difficulty factor, count/byte context gate and party scalar; authored inputs only", "evidence": null, "behaviours": ["combat-death-loot", "characters-level-growth"]
+    },
+    {
+      "address": "0x08213ed6", "scope": "branch", "system": "characters",
+      "title": "Select the level-dependent XP award multiplier before the possible above-205 context modifier",
+      "level": 3, "review": "reviewed", "spec": "research/engine/combat-formulas.md",
+      "locator": "Award-side level multiplier; finding 1288 distinguishes static powered arms from the zero-call tutorial probe", "evidence": null, "behaviours": ["characters-level-growth"]
+    },
+    {
+      "address": "0x082140ea", "scope": "branch", "system": "characters",
+      "title": "Accumulate XP on the combat block and enter level-up work separately from the award producer",
+      "level": 2, "review": "reviewed", "spec": "research/engine/engine-revision-2026-09-29.md",
+      "locator": "6.3 XP gauge versus learning points; findings 1279 and 1528 distinguish threshold and reward consumption from the gauge", "evidence": null, "behaviours": ["characters-level-growth"]
+    },
+    {
+      "address": "0x082164bc", "scope": "function", "system": "characters",
+      "title": "Resolve the level through the XP threshold routine in the progression chain",
+      "level": 1, "review": "reviewed", "spec": "research/engine/combat-formulas.md",
+      "locator": "XP thresholds — solved by live observation; level lookup call and unresolved comparison boundary", "evidence": null, "behaviours": ["characters-level-growth"]
+    },
+    {
+      "address": "0x082185be", "scope": "branch", "system": "arts",
+      "title": "Decode an assigned combat-art slot by adding 270 to its packed index",
+      "level": 3, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1044, taskbar slot read from the high byte of flags", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x0821865a", "scope": "branch", "system": "arts",
+      "title": "Encode an assigned combat-art slot as slot minus 270 in the high flag byte",
+      "level": 3, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1044, taskbar slot write", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x08218774", "scope": "branch", "system": "arts",
+      "title": "Treat a combat-art remaining time at or below 0.01 as ready",
+      "level": 3, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1044, original readiness check", "evidence": null, "behaviours": ["arts-melee-attack", "arts-recovery-clocks"]
+    },
+    {
+      "address": "0x08218b04", "scope": "branch", "system": "characters",
+      "title": "Offer up to eight unlearned entries from the hero's sixteen allowed skill bytes",
+      "level": 3, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1710, source-backed skill offers; measured UI was the port", "evidence": null, "behaviours": ["characters-learned-skill-ranks"]
+    },
+    {
+      "address": "0x08218bb6", "scope": "branch", "system": "characters",
+      "title": "Learn a newly chosen skill at permanent rank one and debit the separate learning point",
+      "level": 3, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1710, new skill versus increasing an owned rank", "evidence": null, "behaviours": ["characters-learned-skill-ranks"]
+    },
+    {
+      "address": "0x08219c44", "scope": "branch", "system": "arts",
+      "title": "Look up a combat-art record using its 16-bit art ID",
+      "level": 2, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1044, art record +0x04 identity and lookup", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x08219fce", "scope": "branch", "system": "arts",
+      "title": "Keep served recharge seconds when a rank change increases the recomputed total",
+      "level": 3, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1044, save old total then add only its positive increase to remaining; findings 1045–1046 correct total ownership", "evidence": null, "behaviours": ["arts-recovery-clocks"]
+    },
+    {
+      "address": "0x0821a654", "scope": "function", "system": "characters",
+      "title": "Supply the occupied-skill count used in learning-point allocation",
+      "level": 2, "review": "reviewed", "spec": "research/engine/engine-revision-2026-09-29.md",
+      "locator": "6.3 XP gauge versus learning points; finding 1279 withdraws the XP-gauge attribution", "evidence": null, "behaviours": ["characters-learned-skill-ranks"]
+    },
+    {
+      "address": "0x0821a67a", "scope": "function", "system": "characters",
+      "title": "Look up the slot for an already-learned skill",
+      "level": 2, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1708, learned-rank operation slot lookup", "evidence": null, "behaviours": ["characters-learned-skill-ranks"]
+    },
+    {
+      "address": "0x0821a6cc", "scope": "branch", "system": "characters",
+      "title": "Read the permanent skill rank without its temporary bonus in query mode 1",
+      "level": 2, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1708, permanent-only rank query", "evidence": null, "behaviours": ["characters-learned-skill-ranks"]
+    },
+    {
+      "address": "0x0821a71c", "scope": "branch", "system": "characters",
+      "title": "Scan the combat block's eight kind slots and fetch the matching modifier value",
+      "level": 3, "review": "reviewed", "spec": "research/formats/ui-taskbar.md",
+      "locator": "Recovery timer section, paragraph beginning 'base is +40'", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x0821a75c", "scope": "branch", "system": "characters",
+      "title": "Debit the point pool when increasing a learned skill's permanent rank",
+      "level": 2, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1708, existing rank spend", "evidence": null, "behaviours": ["characters-learned-skill-ranks"]
+    },
+    {
+      "address": "0x08230916", "scope": "branch", "system": "combat",
+      "title": "Supply the threshold consumed by the critical-hit roll",
+      "level": 1, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1160, critical-roll threshold call; final damage multiplier remains unknown", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x082d0146", "scope": "branch", "system": "items",
+      "title": "Gate a matching authored drop row on its predicate and probability after time-based seeding",
+      "level": 2, "review": "reviewed", "spec": "research/engine/generated-equipment-witness-proposal-2026-10-16.md",
+      "locator": "Complete selected code, owner 082D0146; not a guaranteed authored drop", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x08306c6a", "scope": "branch", "system": "arts",
+      "title": "Find a combat-art definition by ID in the compiled 120-byte record table",
+      "level": 3, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1048, ID offset, scan range and record stride", "evidence": null, "behaviours": ["arts-recovery-clocks"]
+    },
+    {
+      "address": "0x08306d8a", "scope": "function", "system": "arts",
+      "title": "Compute a combat-art regeneration total from its float base and per-level coefficient",
+      "level": 3, "review": "reviewed", "spec": "research/engine/combat-formulas.md",
+      "locator": "Combat-art regeneration — coefficient table and No creature attribute is in it", "evidence": null, "behaviours": ["arts-recovery-clocks"]
+    },
+    {
+      "address": "0x0830740e", "scope": "branch", "system": "arts",
+      "title": "Resolve a spell definition providing the spell record's integer regeneration coefficients",
+      "level": 2, "review": "reviewed", "spec": "research/engine/combat-formulas.md",
+      "locator": "Combat-art regeneration — spell lookup and base/step offsets", "evidence": null, "behaviours": ["arts-recovery-clocks"]
+    },
+    {
+      "address": "0x083077be", "scope": "function", "system": "arts",
+      "title": "Compute a spell regeneration total from its word base and per-level coefficient",
+      "level": 3, "review": "reviewed", "spec": "research/engine/combat-formulas.md",
+      "locator": "Combat-art regeneration — spell coefficient table and No creature attribute is in it", "evidence": null, "behaviours": ["arts-recovery-clocks"]
+    },
+    {
+      "address": "0x0835ea48", "scope": "branch", "system": "items",
+      "title": "Admit generated-item candidates against required and item-level bounds from the weapon row",
+      "level": 3, "review": "reviewed", "spec": "research/log/autoresearch-results.tsv",
+      "locator": "Finding 1335, random upper bound and both strict comparisons; generated-equipment proposal retains the separate empty-pool path", "evidence": null, "behaviours": ["combat-death-loot"]
+    },
+    {
+      "address": "0x08368e26", "scope": "branch", "system": "combat",
+      "title": "Read the equipped weapon mode from byte 30 of the resolved weapon row",
+      "level": 4, "review": "reviewed", "spec": "research/formats/granny-grn.md",
+      "locator": "Equipped weapon input; finding 1245: two native held-item snapshots agree with the exact weapon record; byte 31 and the adjacent row are negative controls",
+      "evidence": "research/log/autoresearch-results.tsv", "behaviours": []
+    },
+    {
+      "address": "0x08369ce6", "scope": "branch", "system": "items",
+      "title": "Build the item-quality descriptor vector from scalar-map keys 0 through 17 narrowed to words",
+      "level": 3, "review": "reviewed", "spec": "research/formats/balance-bin.md",
+      "locator": "Lines 231–242, fixed key order, missing-key zero and preserved word", "evidence": null, "behaviours": ["combat-death-loot"]
+    },
+    {
+      "address": "0x083a37ca", "scope": "branch", "system": "combat",
+      "title": "Estimate the two displayed hit percentages with the shared one-ratio curve and a 100-percent ceiling",
+      "level": 3, "review": "reviewed", "spec": "research/engine/combat-formulas.md",
+      "locator": "Retail's own shape — one ratio, no level term; finding 1034 distinguishes this display caller from the live roll", "evidence": null, "behaviours": []
+    },
+    {
+      "address": "0x0854af5e", "scope": "branch", "system": "ui",
+      "title": "Name a character-sheet skill by adding 9399 to the same skill type sent to the effect display",
+      "level": 3, "review": "reviewed", "spec": "research/engine/combat-formulas.md",
+      "locator": "The family prefixes, skill-resource identity and switch permutation; finding 860", "evidence": null, "behaviours": ["characters-learned-skill-ranks"]
+    }
+  ]
+}

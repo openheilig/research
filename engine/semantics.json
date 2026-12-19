@@ -1,5 +1,6 @@
 {
-  "version": 1,
+  "version": 2,
+  "assessments": ["assessments-combat.json", "assessments-formats.json", "assessments-log.json", "assessments-routes.json", "assessments-scripts.json"],
   "records": [
     {
       "address": "0x080b9816",

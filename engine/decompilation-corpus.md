@@ -19,6 +19,11 @@ The versioned [dashboard](../progress.md#evidence-inventories) joins
 semantic notes to original Linux owners in separate `progress_*` relations.
 It never upgrades export labels. The other seven builds, supplements and
 interior aliases do not multiply the gameplay denominator.
+The `progress_native` projection classifies each of the 74,592 originals
+by its historical export status, effective form and ownership role. It does
+not count the extra cleanup roots as new original functions or change a
+warning into a clean export. [Research indexing](progress-method.md#corpus-classification)
+uses different units from this build inventory.
 
 Later private supplementary notes are separate evidence. They neither
 replace the original bodies nor change these totals. A note or a lookup hit

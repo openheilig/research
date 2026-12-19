@@ -26,6 +26,9 @@ The [semantic inventory](semantics.json) is a different measure. Its S levels
 use one original Linux owner per address, not the call-target union. Byte
 weights use native sizes, not pseudocode lengths. A branch observation is
 not proof of the rest of the function. [Method](progress-method.md).
+Version 2 indexes the full [findings log](../log/README.md) and includes
+separate scoped assessments from each study family. Neither address mentions
+nor negative or superseded findings automatically add a callable identity.
 
 ## Coverage
 

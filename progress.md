@@ -8,7 +8,7 @@ Generated 2026-12-19 · binary checks run
 
 ## Evidence inventories
 
-S/I versions **1/1** · snapshot `5e642ff22484` · 2026-12-19
+S/I versions **2/1** · snapshot `bb5a855619b9` · 2026-12-19
 
 These are **documented lower bounds**, not estimates of game completion. Supported counts include inferred assessments. Reviewed counts are separate. A dash means no denominator. Unmapped owners stay in the global total.
 
@@ -16,12 +16,12 @@ These are **documented lower bounds**, not estimates of game completion. Support
 
 | Threshold | Supported / inventory | Reviewed | Native bytes / inventory | Reviewed bytes |
 |---|---:|---:|---:|---:|
-| S0+ Recovered | 14,740/14,740 (100%) | 32/14,740 (0.2%) | 6,726,015/6,726,015 (100%) | 331,862/6,726,015 (4.9%) |
-| S1+ Identified | 37/14,740 (0.3%) | 32/14,740 (0.2%) | 356,550/6,726,015 (5.3%) | 331,862/6,726,015 (4.9%) |
-| S2+ Mapped | 4/14,740 (<0.1%) | 4/14,740 (<0.1%) | 1,034/6,726,015 (<0.1%) | 1,034/6,726,015 (<0.1%) |
-| S3+ Understood | 4/14,740 (<0.1%) | 4/14,740 (<0.1%) | 1,034/6,726,015 (<0.1%) | 1,034/6,726,015 (<0.1%) |
-| S4+ Verified | 0/14,740 (0%) | 0/14,740 (0%) | 0/6,726,015 (0%) | 0/6,726,015 (0%) |
-| S5+ Specified | 0/14,740 (0%) | 0/14,740 (0%) | 0/6,726,015 (0%) | 0/6,726,015 (0%) |
+| S0+ Recovered | 14,740/14,740 (100%) | 242/14,740 (1.6%) | 6,726,015/6,726,015 (100%) | 881,045/6,726,015 (13.1%) |
+| S1+ Identified | 373/14,740 (2.5%) | 242/14,740 (1.6%) | 1,151,913/6,726,015 (17.1%) | 881,045/6,726,015 (13.1%) |
+| S2+ Mapped | 26/14,740 (0.2%) | 26/14,740 (0.2%) | 25,640/6,726,015 (0.4%) | 25,640/6,726,015 (0.4%) |
+| S3+ Understood | 17/14,740 (0.1%) | 17/14,740 (0.1%) | 1,975/6,726,015 (<0.1%) | 1,975/6,726,015 (<0.1%) |
+| S4+ Verified | 3/14,740 (<0.1%) | 3/14,740 (<0.1%) | 143/6,726,015 (<0.1%) | 143/6,726,015 (<0.1%) |
+| S5+ Specified | 1/14,740 (<0.1%) | 1/14,740 (<0.1%) | 10/6,726,015 (<0.1%) | 10/6,726,015 (<0.1%) |
 | I0+ Assessed | 64/65 (98.5%) | 0/65 (0%) | — | — |
 | I1+ Partial | 60/65 (92.3%) | 0/65 (0%) | — | — |
 | I2+ Functional | 54/65 (83.1%) | 0/65 (0%) | — | — |
@@ -29,15 +29,45 @@ These are **documented lower bounds**, not estimates of game completion. Support
 | I4+ Regression tested | 13/65 (20.0%) | 0/65 (0%) | — | — |
 | I5+ Retail verified | 0/65 (0%) | 0/65 (0%) | — | — |
 
-**14,703 eligible owners have not been assessed beyond recovery.** An S4 or S5 count of zero means no whole-function evidence at that level in this inventory, not zero research.
+### Research corpus
+
+**75 research files · 1,705 findings · 74,592 original records in 8 builds.** Only explicit assessments contribute to S levels. The index includes negative and superseded results.
+
+**421 positive assessments across 373 distinct Linux owners.** Each owner contributes its bytes once. Branch assessments by scope, including overlapping studies: S1: 88, S2: 140, S3: 121, S4: 26, S5: 1.
+
+Of 401 eligible exact-start candidates, 0 await triage. [Citation review](engine/citation-review.tsv) withheld credit for 55 ambiguous or negative leads. Interior references alone do not qualify.
+
+Inferred finding categories (one per log entry): correction: 175, implementation: 83, measurement: 316, method: 32, missing body: 2, negative result: 183, open or proposed: 36, reported observation: 876, retrospective: 2.
+
+<details><summary>Source families, research units and overlapping signals</summary>
+
+Source files: assessment registry: 7, build comparison: 5, correction: 1, design: 1, engine study: 7, experiment: 2, findings: 1, format study: 12, generated catalogue: 11, index: 6, method: 4, native investigation: 15, open questions: 1, proposal: 2.
+
+Indexed units: assessment: 297, balance consumer: 348, balance field: 361, balance offset: 361, citation review: 179, combat art: 152, compiler keyword: 120, dialogue: 1,026, dispatch case: 124, finding: 1,705, later reading: 10, method: 259, opcode profile: 254, prose: 4,543, resource comparison: 8, script API: 62, setting: 56, skill family: 32, topic: 8.
+
+2,002 references to log IDs. Finding signals (overlapping, not verdicts): correction: 356, descriptive: 137, empty: 2, implementation: 476, negative: 855, open: 547, profile: 119, proposal: 434, runtime: 417, static: 389, verification: 700.
+
+**113 opcodes occur in the static records.** The 116 combined readings include unused opcodes. Compiler names and later proposed readings are indexed separately.
+
+Balance keys: 343 with file offset and global, 18 offset only, 5 global only.
+
+Finding topics (overlapping): ai: 56, arts: 250, audio: 115, build: 363, campaigns: 545, characters: 1,093, combat: 379, execution: 365, format: 1,010, identity: 284, items: 424, lifetime: 157, method: 868, mounts: 44, movement: 803, npcs: 353, platform: 563, rendering: 1,025, saves: 388, tooling: 789, ui: 364, world: 751.
+
+</details>
+
+Code references: interior: 1,591, start: 877, unresolved: 618. 544 distinct candidate Linux owners. An address inside a span is not an entry point or proof that the builds match.
+
+See [classification rules](engine/progress-method.md#corpus-classification) and the [findings log](log/README.md).
+
+**14,367 eligible owners have no credit beyond recovery.** An S4 or S5 count of zero means no whole-function evidence at that level in this inventory, not zero research.
 
 Original Linux owners only. Other builds and supplements do not add gameplay units. Excluded: aliases: 2, imports/PLT: 1,099, runtime: 163.
 
 Indexed examples, not exhaustive totals: constant: 1, correspondence: 1, field: 1, format: 2, opcode: 1, state: 2.
 
-Branch-only evidence (no whole-function credit above S1): S1: 1, S2: 3, S3: 13, S4: 10, S5: 1.
+Owners graded from branch evidence only (capped at S1): S1: 82, S2: 125, S3: 104, S4: 23, S5: 1.
 
-30 explicit function-to-behaviour links; 355 address mentions for review. Evidence modes: fixture: 16, isolated: 2, ordinary: 44, unknown: 3.
+132 explicit function-to-behaviour links. Evidence modes: fixture: 16, isolated: 2, ordinary: 44, unknown: 3.
 
 Documented differences: **17**. Context only (no automatic credit): queue: 211, regression: 3, scenario: 3.
 
@@ -47,21 +77,21 @@ S columns count assigned native owners, not every function a subsystem might nee
 
 | System | S3+ | S4+ | S5+ | I2+ | I3+ | I4+ | I5 | Unknown I |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| world | 2/2 (100%) | 0/2 (0%) | 0/2 (0%) | 3/4 (75.0%) | 2/4 (50.0%) | 2/4 (50.0%) | 0/4 (0%) | 0 |
-| movement | 1/11 (9.1%) | 0/11 (0%) | 0/11 (0%) | 5/5 (100%) | 1/5 (20.0%) | 0/5 (0%) | 0/5 (0%) | 0 |
-| combat | 1/4 (25.0%) | 0/4 (0%) | 0/4 (0%) | 4/5 (80.0%) | 2/5 (40.0%) | 2/5 (40.0%) | 0/5 (0%) | 0 |
-| characters | 0/2 (0%) | 0/2 (0%) | 0/2 (0%) | 4/4 (100%) | 2/4 (50.0%) | 1/4 (25.0%) | 0/4 (0%) | 0 |
-| arts | 0/2 (0%) | 0/2 (0%) | 0/2 (0%) | 4/5 (80.0%) | 2/5 (40.0%) | 2/5 (40.0%) | 0/5 (0%) | 0 |
-| items | 0/1 (0%) | 0/1 (0%) | 0/1 (0%) | 4/4 (100%) | 3/4 (75.0%) | 1/4 (25.0%) | 0/4 (0%) | 0 |
-| ai | — | — | — | 3/4 (75.0%) | 1/4 (25.0%) | 0/4 (0%) | 0/4 (0%) | 0 |
-| campaigns | 0/3 (0%) | 0/3 (0%) | 0/3 (0%) | 6/9 (66.7%) | 4/9 (44.4%) | 2/9 (22.2%) | 0/9 (0%) | 1 |
-| npcs | 0/1 (0%) | 0/1 (0%) | 0/1 (0%) | 2/3 (66.7%) | 1/3 (33.3%) | 1/3 (33.3%) | 0/3 (0%) | 0 |
-| mounts | 0/5 (0%) | 0/5 (0%) | 0/5 (0%) | 3/4 (75.0%) | 0/4 (0%) | 0/4 (0%) | 0/4 (0%) | 0 |
-| saves | 0/2 (0%) | 0/2 (0%) | 0/2 (0%) | 2/3 (66.7%) | 2/3 (66.7%) | 1/3 (33.3%) | 0/3 (0%) | 0 |
-| rendering | 0/2 (0%) | 0/2 (0%) | 0/2 (0%) | 5/5 (100%) | 0/5 (0%) | 0/5 (0%) | 0/5 (0%) | 0 |
-| audio | 0/1 (0%) | 0/1 (0%) | 0/1 (0%) | 5/5 (100%) | 0/5 (0%) | 0/5 (0%) | 0/5 (0%) | 0 |
-| ui | 0/1 (0%) | 0/1 (0%) | 0/1 (0%) | 4/5 (80.0%) | 2/5 (40.0%) | 1/5 (20.0%) | 0/5 (0%) | 0 |
-| unmapped | 0/14,703 (0%) | 0/14,703 (0%) | 0/14,703 (0%) | — | — | — | — | 0 |
+| world | 2/36 (5.6%) | 0/36 (0%) | 0/36 (0%) | 3/4 (75.0%) | 2/4 (50.0%) | 2/4 (50.0%) | 0/4 (0%) | 0 |
+| movement | 2/32 (6.2%) | 0/32 (0%) | 0/32 (0%) | 5/5 (100%) | 1/5 (20.0%) | 0/5 (0%) | 0/5 (0%) | 0 |
+| combat | 2/16 (12.5%) | 0/16 (0%) | 0/16 (0%) | 4/5 (80.0%) | 2/5 (40.0%) | 2/5 (40.0%) | 0/5 (0%) | 0 |
+| characters | 2/35 (5.7%) | 0/35 (0%) | 0/35 (0%) | 4/4 (100%) | 2/4 (50.0%) | 1/4 (25.0%) | 0/4 (0%) | 0 |
+| arts | 2/18 (11.1%) | 0/18 (0%) | 0/18 (0%) | 4/5 (80.0%) | 2/5 (40.0%) | 2/5 (40.0%) | 0/5 (0%) | 0 |
+| items | 2/40 (5.0%) | 0/40 (0%) | 0/40 (0%) | 4/4 (100%) | 3/4 (75.0%) | 1/4 (25.0%) | 0/4 (0%) | 0 |
+| ai | 0/9 (0%) | 0/9 (0%) | 0/9 (0%) | 3/4 (75.0%) | 1/4 (25.0%) | 0/4 (0%) | 0/4 (0%) | 0 |
+| campaigns | 1/27 (3.7%) | 1/27 (3.7%) | 1/27 (3.7%) | 6/9 (66.7%) | 4/9 (44.4%) | 2/9 (22.2%) | 0/9 (0%) | 1 |
+| npcs | 1/6 (16.7%) | 0/6 (0%) | 0/6 (0%) | 2/3 (66.7%) | 1/3 (33.3%) | 1/3 (33.3%) | 0/3 (0%) | 0 |
+| mounts | 0/6 (0%) | 0/6 (0%) | 0/6 (0%) | 3/4 (75.0%) | 0/4 (0%) | 0/4 (0%) | 0/4 (0%) | 0 |
+| saves | 0/22 (0%) | 0/22 (0%) | 0/22 (0%) | 2/3 (66.7%) | 2/3 (66.7%) | 1/3 (33.3%) | 0/3 (0%) | 0 |
+| rendering | 2/49 (4.1%) | 1/49 (2.0%) | 0/49 (0%) | 5/5 (100%) | 0/5 (0%) | 0/5 (0%) | 0/5 (0%) | 0 |
+| audio | 0/8 (0%) | 0/8 (0%) | 0/8 (0%) | 5/5 (100%) | 0/5 (0%) | 0/5 (0%) | 0/5 (0%) | 0 |
+| ui | 1/69 (1.4%) | 1/69 (1.4%) | 0/69 (0%) | 4/5 (80.0%) | 2/5 (40.0%) | 1/5 (20.0%) | 0/5 (0%) | 0 |
+| unmapped | 0/14,367 (0%) | 0/14,367 (0%) | 0/14,367 (0%) | — | — | — | — | 0 |
 
 ### Inventory history
 
@@ -70,8 +100,28 @@ Compare within a version. A version change can add units without a regression. F
 | Date | S/I versions | S3+ | S4+ | S5+ | I2+ | I3+ | I4+ | I5 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | 2026-12-19 | 1/1 | 4/14,740 (<0.1%) | 0/14,740 (0%) | 0/14,740 (0%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
+| 2026-12-19 | 2/1 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 
-First baseline. No trend yet.
+Changes since the previous snapshot (supported counts, not percentage points):
+
+| System | Eligible owners | S3+ | S4+ | S5+ | Behaviours | I2+ | I3+ | I4+ | I5 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| ai | +9 | +0 | +0 | +0 | +0 | +0 | +0 | +0 | +0 |
+| all | +0 | +13 | +3 | +1 | +0 | +0 | +0 | +0 | +0 |
+| arts | +16 | +2 | +0 | +0 | +0 | +0 | +0 | +0 | +0 |
+| audio | +7 | +0 | +0 | +0 | +0 | +0 | +0 | +0 | +0 |
+| campaigns | +24 | +1 | +1 | +1 | +0 | +0 | +0 | +0 | +0 |
+| characters | +33 | +2 | +0 | +0 | +0 | +0 | +0 | +0 | +0 |
+| combat | +12 | +1 | +0 | +0 | +0 | +0 | +0 | +0 | +0 |
+| items | +39 | +2 | +0 | +0 | +0 | +0 | +0 | +0 | +0 |
+| mounts | +1 | +0 | +0 | +0 | +0 | +0 | +0 | +0 | +0 |
+| movement | +21 | +1 | +0 | +0 | +0 | +0 | +0 | +0 | +0 |
+| npcs | +5 | +1 | +0 | +0 | +0 | +0 | +0 | +0 | +0 |
+| rendering | +47 | +2 | +1 | +0 | +0 | +0 | +0 | +0 | +0 |
+| saves | +20 | +0 | +0 | +0 | +0 | +0 | +0 | +0 | +0 |
+| ui | +68 | +1 | +1 | +0 | +0 | +0 | +0 | +0 | +0 |
+| unmapped | -336 | +0 | +0 | +0 | +0 | +0 | +0 | +0 | +0 |
+| world | +34 | +0 | +0 | +0 | +0 | +0 | +0 | +0 | +0 |
 
 ## Source recovery · eight retained builds
 
