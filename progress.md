@@ -6,6 +6,73 @@ Generated 2026-12-19 · binary checks run
 
 ![Recovery, script coverage, playable reach and retail comparisons](progress.png)
 
+## Evidence inventories
+
+S/I versions **1/1** · snapshot `5e642ff22484` · 2026-12-19
+
+These are **documented lower bounds**, not estimates of game completion. Supported counts include inferred assessments. Reviewed counts are separate. A dash means no denominator. Unmapped owners stay in the global total.
+
+[Semantic evidence](engine/semantics.json) · [Method](engine/progress-method.md) · [Behaviour catalogue](../engine/docs/behaviours.json) · [History](coverage-history.json)
+
+| Threshold | Supported / inventory | Reviewed | Native bytes / inventory | Reviewed bytes |
+|---|---:|---:|---:|---:|
+| S0+ Recovered | 14,740/14,740 (100%) | 32/14,740 (0.2%) | 6,726,015/6,726,015 (100%) | 331,862/6,726,015 (4.9%) |
+| S1+ Identified | 37/14,740 (0.3%) | 32/14,740 (0.2%) | 356,550/6,726,015 (5.3%) | 331,862/6,726,015 (4.9%) |
+| S2+ Mapped | 4/14,740 (<0.1%) | 4/14,740 (<0.1%) | 1,034/6,726,015 (<0.1%) | 1,034/6,726,015 (<0.1%) |
+| S3+ Understood | 4/14,740 (<0.1%) | 4/14,740 (<0.1%) | 1,034/6,726,015 (<0.1%) | 1,034/6,726,015 (<0.1%) |
+| S4+ Verified | 0/14,740 (0%) | 0/14,740 (0%) | 0/6,726,015 (0%) | 0/6,726,015 (0%) |
+| S5+ Specified | 0/14,740 (0%) | 0/14,740 (0%) | 0/6,726,015 (0%) | 0/6,726,015 (0%) |
+| I0+ Assessed | 64/65 (98.5%) | 0/65 (0%) | — | — |
+| I1+ Partial | 60/65 (92.3%) | 0/65 (0%) | — | — |
+| I2+ Functional | 54/65 (83.1%) | 0/65 (0%) | — | — |
+| I3+ Integrated | 22/65 (33.8%) | 0/65 (0%) | — | — |
+| I4+ Regression tested | 13/65 (20.0%) | 0/65 (0%) | — | — |
+| I5+ Retail verified | 0/65 (0%) | 0/65 (0%) | — | — |
+
+**14,703 eligible owners have not been assessed beyond recovery.** An S4 or S5 count of zero means no whole-function evidence at that level in this inventory, not zero research.
+
+Original Linux owners only. Other builds and supplements do not add gameplay units. Excluded: aliases: 2, imports/PLT: 1,099, runtime: 163.
+
+Indexed examples, not exhaustive totals: constant: 1, correspondence: 1, field: 1, format: 2, opcode: 1, state: 2.
+
+Branch-only evidence (no whole-function credit above S1): S1: 1, S2: 3, S3: 13, S4: 10, S5: 1.
+
+30 explicit function-to-behaviour links; 355 address mentions for review. Evidence modes: fixture: 16, isolated: 2, ordinary: 44, unknown: 3.
+
+Documented differences: **17**. Context only (no automatic credit): queue: 211, regression: 3, scenario: 3.
+
+### Subsystem coverage
+
+S columns count assigned native owners, not every function a subsystem might need. I columns count catalogued behaviours. Unknown I levels have no credit and are not proven missing.
+
+| System | S3+ | S4+ | S5+ | I2+ | I3+ | I4+ | I5 | Unknown I |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| world | 2/2 (100%) | 0/2 (0%) | 0/2 (0%) | 3/4 (75.0%) | 2/4 (50.0%) | 2/4 (50.0%) | 0/4 (0%) | 0 |
+| movement | 1/11 (9.1%) | 0/11 (0%) | 0/11 (0%) | 5/5 (100%) | 1/5 (20.0%) | 0/5 (0%) | 0/5 (0%) | 0 |
+| combat | 1/4 (25.0%) | 0/4 (0%) | 0/4 (0%) | 4/5 (80.0%) | 2/5 (40.0%) | 2/5 (40.0%) | 0/5 (0%) | 0 |
+| characters | 0/2 (0%) | 0/2 (0%) | 0/2 (0%) | 4/4 (100%) | 2/4 (50.0%) | 1/4 (25.0%) | 0/4 (0%) | 0 |
+| arts | 0/2 (0%) | 0/2 (0%) | 0/2 (0%) | 4/5 (80.0%) | 2/5 (40.0%) | 2/5 (40.0%) | 0/5 (0%) | 0 |
+| items | 0/1 (0%) | 0/1 (0%) | 0/1 (0%) | 4/4 (100%) | 3/4 (75.0%) | 1/4 (25.0%) | 0/4 (0%) | 0 |
+| ai | — | — | — | 3/4 (75.0%) | 1/4 (25.0%) | 0/4 (0%) | 0/4 (0%) | 0 |
+| campaigns | 0/3 (0%) | 0/3 (0%) | 0/3 (0%) | 6/9 (66.7%) | 4/9 (44.4%) | 2/9 (22.2%) | 0/9 (0%) | 1 |
+| npcs | 0/1 (0%) | 0/1 (0%) | 0/1 (0%) | 2/3 (66.7%) | 1/3 (33.3%) | 1/3 (33.3%) | 0/3 (0%) | 0 |
+| mounts | 0/5 (0%) | 0/5 (0%) | 0/5 (0%) | 3/4 (75.0%) | 0/4 (0%) | 0/4 (0%) | 0/4 (0%) | 0 |
+| saves | 0/2 (0%) | 0/2 (0%) | 0/2 (0%) | 2/3 (66.7%) | 2/3 (66.7%) | 1/3 (33.3%) | 0/3 (0%) | 0 |
+| rendering | 0/2 (0%) | 0/2 (0%) | 0/2 (0%) | 5/5 (100%) | 0/5 (0%) | 0/5 (0%) | 0/5 (0%) | 0 |
+| audio | 0/1 (0%) | 0/1 (0%) | 0/1 (0%) | 5/5 (100%) | 0/5 (0%) | 0/5 (0%) | 0/5 (0%) | 0 |
+| ui | 0/1 (0%) | 0/1 (0%) | 0/1 (0%) | 4/5 (80.0%) | 2/5 (40.0%) | 1/5 (20.0%) | 0/5 (0%) | 0 |
+| unmapped | 0/14,703 (0%) | 0/14,703 (0%) | 0/14,703 (0%) | — | — | — | — | 0 |
+
+### Inventory history
+
+Compare within a version. A version change can add units without a regression. Full cumulative counts, review status and byte weights for each subsystem are in the history file.
+
+| Date | S/I versions | S3+ | S4+ | S5+ | I2+ | I3+ | I4+ | I5 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 2026-12-19 | 1/1 | 4/14,740 (<0.1%) | 0/14,740 (0%) | 0/14,740 (0%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
+
+First baseline. No trend yet.
+
 ## Source recovery · eight retained builds
 
 | Evidence | Result | Meaning |

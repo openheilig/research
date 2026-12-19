@@ -15,6 +15,11 @@ Of 73,548 nonempty bodies, 38 carry explicit decompiler warnings. The other
 73,510 lack those warning markers; that does not establish correct boundaries,
 signatures, control flow or meaning.
 
+The versioned [dashboard](../progress.md#evidence-inventories) joins
+semantic notes to original Linux owners in separate `progress_*` relations.
+It never upgrades export labels. The other seven builds, supplements and
+interior aliases do not multiply the gameplay denominator.
+
 Later private supplementary notes are separate evidence. They neither
 replace the original bodies nor change these totals. A note or a lookup hit
 is not proof that the relevant function is complete or that its behaviour

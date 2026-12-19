@@ -61,6 +61,11 @@ counts records across eight builds. Neither measures how much of the game is
 implemented. Likewise, a reading for every [script record](formats/script-bytecode.md)
 in the census does not mean every hook runs in the port.
 
+See [semantic evidence](engine/progress-method.md) and the
+[versioned inventory history](coverage-history.json) for S0–S5 and I0–I5.
+The dashboard separates inferred assessments from reviewed findings. It
+counts observed behaviour units, not work-queue tasks or lines of code.
+
 [Findings 1712–1714](log/autoresearch-results.tsv) distinguish observing
 movement and passing intermediate cells from completing the requested move.
 Those native attempts did not establish the later encounter or save sequence.

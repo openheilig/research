@@ -1,0 +1,478 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "address": "0x080b9816",
+      "scope": "branch",
+      "system": "movement",
+      "title": "Periodic held-left move command and inactive reset",
+      "level": 3,
+      "review": "reviewed",
+      "spec": "research/engine/seraphim-native-route.md",
+      "evidence": null,
+      "behaviours": ["movement-held-nearpoint"]
+    },
+    {
+      "address": "0x080c5846",
+      "scope": "function",
+      "system": "movement",
+      "title": "Surface selection in the ordinary point-command path",
+      "level": 1,
+      "review": "inferred",
+      "spec": "research/engine/native-point-release-handoff-2026-10-18.md",
+      "evidence": null,
+      "behaviours": ["movement-point-release"]
+    },
+    {
+      "address": "0x080c6172",
+      "scope": "branch",
+      "system": "movement",
+      "title": "Exact stair-map redirection of a movement command",
+      "level": 3,
+      "review": "reviewed",
+      "spec": "research/formats/install-inventory.md",
+      "evidence": null,
+      "behaviours": []
+    },
+    {
+      "address": "0x080c6348",
+      "scope": "branch",
+      "system": "movement",
+      "title": "Ordinary point-command resubmission on short-age release",
+      "level": 4,
+      "review": "reviewed",
+      "spec": "research/engine/seraphim-native-route.md",
+      "evidence": "research/engine/native-point-release-handoff-2026-10-18.md",
+      "behaviours": ["movement-point-release"]
+    },
+    {
+      "address": "0x080cca20",
+      "scope": "function",
+      "system": "saves",
+      "title": "Engine save-chunk reader",
+      "level": 1,
+      "review": "reviewed",
+      "spec": "research/engine/game-wiring.md",
+      "evidence": null,
+      "behaviours": []
+    },
+    {
+      "address": "0x080d6154",
+      "scope": "branch",
+      "system": "movement",
+      "title": "Signed native world-coordinate conversion to a cell",
+      "level": 4,
+      "review": "reviewed",
+      "spec": "research/engine/progress-method.md",
+      "evidence": "research/log/autoresearch-results.tsv",
+      "behaviours": []
+    },
+    {
+      "address": "0x080dfc28",
+      "scope": "branch",
+      "system": "movement",
+      "title": "Selected view's point projection truncates before cell selection",
+      "level": 3,
+      "review": "reviewed",
+      "spec": "research/engine/native-held-nearpoint-brake-2026-10-18.md",
+      "evidence": null,
+      "behaviours": ["movement-ground-pick"]
+    },
+    {
+      "address": "0x080e3eb2",
+      "scope": "branch",
+      "system": "rendering",
+      "title": "Reflective liquid draw arm and depth alpha",
+      "level": 4,
+      "review": "reviewed",
+      "spec": "research/formats/world-sectors.md",
+      "evidence": "research/log/autoresearch-results.tsv",
+      "behaviours": ["rendering-water-tiles"]
+    },
+    {
+      "address": "0x080ea3b8",
+      "scope": "branch",
+      "system": "rendering",
+      "title": "Ground-to-object pass order with liquids between",
+      "level": 3,
+      "review": "reviewed",
+      "spec": "research/formats/world-sectors.md",
+      "evidence": null,
+      "behaviours": ["rendering-water-tiles"]
+    },
+    {
+      "address": "0x080ee194",
+      "scope": "branch",
+      "system": "movement",
+      "title": "Base walkability gate for ordinary layer-zero cells",
+      "level": 4,
+      "review": "reviewed",
+      "spec": "research/formats/footprints.md",
+      "evidence": "research/engine/engine-revision-2026-09-29.md",
+      "behaviours": []
+    },
+    {
+      "address": "0x080ee244",
+      "scope": "function",
+      "system": "movement",
+      "title": "Companion world walkability gate with extra class-2 acceptance",
+      "level": 3,
+      "review": "reviewed",
+      "spec": "research/formats/footprints.md",
+      "evidence": null,
+      "behaviours": []
+    },
+    {
+      "address": "0x0815d44c",
+      "scope": "branch",
+      "system": "combat",
+      "title": "Shared hit-fraction and damage-response curve on ordinary inputs",
+      "level": 4,
+      "review": "reviewed",
+      "spec": "research/engine/combat-formulas.md",
+      "evidence": "research/log/autoresearch-results.tsv",
+      "behaviours": ["combat-melee-contact"]
+    },
+    {
+      "address": "0x0816c244",
+      "scope": "branch",
+      "system": "combat",
+      "title": "Rating and damage-channel construction in the creature event handler",
+      "level": 2,
+      "review": "reviewed",
+      "spec": "research/engine/combat-formulas.md",
+      "evidence": null,
+      "behaviours": ["combat-melee-contact"]
+    },
+    {
+      "address": "0x0819aa32",
+      "scope": "function",
+      "system": "combat",
+      "title": "Alive predicate for action state, motion state and live HP",
+      "level": 3,
+      "review": "reviewed",
+      "spec": "research/engine/seraphim-native-route.md",
+      "evidence": null,
+      "behaviours": ["combat-death-loot"]
+    },
+    {
+      "address": "0x081b0bc0",
+      "scope": "branch",
+      "system": "items",
+      "title": "Generic item generation gates and no-eligible-drop path",
+      "level": 3,
+      "review": "reviewed",
+      "spec": "research/engine/seraphim-native-route.md",
+      "evidence": null,
+      "behaviours": ["combat-death-loot"]
+    },
+    {
+      "address": "0x081b59e0",
+      "scope": "function",
+      "system": "mounts",
+      "title": "Relation 1384 reader used in the stable branch",
+      "level": 1,
+      "review": "inferred",
+      "spec": "research/engine/decompilation-corpus.md",
+      "evidence": null,
+      "behaviours": ["mounts-pirate-stable"]
+    },
+    {
+      "address": "0x081b59ee",
+      "scope": "function",
+      "system": "mounts",
+      "title": "Relation 1384 writer used in the stable branch",
+      "level": 1,
+      "review": "inferred",
+      "spec": "research/engine/decompilation-corpus.md",
+      "evidence": null,
+      "behaviours": ["mounts-pirate-stable"]
+    },
+    {
+      "address": "0x081f118a",
+      "scope": "branch",
+      "system": "arts",
+      "title": "Per-frame art countdown with mental and physical rate selection",
+      "level": 3,
+      "review": "reviewed",
+      "spec": "research/engine/combat-formulas.md",
+      "evidence": null,
+      "behaviours": ["arts-recovery-clocks"]
+    },
+    {
+      "address": "0x081f4118",
+      "scope": "function",
+      "system": "mounts",
+      "title": "Level initializer reached by the stable horse-state branch",
+      "level": 1,
+      "review": "inferred",
+      "spec": "research/engine/decompilation-corpus.md",
+      "evidence": null,
+      "behaviours": ["mounts-pirate-stable"]
+    },
+    {
+      "address": "0x081f4ffa",
+      "scope": "branch",
+      "system": "characters",
+      "title": "Max-life calculation and current-pool clamping",
+      "level": 3,
+      "review": "reviewed",
+      "spec": "research/engine/combat-formulas.md",
+      "evidence": null,
+      "behaviours": ["characters-level-growth"]
+    },
+    {
+      "address": "0x081fac30",
+      "scope": "branch",
+      "system": "combat",
+      "title": "Ordinary melee hit resolution and physical damage to live HP",
+      "level": 4,
+      "review": "reviewed",
+      "spec": "research/engine/combat-formulas.md",
+      "evidence": "research/log/autoresearch-results.tsv",
+      "behaviours": ["combat-melee-contact", "combat-death-loot"]
+    },
+    {
+      "address": "0x082047d4",
+      "scope": "branch",
+      "system": "arts",
+      "title": "Rebuild per-art totals from permanent and temporary levels",
+      "level": 3,
+      "review": "reviewed",
+      "spec": "research/engine/combat-formulas.md",
+      "evidence": null,
+      "behaviours": ["arts-recovery-clocks"]
+    },
+    {
+      "address": "0x08216294",
+      "scope": "branch",
+      "system": "characters",
+      "title": "Low-level XP threshold calculation with an explicit positive level",
+      "level": 5,
+      "review": "reviewed",
+      "spec": "research/engine/progress-method.md",
+      "evidence": "research/log/autoresearch-results.tsv",
+      "behaviours": ["characters-level-growth"]
+    },
+    {
+      "address": "0x08233c34",
+      "scope": "branch",
+      "system": "movement",
+      "title": "Primary-2 pending-to-active movement command promotion",
+      "level": 3,
+      "review": "reviewed",
+      "spec": "research/engine/native-witness-build57-outcome-2026-10-17.md",
+      "evidence": null,
+      "behaviours": []
+    },
+    {
+      "address": "0x08240032",
+      "scope": "branch",
+      "system": "movement",
+      "title": "Direct-steering gate and endpoint-equality wind-down arm",
+      "level": 3,
+      "review": "reviewed",
+      "spec": "research/engine/native-held-nearpoint-brake-2026-10-18.md",
+      "evidence": null,
+      "behaviours": ["movement-held-nearpoint"]
+    },
+    {
+      "address": "0x08249872",
+      "scope": "branch",
+      "system": "movement",
+      "title": "Mode-1 pointer and pan normalization for held steering",
+      "level": 4,
+      "review": "reviewed",
+      "spec": "research/engine/seraphim-native-route.md",
+      "evidence": "research/engine/native-encounter-neutral-release-2026-10-18.md",
+      "behaviours": ["movement-held-nearpoint"]
+    },
+    {
+      "address": "0x0824f354",
+      "scope": "branch",
+      "system": "mounts",
+      "title": "NPCstate horse/trader binding and requested level in the Quest 32 branch",
+      "level": 2,
+      "review": "reviewed",
+      "spec": "research/formats/script-bytecode.md",
+      "evidence": null,
+      "behaviours": ["mounts-pirate-stable", "campaigns-underworld-quest-32"]
+    },
+    {
+      "address": "0x08254a02",
+      "scope": "branch",
+      "system": "saves",
+      "title": "Normal Load remaps saved creature dialogue bindings by definition name",
+      "level": 4,
+      "review": "reviewed",
+      "spec": "research/formats/pax-saves.md",
+      "evidence": "research/log/autoresearch-results.tsv",
+      "behaviours": ["saves-cold-checkpoint"]
+    },
+    {
+      "address": "0x0825e2f2",
+      "scope": "branch",
+      "system": "campaigns",
+      "title": "Enabled StartQuest arm: entry callback and journal activation",
+      "level": 4,
+      "review": "reviewed",
+      "spec": "research/engine/seraphim-native-route.md",
+      "evidence": "research/log/autoresearch-results.tsv",
+      "behaviours": []
+    },
+    {
+      "address": "0x0825ffe2",
+      "scope": "branch",
+      "system": "campaigns",
+      "title": "Finish quest callback and distinct success or failure journal state",
+      "level": 3,
+      "review": "reviewed",
+      "spec": "research/engine/seraphim-native-route.md",
+      "evidence": null,
+      "behaviours": ["campaigns-underworld-quest-32"]
+    },
+    {
+      "address": "0x0826a014",
+      "scope": "branch",
+      "system": "mounts",
+      "title": "Resource-operand decoder reached by the stable script branch",
+      "level": 1,
+      "review": "inferred",
+      "spec": "research/engine/decompilation-corpus.md",
+      "evidence": null,
+      "behaviours": ["mounts-pirate-stable"]
+    },
+    {
+      "address": "0x08283856",
+      "scope": "branch",
+      "system": "npcs",
+      "title": "CreateNPC tag-9 dialogue definition and actor back-reference binding",
+      "level": 4,
+      "review": "reviewed",
+      "spec": "research/engine/seraphim-native-route.md",
+      "evidence": "research/log/autoresearch-results.tsv",
+      "behaviours": ["npcs-dialogue-handoff"]
+    },
+    {
+      "address": "0x08295ad2",
+      "scope": "branch",
+      "system": "campaigns",
+      "title": "GroupDead survivor gate and pruning for Quest 32 callbacks",
+      "level": 2,
+      "review": "reviewed",
+      "spec": "research/formats/script-bytecode.md",
+      "evidence": null,
+      "behaviours": ["campaigns-underworld-quest-32"]
+    },
+    {
+      "address": "0x0829efbc",
+      "scope": "function",
+      "system": "world",
+      "title": "Region initialization guard and high-before-low procedure order",
+      "level": 3,
+      "review": "reviewed",
+      "spec": "research/engine/engine-revision-2026-09-29.md",
+      "evidence": null,
+      "behaviours": ["world-resident-sector-hooks"]
+    },
+    {
+      "address": "0x0829f9d4",
+      "scope": "function",
+      "system": "world",
+      "title": "Sector initialization under world context following region initialization",
+      "level": 3,
+      "review": "reviewed",
+      "spec": "research/engine/engine-revision-2026-09-29.md",
+      "evidence": null,
+      "behaviours": ["world-resident-sector-hooks"]
+    },
+    {
+      "address": "0x084caf66",
+      "scope": "branch",
+      "system": "audio",
+      "title": "Default release for InfoPlayer event-9 subtypes 200 and 201",
+      "level": 3,
+      "review": "reviewed",
+      "spec": "research/formats/script-bytecode.md",
+      "evidence": null,
+      "behaviours": []
+    },
+    {
+      "address": "0x085e676a",
+      "scope": "branch",
+      "system": "ui",
+      "title": "Combat-art slot waterline and ready-selected full image",
+      "level": 3,
+      "review": "reviewed",
+      "spec": "research/formats/ui-taskbar.md",
+      "evidence": null,
+      "behaviours": []
+    }
+  ],
+  "topics": [
+    {
+      "id": "combat-actor-hp-pools",
+      "kind": "field",
+      "system": "combat",
+      "title": "Actor +0x4c8 cached, +0x4cc maximum and +0x4d0 live HP",
+      "spec": "research/engine/combat-formulas.md",
+      "review": "reviewed"
+    },
+    {
+      "id": "movement-held-input-thresholds",
+      "kind": "constant",
+      "system": "movement",
+      "title": "Distinct strict 0.5-second controller age and 0.4-second held-poll gates",
+      "spec": "research/engine/seraphim-native-route.md",
+      "review": "reviewed"
+    },
+    {
+      "id": "mounts-balance-horse-data",
+      "kind": "format",
+      "system": "mounts",
+      "title": "Balance.bin fourth counted collection: signed HorseData key and seven signed 32-bit values",
+      "spec": "research/formats/balance-bin.md",
+      "review": "reviewed"
+    },
+    {
+      "id": "saves-ams-world-section-framing",
+      "kind": "format",
+      "system": "saves",
+      "title": "AMS world save section framing and the distinct AMH hero namespace",
+      "spec": "research/formats/pax-saves.md",
+      "review": "reviewed"
+    },
+    {
+      "id": "mounts-quest32-npcstate-stable-operand",
+      "kind": "opcode",
+      "system": "mounts",
+      "title": "Dwarf FunkCode offset 57769: opcode 3 tags 99 and 31 bind horse 19598 and trader 19597 at level 40",
+      "spec": "research/formats/script-bytecode.md",
+      "review": "reviewed"
+    },
+    {
+      "id": "campaigns-quest-running-and-journal",
+      "kind": "state",
+      "system": "campaigns",
+      "title": "Quest running and finalized bits are separate from journal success/failure 100/101",
+      "spec": "research/engine/seraphim-native-route.md",
+      "review": "reviewed"
+    },
+    {
+      "id": "mounts-quest32-reciprocal-stable-relation",
+      "kind": "state",
+      "system": "mounts",
+      "title": "Reciprocal stable relation 1384 is not rider ownership or a riding state",
+      "spec": "research/engine/progress-method.md",
+      "review": "reviewed"
+    },
+    {
+      "id": "movement-gold-steering-build-correspondence",
+      "kind": "correspondence",
+      "system": "movement",
+      "title": "Held-steering arithmetic at LGP 0x08249872, Gold ENG 0x004fb7e0 and RUS 0x004fbbf0",
+      "spec": "research/engine/seraphim-native-route.md",
+      "review": "reviewed"
+    }
+  ]
+}
