@@ -21,7 +21,8 @@ claim. S0 means only that a source form is available. One Linux owner gets
 at most one score; higher branch grades are reported separately.
 
 The dashboard indexes every tracked or newly authored non-ignored research source,
-except the license, Git policy, dashboard outputs and their two histories.
+except the license, Git policy, dashboard outputs, their two histories and
+the generated [relations archive](../README.md#portable-relations-database).
 Markdown headings, paragraphs, lists, table rows and fenced examples are
 located by starting line. TSV data rows use physical lines, including suffix
 IDs and the historically empty findings. JSON uses record/key pointers.

@@ -3,10 +3,9 @@
 Reverse-engineering findings on *Sacred Gold*: its file formats, script
 bytecode, balance data and engine behaviour.
 
-Everything here is prose and tables we wrote. There are no bytes from the game
-in this repository — no extracted assets, no decompiler output, no symbol
-tables, no memory dumps. Those stay in a private workspace by design, and the
-`.gitignore` is an allowlist so they cannot arrive by accident.
+This private integration contains research notes, tables and a sanitized
+SQLite export. The source databases, extracted assets, decompiler output,
+symbol dumps and memory traces stay outside Git.
 
 This is the private research worktree. Follow the [candidate status](../engine/docs/development-status.md)
 for this engine and the [public development status](https://github.com/openheilig/engine/blob/main/docs/development-status.md)
@@ -15,6 +14,29 @@ The September29 audit and older milestone documents are historical evidence;
 later implementation does not turn native-parity gaps into completed gates.
 Private workflow proposals, capture payloads and operational ledgers are not
 part of the source update.
+
+## Portable relations database
+
+[Download the sanitized SQLite snapshot](progress/openheilig-relations.sqlite.gz)
+(28 MiB compressed, 89 MiB unpacked). The 27 tables connect native references,
+research assessments and game data through identifiers and offsets. The
+snapshot excludes local paths, game text, code bodies and raw evidence.
+
+From the research checkout, unpack a copy and follow the two script calls
+from the Dwarf’s Quest 32 to the pirate camp trader:
+
+```sh
+gzip -dk progress/openheilig-relations.sqlite.gz
+sqlite3 -readonly progress/openheilig-relations.sqlite \
+  "SELECT caller, callee FROM procedure_edge
+   WHERE tree = 20 AND file = 'funkcode' AND offset IN (74493, 57827)
+   ORDER BY offset DESC;"
+```
+
+The result is `824 → 678 → 677`. These are script references, not proof
+that a particular playthrough reached the trader. See the [export and query guide](../tools/README.md#portable-relations-database).
+
+Compressed SHA-256: `6af54fde7e67e02c3766adb4ae960bd762da6cde68fe253c1346fc494f6dd97b`
 
 ## Project status and evidence coverage
 

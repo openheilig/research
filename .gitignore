@@ -35,6 +35,9 @@
 !/progress/progress.png
 !/progress/progress.svg
 
+# Private integration only: one sanitized export, never the source databases.
+!/progress/openheilig-relations.sqlite.gz
+
 # Prose/table suffixes do not make private dumps or caches publishable.
 /donotpublish/
 /install/
