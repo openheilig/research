@@ -8,7 +8,7 @@ Generated 2026-12-20 · binary checks run
 
 ## Evidence inventories
 
-S/I versions **3/1** · snapshot `5b8dc27fc100` · 2026-12-20
+S/I versions **3/1** · snapshot `91d16ad66ba1` · 2026-12-20
 
 These are **documented lower bounds**, not estimates of game completion. Supported counts include inferred assessments. Reviewed counts are separate. A dash means no denominator. Unmapped owners stay in the global total.
 
@@ -104,19 +104,19 @@ S columns count assigned native owners, not every function a subsystem might nee
 
 ### Graft file coverage
 
-**1,547/1,547 (100%)** eligible files at the 2026-12-20 index snapshot. engine 1,246/1,246 · research 82/82 · tools 219/219.
+**1,549/1,549 (100%)** eligible files at the 2026-12-20 index snapshot. engine 1,246/1,246 · research 82/82 · tools 221/221.
 
 This counts hash-matched files across the three private integrations, including metadata-only records. It excludes the separate private allowlist. It does not measure resolved links, native ownership, understanding or parity. Run `./doctor graft` for live coverage.
 
 ### Source resolution
 
-**7,917 source mentions** at the 2026-12-20 index snapshot. Status and category count the same mentions. Neither adds S/I credit.
+**7,918 source mentions** at the 2026-12-20 index snapshot. Status and category count the same mentions. Neither adds S/I credit.
 
 Queue: 137 of 877 distinct declared evidence paths need review. Counted 595 mirrored mentions once. This snapshot includes logs, text and directories omitted by earlier filename scans. Examples are not dependencies.
 
-Status: ambiguous 37 · archived 99 · example 13 · external 161 · generated 3 · historical 2,107 · inferred 1,132 · missing 3 · retail 41 · unresolved 1,198 · verified 3,123
+Status: ambiguous 37 · archived 99 · example 13 · external 161 · generated 3 · historical 2,107 · inferred 1,132 · missing 3 · retail 41 · unresolved 1,198 · verified 3,124
 
-Category: ambiguous 11 · archived 99 · debug-name 55 · example 13 · external 161 · git-path 63 · historical 1,996 · inferred 1,057 · local-directory 1 · missing 3 · outside-scope 22 · retail 41 · retained-scratch 18 · rtti-export 9 · run-digest 2 · run-relative 66 · stale-anchor 7 · unbound-artifact 554 · unbound-basename 349 · unbound-digest 2 · unbound-path 122 · unverified-scratch 142 · verified 3,121 · withdrawn-export 3
+Category: ambiguous 11 · archived 99 · debug-name 55 · example 13 · external 161 · git-path 63 · historical 1,996 · inferred 1,057 · local-directory 1 · missing 3 · outside-scope 22 · retail 41 · retained-scratch 18 · rtti-export 9 · run-digest 2 · run-relative 66 · stale-anchor 7 · unbound-artifact 554 · unbound-basename 349 · unbound-digest 2 · unbound-path 122 · unverified-scratch 142 · verified 3,122 · withdrawn-export 3
 
 
 ### Armalion evidence rechecks
