@@ -18,9 +18,10 @@ part of the source update.
 ## Portable relations database
 
 [Download the sanitized SQLite snapshot](progress/openheilig-relations.sqlite.gz)
-(28 MiB compressed, 89 MiB unpacked). The 27 tables connect native references,
-research assessments and game data through identifiers and offsets. The
-snapshot excludes local paths, game text, code bodies and raw evidence.
+(31 MiB compressed, 105 MiB unpacked). The 28 tables connect native references,
+research assessments and game data. The `labels` table pairs names with IDs
+and their scope, such as a quest tree or character model. The snapshot
+excludes local paths, dialogue, books, code bodies and raw evidence.
 
 **Browse interactively** with [Research Explorer](../tools/README.md#portable-relations-database).
 From this checkout, run `python3 ../tools/progress/explorer.py` (Python 3.11+).
@@ -43,7 +44,7 @@ sqlite3 -readonly progress/openheilig-relations.sqlite \
 The result is `824 → 678 → 677`. These are script references, not proof
 that a particular playthrough reached the trader. See the [export and query guide](../tools/README.md#portable-relations-database).
 
-Compressed SHA-256: `6af54fde7e67e02c3766adb4ae960bd762da6cde68fe253c1346fc494f6dd97b`
+Compressed SHA-256: `a6c9da353ac53004f4d8dc93da7de042f61c92c80453ae48a4f7583a5c7de7fd`
 
 ## Project status and evidence coverage
 

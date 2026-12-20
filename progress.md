@@ -8,7 +8,7 @@ Generated 2026-12-20 · binary checks run
 
 ## Evidence inventories
 
-S/I versions **3/1** · snapshot `f93042c5f319` · 2026-12-20
+S/I versions **3/1** · snapshot `6851b7bde3bc` · 2026-12-20
 
 These are **documented lower bounds**, not estimates of game completion. Supported counts include inferred assessments. Reviewed counts are separate. A dash means no denominator. Unmapped owners stay in the global total.
 
