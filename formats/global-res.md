@@ -162,7 +162,7 @@ The five-character boundary was noticed and read as a reason the modulus was
 **untested**, when it was also the boundary past which the implementation was
 **wrong**.
 
-`checks/resources_check.gd` now carries the mutation control: the naive 64-bit
+`checks/formats/resources_check.gd` now carries the mutation control: the naive 64-bit
 hash must **agree** with retail's at four characters and **miss the table** at
 twelve. Removing the wrap fails the gate instead of quietly restoring the old
 conclusion.

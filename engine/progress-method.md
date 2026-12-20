@@ -1,6 +1,6 @@
 # Measuring research and reimplementation progress
 
-The [semantic registry](semantics.json) describes selected original Linux functions and individual research findings. It measures what can be explained or specified, not how much of the game works.
+The [semantic registry](../assessments/semantics.json) describes selected original Linux functions and individual research findings. It measures what can be explained or specified, not how much of the game works.
 
 ## File coverage snapshots
 
@@ -14,9 +14,9 @@ of resolved citations contributes to an S or I grade.
 ## Corpus classification
 
 Version 2 keeps the initial registry and adds scoped assessments for
-[combat](assessments-combat.json), [formats](assessments-formats.json),
-[the findings log](assessments-log.json), [routes](assessments-routes.json)
-and [scripts](assessments-scripts.json). The locator identifies the actual
+[combat](../assessments/domains/assessments-combat.json), [formats](../assessments/domains/assessments-formats.json),
+[the findings log](../assessments/domains/assessments-log.json), [routes](../assessments/domains/assessments-routes.json)
+and [scripts](../assessments/domains/assessments-scripts.json). The locator identifies the actual
 claim. S0 means only that a source form is available. One Linux owner gets
 at most one score; higher branch grades are reported separately.
 
@@ -49,7 +49,7 @@ later readings have different denominators. In particular opcode 42 has
 
 ### Exact-start triage
 
-The [citation review](citation-review.tsv) covers eligible start-address
+The [citation review](../assessments/citation-review.tsv) covers eligible start-address
 candidates not already graded in a study. The source column is a log ID,
 a Markdown block's starting line or a JSON pointer. S0 here explicitly
 withholds credit: examples include range endpoints, constructor clones,
@@ -114,10 +114,10 @@ duplicating an address, its bytes or its role credit. If a checked arm does not 
 
 | Scope | Evidence and limit |
 |---|---|
-| Point release · `0x080c6348` | The [source contracts](seraphim-native-route.md#destination-direct-held-steering-and-release--source-distinction) distinguish the common point arm from the strict older-release arm. The [actual 63 trace](native-point-release-handoff-2026-10-18.md#actual63) sees a second mode-0 command after physical release with the original press serial retained. The overall opening failed; this is neither a universal release-coordinate rule nor a Stop result. |
-| Point projection · `0x080dfc28` | The [selected view operands](native-held-nearpoint-brake-2026-10-18.md#current-v10-actual-constructor-and-current-point-projection) use actual origin, zoom, viewport and basis; the stored-f32 projection truncates before cell selection. The authored i386 arithmetic controls do not establish the live FPU mode or terrain/dispatcher equivalence. |
+| Point release · `0x080c6348` | The [source contracts](seraphim-native-route.md#destination-direct-held-steering-and-release--source-distinction) distinguish the common point arm from the strict older-release arm. The [actual 63 trace](investigations/native-point-release-handoff-2026-10-18.md#actual63) sees a second mode-0 command after physical release with the original press serial retained. The overall opening failed; this is neither a universal release-coordinate rule nor a Stop result. |
+| Point projection · `0x080dfc28` | The [selected view operands](investigations/native-held-nearpoint-brake-2026-10-18.md#current-v10-actual-constructor-and-current-point-projection) use actual origin, zoom, viewport and basis; the stored-f32 projection truncates before cell selection. The authored i386 arithmetic controls do not establish the live FPU mode or terrain/dispatcher equivalence. |
 | World-to-cell · `0x080d6154` | The later signed-world conversion multiplies each signed coordinate by the native f32 constant at `0x086d7164` (approximately `0.0186339`), then truncates toward zero to select the cell. Finding 1401 binds that operation to `FILD/FLD/FMUL/FISTP` and observed native coordinates `(173688,134781) → (3236,2511)` and `(174700,132959) → (3255,2477)`. This is not the earlier screen projection or proof over the whole signed range; actor support ordinal is a separate field. |
-| Held nearpoint · `0x08249872`, `0x08240032` | The [actual 64 trace](native-encounter-neutral-release-2026-10-18.md#actual64-bounded-opening-succeeds-encounter-does-not) binds mode-1 observations to the named command path. The [later caller study](native-held-nearpoint-brake-2026-10-18.md#why-zero-plus-up-is-insufficient) distinguishes writing a goal from initializing the auxiliary endpoint: zero delta can return before the endpoint is set, and the caller compares endpoint coordinates, not EAX. This is not a universal braking delay, a proof of stationary retargeting, or clearance of the caller's SP warning. |
+| Held nearpoint · `0x08249872`, `0x08240032` | The [actual 64 trace](investigations/native-encounter-neutral-release-2026-10-18.md#actual64-bounded-opening-succeeds-encounter-does-not) binds mode-1 observations to the named command path. The [later caller study](investigations/native-held-nearpoint-brake-2026-10-18.md#why-zero-plus-up-is-insufficient) distinguishes writing a goal from initializing the auxiliary endpoint: zero delta can return before the endpoint is set, and the caller compares endpoint coordinates, not EAX. This is not a universal braking delay, a proof of stationary retargeting, or clearance of the caller's SP warning. |
 | Base walkability · `0x080ee194` | The [24 live entry/return pairs](engine-revision-2026-09-29.md#61-shipping-gold-world-admission-predicate) cover flags zero and layer zero. They distinguish class-based admission from height; they do not exercise trigger override, bit 8, actor privileges, or the companion gate. |
 | Ordinary combat · `0x0815d44c`, `0x081fac30` | Findings 1035–1038 record hit-fraction breakpoints, roll controls, physical damage observations and HP samples. The 64 compared channels came from 16 ordinary swings: only channel 0 carried damage; resistance and difficulty branches were not varied. The [formula spec](combat-formulas.md) retains the structural branches without assigning them live credit. Attack arithmetic is not proof of ranged flight, collision, death allocation, or a guaranteed drop. |
 | Stable branch · `0x0824f354` | In the selected Dwarf script, [FunkCode offset 57769](../formats/script-bytecode.md#underworld-quest-32) supplies horse handle 19598 and trader 19597 plus level 40, not the 1000 sentinel. The integrated fixture checks the reciprocal relation 1384 and the level through reload; the [index supplements](decompilation-corpus.md#private-index--2026-12-19) separately identify the operand, relation reader/writer, and level writer. Their addresses are not new functions; the helper rows retain role-level inference where the local documentation does not specify their complete contracts. Percy rebinding at offset 74549 is a different opcode-3 use. The trader link does not prove a purchase, rider ownership, mounting, dismounting or mounted combat, and the fixture is not a live retail trace of the original helper calls. |

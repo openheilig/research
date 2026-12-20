@@ -24,7 +24,7 @@ The former death-twelve refusal belongs to the pre-merge candidate. The
 [native corpus](engine/decompilation-corpus.md) now
 indexes the mount helpers individually. Neither result changes the dated
 [identity census](engine/decompilation-coverage.md). Maintain the [dashboard](progress.md)
-here on `integration/research` with the [integrated generator](../tools/binary/progress_report.py).
+here on `integration/research` with the [integrated generator](../tools/progress/progress_report.py).
 The append-only private ledger retains rows 1715–1716 and its original wording;
 the public versions of 1688–1711 remain in snapshot `8092190`.
 
@@ -61,8 +61,8 @@ counts records across eight builds. Neither measures how much of the game is
 implemented. Likewise, a reading for every [script record](formats/script-bytecode.md)
 in the census does not mean every hook runs in the port.
 
-See [semantic evidence](engine/progress-method.md) and the
-[versioned inventory history](coverage-history.json) for S0–S5 and I0–I5.
+See the [grading method](engine/progress-method.md), [semantic registry](assessments/semantics.json)
+and [versioned inventory history](progress/coverage-history.json) for S0–S5 and I0–I5.
 The dashboard separates inferred assessments from reviewed findings. It
 counts observed behaviour units, not work-queue tasks or lines of code.
 The [December 20 index report](engine/progress-method.md#workspace-discovery-and-citation-resolution) measures file discovery, not gameplay. W7 remains active with 172 of 211 tasks done. The prepared reload is not ordinary Quest 37 completion.
@@ -110,11 +110,16 @@ was learned by getting it wrong first.
 formats/            one document per file format
 formats/generated/  machine-written tables -- regenerate, never edit
 engine/             engine behaviour: tech stack, recovered formulas, oracles
+  investigations/   dated native witness reports and corrections
+  experiments/      rendering experiments
+assessments/        semantic registry and citation review
+  domains/          scoped assessments by subject
 builds/             retail/prerelease build roles and independent references
 method/             the techniques, and the mistakes that shaped them
 log/                the append-only findings log
 open-questions.md   index of open items and corrections
 progress.md         generated research dashboard
+progress/           generated charts and measurement histories
 ```
 
 ## The shape of a document

@@ -609,7 +609,7 @@ running `28..441` *through* the skin's, so the slice put half a boot on a thigh.
 The invariant is exact: across a submesh's groups the indices cover `0..n-1`
 once — measured on 442/868/385 triangles, no gaps, no repeats.
 
-Both are gated by `engine/checks/skin_check.gd` (joins 6 and 7), and the
+Both are gated by `engine/checks/actors/skin_check.gd` (joins 6 and 7), and the
 interleave gate also requires at least one submesh to be non-contiguous,
 so it cannot be passed by the slice it replaced.
 
@@ -1078,7 +1078,7 @@ item-generation, all-equipment or complete starting-appearance parity.
 
 ### A weapon is a rigid prop, not a second garment
 
-Armour shares its wearer's skeleton (R1.4, `checks/equip_check.gd`). A weapon
+Armour shares its wearer's skeleton (R1.4, `checks/items/equip_check.gd`). A weapon
 does **not**. Pointing that same local-rest instrument at the hand meshes
 returned median own-agreement `1.0000` **and** median cross-control `1.0000` —
 the control scoring exactly as well as the subject, i.e. measuring nothing. The

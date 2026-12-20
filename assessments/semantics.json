@@ -28,7 +28,7 @@
       "title": "Surface selection in the ordinary point-command path",
       "level": 1,
       "review": "inferred",
-      "spec": "research/engine/native-point-release-handoff-2026-10-18.md",
+      "spec": "research/engine/investigations/native-point-release-handoff-2026-10-18.md",
       "evidence": null,
       "behaviours": ["movement-point-release"]
     },
@@ -51,7 +51,7 @@
       "level": 4,
       "review": "reviewed",
       "spec": "research/engine/seraphim-native-route.md",
-      "evidence": "research/engine/native-point-release-handoff-2026-10-18.md",
+      "evidence": "research/engine/investigations/native-point-release-handoff-2026-10-18.md",
       "behaviours": ["movement-point-release"]
     },
     {
@@ -83,7 +83,7 @@
       "title": "Selected view's point projection truncates before cell selection",
       "level": 3,
       "review": "reviewed",
-      "spec": "research/engine/native-held-nearpoint-brake-2026-10-18.md",
+      "spec": "research/engine/investigations/native-held-nearpoint-brake-2026-10-18.md",
       "evidence": null,
       "behaviours": ["movement-ground-pick"]
     },
@@ -270,7 +270,7 @@
       "title": "Primary-2 pending-to-active movement command promotion",
       "level": 3,
       "review": "reviewed",
-      "spec": "research/engine/native-witness-build57-outcome-2026-10-17.md",
+      "spec": "research/engine/investigations/native-witness-build57-outcome-2026-10-17.md",
       "evidence": null,
       "behaviours": []
     },
@@ -281,7 +281,7 @@
       "title": "Direct-steering gate and endpoint-equality wind-down arm",
       "level": 3,
       "review": "reviewed",
-      "spec": "research/engine/native-held-nearpoint-brake-2026-10-18.md",
+      "spec": "research/engine/investigations/native-held-nearpoint-brake-2026-10-18.md",
       "evidence": null,
       "behaviours": ["movement-held-nearpoint"]
     },
@@ -293,7 +293,7 @@
       "level": 4,
       "review": "reviewed",
       "spec": "research/engine/seraphim-native-route.md",
-      "evidence": "research/engine/native-encounter-neutral-release-2026-10-18.md",
+      "evidence": "research/engine/investigations/native-encounter-neutral-release-2026-10-18.md",
       "behaviours": ["movement-held-nearpoint"]
     },
     {

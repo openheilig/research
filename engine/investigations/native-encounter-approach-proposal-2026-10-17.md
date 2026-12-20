@@ -10,7 +10,7 @@ The hash-checked native navigation trace supplies a narrower input-phase finding
 
 This is not proof that clock quantization alone caused the endpoint. Complete periodic owner`0x080b9816` (`00011.c:4202-4289`) uses a separate double timestamp and a0.4 threshold. The final leg retains eight original periodic mode1 entries and seven entered post-pan/post-goal pairs. Main checked the latter's exact native pointer/pan/u32 arithmetic. Complete steering owner`0x08249872` (`00017.c:22173-22731`) also contains collision/neighbor-goal adjustment; a requested goal does not prove arrival or a traversable straight path. All three measured owner code ranges match the live binary exactly. The original source exports, raw512 navigation refusals and all qualification flags remain unchanged.
 
-Analysis, exact clocks, source bindings and input identities are in`tmp/milestone-0.0.1-source-closure-20261017/{arrival-analysis,arrival-native-owner-bindings,ordinary-input-source-owner}.json`. Existing source-qualified gesture distinctions remain in`seraphim-native-route.md:85-141` and`RE3/checkpoint-protocol.json`. No native SDK/getter call is proposed.
+Analysis, exact clocks, source bindings and input identities are in`tmp/milestone-0.0.1-source-closure-20261017/{arrival-analysis,arrival-native-owner-bindings,ordinary-input-source-owner}.json`. Existing source-qualified gesture distinctions remain in`../seraphim-native-route.md:85-141` and`RE3/checkpoint-protocol.json`. No native SDK/getter call is proposed.
 
 ## Alternatives
 

@@ -3,8 +3,8 @@
 **Status:** Read
 **Purpose:** Where every piece of Sacred's taskbar comes from and where it goes.
 
-Reader: `engine/view/hud.gd`. Gate: `engine/checks/hud_check.gd`.
-Art census: `engine/probes/uiart_probe.gd`. Findings log row 962.
+Reader: `engine/view/hud.gd`. Gate: `engine/checks/ui/hud_check.gd`.
+Art census: `engine/probes/media/uiart_probe.gd`. Findings log row 962.
 
 ## It is a table, not a thousand call sites
 

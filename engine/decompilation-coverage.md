@@ -22,7 +22,7 @@ The [dashboard](../progress.md) checks the installed image's
 frame, vtable and assert-string measurements, not the whole callable union.
 Its installed-image digest is not the staged `linux1002` index key.
 
-The [semantic inventory](semantics.json) is a different measure. Its S levels
+The [semantic inventory](../assessments/semantics.json) is a different measure. Its S levels
 use one original Linux owner per address, not the call-target union. Byte
 weights use native sizes, not pseudocode lengths. A branch observation is
 not proof of the rest of the function. [Method](progress-method.md).

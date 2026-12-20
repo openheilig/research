@@ -30,10 +30,10 @@
 *.png
 *.jpg
 
-# Progress dashboard charts we authored: rendered by tools/binary/progress_report.py
+# Progress dashboard charts we authored: rendered by tools/progress/progress_report.py
 # from this repo's own measurement numbers — no game-derived bytes, no symbols.
-!/progress.png
-!/progress.svg
+!/progress/progress.png
+!/progress/progress.svg
 
 # Prose/table suffixes do not make private dumps or caches publishable.
 /donotpublish/

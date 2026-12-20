@@ -489,7 +489,7 @@ All ten `addon/` trees instead share **one** Underworld start, cell 6265,3864
 
 The third int is absent in six of the eight base trees, so a reader must not
 require it. `engine/formats/startcode.gd` reads this record and
-`checks/startcode_check.gd` pins all eight cells plus their *distinctness* —
+`checks/scripts/startcode_check.gd` pins all eight cells plus their *distinctness* —
 a reader that finds the wrong opcode returns one value for every tree, and
 eight equal cells is what that failure looks like.
 
