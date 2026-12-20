@@ -1,6 +1,6 @@
 # OpenHeilig — recovery, implementation and retail parity
 
-Generated 2026-12-19 · binary checks run
+Generated 2026-12-20 · binary checks run
 
 **The retained inventory is accounted for. The game is not finished.** The 17.6% figure measures recovered Linux callable identities in August, not overall progress.
 
@@ -8,7 +8,7 @@ Generated 2026-12-19 · binary checks run
 
 ## Evidence inventories
 
-S/I versions **3/1** · snapshot `3eb07a994530` · 2026-12-19
+S/I versions **3/1** · snapshot `7c1c9f2d16ef` · 2026-12-20
 
 These are **documented lower bounds**, not estimates of game completion. Supported counts include inferred assessments. Reviewed counts are separate. A dash means no denominator. Unmapped owners stay in the global total.
 
@@ -111,6 +111,7 @@ Compare within a version. A version change can add units without a regression. F
 | 2026-12-19 | 1/1 | — | — | 4/14,740 (<0.1%) | 0/14,740 (0%) | 0/14,740 (0%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-19 | 2/1 | — | — | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-19 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
+| 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 
 Changes since the previous snapshot (supported counts, not percentage points):
 
@@ -229,7 +230,7 @@ pseudocode or semantic recovery.
 
 ## Binary checks · static file measurements, not gameplay
 
-Run 2026-12-19 against `donotpublish/install/sacred` (sha256 `8784ae11f876d1c7…`):
+Run 2026-12-20 against `donotpublish/install/sacred` (sha256 `8784ae11f876d1c7…`):
 
 | Oracle | Live | Recorded | Status | Note |
 |---|---:|---:|---|---|
@@ -246,6 +247,7 @@ All live oracles agree with the recorded expectations.
 |---|---|---:|---:|---:|---|
 | 2026-12-14 | `8784ae11f876…` | 8,530 | 318 | 130 | none |
 | 2026-12-19 | `8784ae11f876…` | 8,530 | 318 | 130 | none |
+| 2026-12-20 | `8784ae11f876…` | 8,530 | 318 | 130 | none |
 
 Full history: [`progress-history.json`](progress-history.json).
 
