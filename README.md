@@ -22,6 +22,13 @@ part of the source update.
 research assessments and game data through identifiers and offsets. The
 snapshot excludes local paths, game text, code bodies and raw evidence.
 
+**Browse interactively** with [Research Explorer](../tools/README.md#portable-relations-database).
+From this checkout, run `python3 ../tools/progress/explorer.py` (Python 3.11+).
+The viewer opens the compressed archive directly. Search functions, follow
+script calls and inspect recovery and verification counts offline.
+
+### Query with SQLite
+
 From the research checkout, unpack a copy and follow the two script calls
 from the Dwarf’s Quest 32 to the pirate camp trader:
 
