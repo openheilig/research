@@ -8,7 +8,7 @@ Generated 2026-12-20 · binary checks run
 
 ## Evidence inventories
 
-S/I versions **3/1** · snapshot `d50fbf392cfd` · 2026-12-20
+S/I versions **3/1** · snapshot `e9ec6d1634c3` · 2026-12-20
 
 These are **documented lower bounds**, not estimates of game completion. Supported counts include inferred assessments. Reviewed counts are separate. A dash means no denominator. Unmapped owners stay in the global total.
 
@@ -40,27 +40,27 @@ The August call-target census uses a different denominator. Earlier snapshots di
 
 ### Research corpus
 
-**75 research files · 1,707 findings · 74,592 original records in 8 builds.** Only explicit assessments contribute above S1b. The index includes negative and superseded results.
+**75 research files · 1,708 findings · 74,592 original records in 8 builds.** Only explicit assessments contribute above S1b. The index includes negative and superseded results.
 
 **421 positive assessments across 373 distinct Linux owners.** Each owner contributes its bytes once. Branch assessments by scope, including overlapping studies: S1: 88, S2: 140, S3: 121, S4: 26, S5: 1.
 
 Of 401 eligible exact-start candidates, 0 await triage. [Citation review](assessments/citation-review.tsv) withheld credit for 55 ambiguous or negative leads. Interior references alone do not qualify.
 
-Inferred finding categories (one per log entry): correction: 175, implementation: 83, measurement: 316, method: 32, missing body: 2, negative result: 183, open or proposed: 36, reported observation: 878, retrospective: 2.
+Inferred finding categories (one per log entry): correction: 175, implementation: 83, measurement: 317, method: 32, missing body: 2, negative result: 183, open or proposed: 36, reported observation: 878, retrospective: 2.
 
 <details><summary>Source families, research units and overlapping signals</summary>
 
 Source files: assessment registry: 7, build comparison: 5, correction: 1, design: 1, engine study: 7, experiment: 2, findings: 1, format study: 12, generated catalogue: 11, index: 6, method: 4, native investigation: 15, open questions: 1, proposal: 2.
 
-Indexed units: assessment: 297, balance consumer: 348, balance field: 361, balance offset: 361, citation review: 179, combat art: 152, compiler keyword: 120, cross-build role: 6, dialogue: 1,026, dispatch case: 124, finding: 1,707, later reading: 10, method: 259, opcode profile: 254, prose: 4,554, resource comparison: 8, script API: 62, setting: 56, skill family: 32, topic: 8.
+Indexed units: assessment: 297, balance consumer: 348, balance field: 361, balance offset: 361, citation review: 179, combat art: 152, compiler keyword: 120, cross-build role: 6, dialogue: 1,026, dispatch case: 124, finding: 1,708, later reading: 10, method: 259, opcode profile: 254, prose: 4,554, resource comparison: 8, script API: 62, setting: 56, skill family: 32, topic: 8.
 
-2,002 references to log IDs. Finding signals (overlapping, not verdicts): correction: 356, descriptive: 139, empty: 2, implementation: 476, negative: 855, open: 547, profile: 119, proposal: 434, runtime: 417, static: 389, verification: 700.
+2,002 references to log IDs. Finding signals (overlapping, not verdicts): correction: 356, descriptive: 139, empty: 2, implementation: 476, negative: 855, open: 547, profile: 119, proposal: 434, runtime: 417, static: 389, verification: 701.
 
 **113 opcodes occur in the static records.** The 116 combined readings include unused opcodes. Compiler names and later proposed readings are indexed separately.
 
 Balance keys: 343 with file offset and global, 18 offset only, 5 global only.
 
-Finding topics (overlapping): ai: 56, arts: 250, audio: 115, build: 365, campaigns: 545, characters: 1,094, combat: 379, execution: 367, format: 1,010, identity: 284, items: 424, lifetime: 158, method: 870, mounts: 44, movement: 805, npcs: 353, platform: 564, rendering: 1,027, saves: 388, tooling: 791, ui: 365, world: 752.
+Finding topics (overlapping): ai: 56, arts: 250, audio: 115, build: 365, campaigns: 545, characters: 1,094, combat: 379, execution: 368, format: 1,010, identity: 284, items: 424, lifetime: 158, method: 871, mounts: 44, movement: 805, npcs: 353, platform: 564, rendering: 1,028, saves: 388, tooling: 792, ui: 366, world: 752.
 
 </details>
 
@@ -110,13 +110,13 @@ This counts hash-matched files across the three private integrations, including 
 
 ### Source resolution
 
-**7,879 source mentions** at the 2026-12-20 index snapshot. Status and category count the same mentions. Neither adds S/I credit.
+**7,892 source mentions** at the 2026-12-20 index snapshot. Status and category count the same mentions. Neither adds S/I credit.
 
-Queue: 137 of 874 distinct declared evidence paths need review. Counted 592 mirrored mentions once. This snapshot includes logs, text and directories omitted by earlier filename scans. Examples are not dependencies.
+Queue: 137 of 877 distinct declared evidence paths need review. Counted 595 mirrored mentions once. This snapshot includes logs, text and directories omitted by earlier filename scans. Examples are not dependencies.
 
-Status: ambiguous 37 · archived 99 · example 13 · external 160 · generated 3 · historical 2,094 · inferred 1,132 · missing 3 · retail 41 · unresolved 1,198 · verified 3,099
+Status: ambiguous 37 · archived 99 · example 13 · external 160 · generated 3 · historical 2,107 · inferred 1,132 · missing 3 · retail 41 · unresolved 1,198 · verified 3,099
 
-Category: ambiguous 11 · archived 99 · debug-name 55 · example 13 · external 160 · git-path 63 · historical 1,983 · inferred 1,057 · local-directory 1 · missing 3 · outside-scope 22 · retail 41 · retained-scratch 18 · rtti-export 9 · run-digest 2 · run-relative 66 · stale-anchor 7 · unbound-artifact 554 · unbound-basename 349 · unbound-digest 2 · unbound-path 122 · unverified-scratch 142 · verified 3,097 · withdrawn-export 3
+Category: ambiguous 11 · archived 99 · debug-name 55 · example 13 · external 160 · git-path 63 · historical 1,996 · inferred 1,057 · local-directory 1 · missing 3 · outside-scope 22 · retail 41 · retained-scratch 18 · rtti-export 9 · run-digest 2 · run-relative 66 · stale-anchor 7 · unbound-artifact 554 · unbound-basename 349 · unbound-digest 2 · unbound-path 122 · unverified-scratch 142 · verified 3,097 · withdrawn-export 3
 
 
 ### Armalion evidence rechecks
@@ -146,6 +146,15 @@ At (660, 395), compare scenery displacement in pixels when the camera has moved 
 |---|---:|---:|---:|
 | September | 7 | (-154, -9) | (-154, -9) |
 | December | 0 | (-148, -9) | (-148, -9) |
+
+### Armalion: elapsed road movement
+
+Replay starts from the measured pre-click clock. Input and raw frame intervals drive the port, not the original positions. Times are relative to the pre-click frame. The check covers the selected road and builds, not host performance or other routes.
+
+| Build | Frames | First / last motion (ms) | Position / camera errors | Speed and distance pairs | Float32 errors | Clean exit |
+|---|---:|---:|---:|---:|---:|---|
+| September | 60 | 103.4 / 1270.8 | 0 / 0 | 49 | 0 | Yes |
+| December | 60 | 116.6 / 959.5 | 0 / 0 | 52 | 0 | Yes |
 
 
 ### Inventory history
