@@ -2,6 +2,15 @@
 
 The [semantic registry](semantics.json) describes selected original Linux functions and individual research findings. It measures what can be explained or specified, not how much of the game works.
 
+## File coverage snapshots
+
+`progress_graft` stores the date, current file count and eligible file count
+per integration. The [refresh sequence](../../tools/binary/README.md#evidence-inventory-maintenance)
+records the measurement before generating the dashboard. Plain evidence
+sync keeps that measurement, not a claim that today's files still match.
+Use `./doctor graft` for live hashes. Neither the file count nor the number
+of resolved citations contributes to an S or I grade.
+
 ## Corpus classification
 
 Version 2 keeps the initial registry and adds scoped assessments for
@@ -11,7 +20,7 @@ and [scripts](assessments-scripts.json). The locator identifies the actual
 claim. S0 means only that a source form is available. One Linux owner gets
 at most one score; higher branch grades are reported separately.
 
-Every tracked or newly authored non-ignored research source is indexed,
+The dashboard indexes every tracked or newly authored non-ignored research source,
 except the license, Git policy, dashboard outputs and their two histories.
 Markdown headings, paragraphs, lists, table rows and fenced examples are
 located by starting line. TSV data rows use physical lines, including suffix
@@ -138,3 +147,25 @@ Version-1 `topics` entries have a stable `id`, a `kind`, a primary `system`, a `
 | `correspondence` | A scoped match across identified addresses or builds | Linux and Gold held-steering integer arithmetic, not whole-function equivalence |
 
 Use the [standing evidence discipline](../method/discipline.md) when adding entries. Trace claims to their exact scope, preserve refutations, and lower or remove credit when later evidence makes a claim inapplicable.
+
+## Workspace discovery and citation resolution
+
+On 2026-12-20 Graft could locate **1,538 of 1,538 files** in the three
+integration roots: engine 1,237 (586 structurally indexed), research 82
+(78 parsed documents) and tools 219 (197 structurally indexed). Five
+approved operational documents sit outside that denominator. A metadata
+entry makes a file discoverable without indexing its payload. The research
+file count is not the dashboard's block, row or assessment count.
+
+The [private native index](decompilation-corpus.md#private-index--2026-12-19)
+and the workspace citation overlay answer different questions. Of 3,086
+citations, 877 land at function starts, 1,591 inside functions and 618 have
+no function owner. The overlay flags seven unresolved `.text` citations
+at six locations. Do not equate an absent owner with an unresolved code
+citation or count repeated citations as distinct functions. A graph link
+does not verify a claim, change a grade or establish release readiness.
+
+From the integration workspace, use `./workspace report --json` for the
+current inventory and `./workspace resolution citation --status unresolved`
+for the review queue. Check each hit against the cited build and source
+before changing an assessment.

@@ -19,7 +19,7 @@ part of the source update.
 ## Project status and evidence coverage
 
 **December 19, 2026:** [Quest 32](formats/script-bytecode.md#underworld-quest-32)
-now passes in the integrated 4.8 mounted fixture through the Quest 37 reload.
+passes in the integrated 4.8 mounted fixture through a prepared Quest 37 reload.
 The former death-twelve refusal belongs to the pre-merge candidate. The
 [native corpus](engine/decompilation-corpus.md) now
 indexes the mount helpers individually. Neither result changes the dated
@@ -65,6 +65,7 @@ See [semantic evidence](engine/progress-method.md) and the
 [versioned inventory history](coverage-history.json) for S0–S5 and I0–I5.
 The dashboard separates inferred assessments from reviewed findings. It
 counts observed behaviour units, not work-queue tasks or lines of code.
+The [December 20 index report](engine/progress-method.md#workspace-discovery-and-citation-resolution) measures file discovery, not gameplay. W7 remains active with 172 of 211 tasks done. The prepared reload is not ordinary Quest 37 completion.
 
 [Findings 1712–1714](log/autoresearch-results.tsv) distinguish observing
 movement and passing intermediate cells from completing the requested move.

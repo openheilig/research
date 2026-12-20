@@ -23,7 +23,7 @@ The `progress_native` projection classifies each of the 74,592 originals
 by its historical export status, effective form and ownership role. It does
 not count the extra cleanup roots as new original functions or change a
 warning into a clean export. [Research indexing](progress-method.md#corpus-classification)
-uses different units from this build inventory.
+uses different units from this build inventory. [Graft discovery](progress-method.md#workspace-discovery-and-citation-resolution) counts files, not recovered native bodies or verified function identities.
 
 Later private supplementary notes are separate evidence. They neither
 replace the original bodies nor change these totals. A note or a lookup hit
@@ -51,7 +51,7 @@ and the [script evidence](../formats/script-bytecode.md#underworld-quest-32).
 
 | label | binary | role | funcs | historical header-ok | vftables (slots) | structurally best-named |
 |---|---|---|---|---|---|---|
-| `linux1002` | staged LGP 1.0.02 patched copy | current live oracle has identical `.text`, different VRAM-cache data; see caveat | 16,004 | 16,004 | 2,413 vmethods via `extract_vtables_elf.py` | 3,794 (23.7%) |
+| `linux1002` | staged LGP 1.0.02 patched copy (i386, not ARM) | current live oracle has identical `.text`, different VRAM-cache data; see caveat | 16,004 | 16,004 | 2,413 vmethods via `extract_vtables_elf.py` | 3,794 (23.7%) |
 | `win228eng` | Gold 2.28 ENG (`builds/windows-disc/eng/extracted`) | shipping-truth pixel oracle | 9,642 | 9,642 | 328 (1,988) | 2,246 (23.3%) |
 | `demo-usa` | 2004 USA demo (`analysis/builds/demo-usa`) | structure oracle (202 vftables, §10) | 8,354 | 8,354 | 200 (1,341) | 1,889 (22.6%) |
 | `armalion-sep01` | 2001-09-20 `armalion.exe` | the narrating debug build | 7,388 | 7,388 | 127 (736) | 786 (10.6%) |
