@@ -4,15 +4,15 @@ Generated 2026-12-20 · binary checks run
 
 **The retained inventory is accounted for. The game is not finished.** The 17.6% figure measures recovered Linux callable identities in August, not overall progress.
 
-![Recovery, script coverage, playable reach and retail comparisons](progress.png)
+![Recovery, script coverage, playable reach and retail comparisons](progress/progress.png)
 
 ## Evidence inventories
 
-S/I versions **3/1** · snapshot `432cc86f0663` · 2026-12-20
+S/I versions **3/1** · snapshot `41a161d3a12c` · 2026-12-20
 
 These are **documented lower bounds**, not estimates of game completion. Supported counts include inferred assessments. Reviewed counts are separate. A dash means no denominator. Unmapped owners stay in the global total.
 
-[Semantic evidence](engine/semantics.json) · [Method](engine/progress-method.md) · [Behaviour catalogue](../engine/docs/behaviours.json) · [History](coverage-history.json)
+[Semantic evidence](assessments/semantics.json) · [Method](engine/progress-method.md) · [Behaviour catalogue](../engine/docs/behaviours.json) · [History](progress/coverage-history.json)
 
 | Threshold | Supported / inventory | Reviewed | Native bytes / inventory | Reviewed bytes |
 |---|---:|---:|---:|---:|
@@ -44,7 +44,7 @@ The August call-target census uses a different denominator. Earlier snapshots di
 
 **421 positive assessments across 373 distinct Linux owners.** Each owner contributes its bytes once. Branch assessments by scope, including overlapping studies: S1: 88, S2: 140, S3: 121, S4: 26, S5: 1.
 
-Of 401 eligible exact-start candidates, 0 await triage. [Citation review](engine/citation-review.tsv) withheld credit for 55 ambiguous or negative leads. Interior references alone do not qualify.
+Of 401 eligible exact-start candidates, 0 await triage. [Citation review](assessments/citation-review.tsv) withheld credit for 55 ambiguous or negative leads. Interior references alone do not qualify.
 
 Inferred finding categories (one per log entry): correction: 175, implementation: 83, measurement: 316, method: 32, missing body: 2, negative result: 183, open or proposed: 36, reported observation: 876, retrospective: 2.
 
@@ -52,7 +52,7 @@ Inferred finding categories (one per log entry): correction: 175, implementation
 
 Source files: assessment registry: 7, build comparison: 5, correction: 1, design: 1, engine study: 7, experiment: 2, findings: 1, format study: 12, generated catalogue: 11, index: 6, method: 4, native investigation: 15, open questions: 1, proposal: 2.
 
-Indexed units: assessment: 297, balance consumer: 348, balance field: 361, balance offset: 361, citation review: 179, combat art: 152, compiler keyword: 120, cross-build role: 6, dialogue: 1,026, dispatch case: 124, finding: 1,705, later reading: 10, method: 259, opcode profile: 254, prose: 4,553, resource comparison: 8, script API: 62, setting: 56, skill family: 32, topic: 8.
+Indexed units: assessment: 297, balance consumer: 348, balance field: 361, balance offset: 361, citation review: 179, combat art: 152, compiler keyword: 120, cross-build role: 6, dialogue: 1,026, dispatch case: 124, finding: 1,705, later reading: 10, method: 259, opcode profile: 254, prose: 4,554, resource comparison: 8, script API: 62, setting: 56, skill family: 32, topic: 8.
 
 2,002 references to log IDs. Finding signals (overlapping, not verdicts): correction: 356, descriptive: 137, empty: 2, implementation: 476, negative: 855, open: 547, profile: 119, proposal: 434, runtime: 417, static: 389, verification: 700.
 
@@ -117,6 +117,8 @@ Compare within a version. A version change can add units without a regression. F
 | 2026-12-19 | 1/1 | — | — | 4/14,740 (<0.1%) | 0/14,740 (0%) | 0/14,740 (0%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-19 | 2/1 | — | — | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-19 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
+| 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
+| 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
@@ -257,10 +259,10 @@ All live oracles agree with the recorded expectations.
 | 2026-12-19 | `8784ae11f876…` | 8,530 | 318 | 130 | none |
 | 2026-12-20 | `8784ae11f876…` | 8,530 | 318 | 130 | none |
 
-Full history: [`progress-history.json`](progress-history.json).
+Full history: [`progress-history.json`](progress/progress-history.json).
 
 ---
 *Provenance: snapshot from `research/engine/decompilation-coverage.md` (2026-08-15)
 and `decompilation-corpus.md` (2026-08-29, audit 2026-10-12); live oracles
 `tools/binary/ehframe_funcs.py`, `vtables.py`, `assert_names.py`. Regenerate with
-`python3 tools/binary/progress_report.py`. Chart: `research/progress.png` (+ `.svg`, vector).*
+`python3 tools/progress/progress_report.py`. Chart: `research/progress/progress.png` (+ `.svg`, vector).*
