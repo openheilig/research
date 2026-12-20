@@ -8,7 +8,7 @@ Generated 2026-12-20 · binary checks run
 
 ## Evidence inventories
 
-S/I versions **3/1** · snapshot `6851b7bde3bc` · 2026-12-20
+S/I versions **3/1** · snapshot `33357fbf6d09` · 2026-12-20
 
 These are **documented lower bounds**, not estimates of game completion. Supported counts include inferred assessments. Reviewed counts are separate. A dash means no denominator. Unmapped owners stay in the global total.
 
@@ -52,7 +52,7 @@ Inferred finding categories (one per log entry): correction: 175, implementation
 
 Source files: assessment registry: 7, build comparison: 5, correction: 1, design: 1, engine study: 7, experiment: 2, findings: 1, format study: 12, generated catalogue: 11, index: 6, method: 4, native investigation: 15, open questions: 1, proposal: 2.
 
-Indexed units: assessment: 297, balance consumer: 348, balance field: 361, balance offset: 361, citation review: 179, combat art: 152, compiler keyword: 120, cross-build role: 6, dialogue: 1,026, dispatch case: 124, finding: 1,708, later reading: 10, method: 259, opcode profile: 254, prose: 4,562, resource comparison: 8, script API: 62, setting: 56, skill family: 32, topic: 8.
+Indexed units: assessment: 297, balance consumer: 348, balance field: 361, balance offset: 361, citation review: 179, combat art: 152, compiler keyword: 120, cross-build role: 6, dialogue: 1,026, dispatch case: 124, finding: 1,708, later reading: 10, method: 259, opcode profile: 254, prose: 4,563, resource comparison: 8, script API: 62, setting: 56, skill family: 32, topic: 8.
 
 2,002 references to log IDs. Finding signals (overlapping, not verdicts): correction: 356, descriptive: 139, empty: 2, implementation: 476, negative: 855, open: 547, profile: 119, proposal: 434, runtime: 417, static: 389, verification: 701.
 
