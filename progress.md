@@ -8,7 +8,7 @@ Generated 2026-12-20 · binary checks run
 
 ## Evidence inventories
 
-S/I versions **3/1** · snapshot `41a161d3a12c` · 2026-12-20
+S/I versions **3/1** · snapshot `e82241c54fab` · 2026-12-20
 
 These are **documented lower bounds**, not estimates of game completion. Supported counts include inferred assessments. Reviewed counts are separate. A dash means no denominator. Unmapped owners stay in the global total.
 
@@ -108,6 +108,15 @@ S columns count assigned native owners, not every function a subsystem might nee
 
 This counts hash-matched files across the three private integrations, including metadata-only records. It excludes the separate private allowlist. It does not measure resolved links, native ownership, understanding or parity. Run `./doctor graft` for live coverage.
 
+### Source resolution
+
+**8,018 source mentions** at the 2026-12-20 index snapshot. Status and category count the same mentions. Neither adds S/I credit.
+
+Status: ambiguous 11 · archived 50 · external 160 · generated 3 · historical 2,239 · inferred 1,119 · missing 4 · retail 39 · unresolved 1,236 · verified 3,157
+
+Category: ambiguous 11 · archived 50 · debug-name 55 · external 160 · historical 2,169 · inferred 1,059 · missing 4 · outside-scope 24 · retail 39 · retained-scratch 15 · rtti-export 9 · run-digest 2 · run-relative 51 · stale-anchor 7 · unbound-artifact 590 · unbound-basename 390 · unbound-path 149 · unverified-scratch 76 · verified 3,155 · withdrawn-export 3
+
+
 ### Inventory history
 
 Compare within a version. A version change can add units without a regression. Full cumulative counts, review status and byte weights for each subsystem are in the history file.
@@ -117,6 +126,7 @@ Compare within a version. A version change can add units without a regression. F
 | 2026-12-19 | 1/1 | — | — | 4/14,740 (<0.1%) | 0/14,740 (0%) | 0/14,740 (0%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-19 | 2/1 | — | — | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-19 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
+| 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
