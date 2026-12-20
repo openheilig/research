@@ -8,7 +8,7 @@ Generated 2026-12-20 · binary checks run
 
 ## Evidence inventories
 
-S/I versions **3/1** · snapshot `a2f8b7339081` · 2026-12-20
+S/I versions **3/1** · snapshot `263e3d4cc7e4` · 2026-12-20
 
 These are **documented lower bounds**, not estimates of game completion. Supported counts include inferred assessments. Reviewed counts are separate. A dash means no denominator. Unmapped owners stay in the global total.
 
@@ -110,18 +110,20 @@ This counts hash-matched files across the three private integrations, including 
 
 ### Source resolution
 
-**7,842 source mentions** at the 2026-12-20 index snapshot. Status and category count the same mentions. Neither adds S/I credit.
+**7,844 source mentions** at the 2026-12-20 index snapshot. Status and category count the same mentions. Neither adds S/I credit.
 
-Queue: 137 of 862 distinct declared evidence paths need review. Counted 580 mirrored mentions once. This snapshot includes logs, text and directories omitted by earlier filename scans. Examples are not dependencies.
+Queue: 137 of 864 distinct declared evidence paths need review. Counted 582 mirrored mentions once. This snapshot includes logs, text and directories omitted by earlier filename scans. Examples are not dependencies.
 
-Status: ambiguous 37 · archived 99 · example 13 · external 160 · generated 3 · historical 2,057 · inferred 1,132 · missing 3 · retail 41 · unresolved 1,198 · verified 3,099
+Status: ambiguous 37 · archived 99 · example 13 · external 160 · generated 3 · historical 2,059 · inferred 1,132 · missing 3 · retail 41 · unresolved 1,198 · verified 3,099
 
-Category: ambiguous 11 · archived 99 · debug-name 55 · example 13 · external 160 · git-path 63 · historical 1,946 · inferred 1,057 · local-directory 1 · missing 3 · outside-scope 22 · retail 41 · retained-scratch 18 · rtti-export 9 · run-digest 2 · run-relative 66 · stale-anchor 7 · unbound-artifact 554 · unbound-basename 349 · unbound-digest 2 · unbound-path 122 · unverified-scratch 142 · verified 3,097 · withdrawn-export 3
+Category: ambiguous 11 · archived 99 · debug-name 55 · example 13 · external 160 · git-path 63 · historical 1,948 · inferred 1,057 · local-directory 1 · missing 3 · outside-scope 22 · retail 41 · retained-scratch 18 · rtti-export 9 · run-digest 2 · run-relative 66 · stale-anchor 7 · unbound-artifact 554 · unbound-basename 349 · unbound-digest 2 · unbound-path 122 · unverified-scratch 142 · verified 3,097 · withdrawn-export 3
 
 
 ### Armalion evidence rechecks
 
-Of 21 historical claims selected for follow-up: 14 reproduced, 6 partially supported, 1 open. These are new observations, not restored originals, semantic credit or retail parity. The original path gaps remain visible.
+Of 21 historical claims selected for follow-up: 15 reproduced, 5 partially supported, 1 open. These are new observations, not restored originals, semantic credit or retail parity. The original path gaps remain visible.
+
+Second pass on 6 partial claims: 1 reproduced, 5 partial, 0 open. These results are included above, not added to the total.
 
 
 ### Inventory history
@@ -130,8 +132,8 @@ Compare within a version. A version change can add units without a regression. F
 
 | Date | S/I versions | S1a+ | S1b+ | S3+ | S4+ | S5+ | I2+ | I3+ | I4+ | I5 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-19 | 2/1 | — | — | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
-| 2026-12-19 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
+| 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
+| 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
