@@ -1,6 +1,6 @@
 # Seraphim native opening route — 0.0.1 oracle
 
-**Status:** Historical native route observations, not an admitted R0 reference. Equipment, current-scene and fresh-save continuity, corrected R0, full-frame/audio and performance qualification remain open. The [engine status](https://github.com/openheilig/engine/blob/main/docs/development-status.md) treats the opening as regression evidence; W7's mounted Underworld work does not close these gates.
+**Status:** Historical native route observations, not an admitted R0 reference. Equipment, current-scene and fresh-save continuity, corrected R0, full-frame/audio and performance qualification remain open. The [engine status](https://github.com/openheilig/engine) treats the opening as regression evidence; W7's mounted Underworld work does not close these gates.
 **Purpose:** Freeze the native causality and identity used by the bounded 0.0.1 Seraphim route without substituting the port's quest-74 demonstration.
 
 ## Evidence boundary
@@ -9,7 +9,7 @@
 selected native movement attempts. Seeing intermediate steps did not prove
 that the active move reached the requested destination and held idle in time.
 Those attempts do not extend the historical equipment or restart evidence.
-The [engine's playable route](https://github.com/openheilig/engine/blob/main/docs/development-status.md)
+The [engine's playable route](https://github.com/openheilig/engine)
 is separate evidence, not a replacement for the corrected native run.
 
 Source-supported means the live LGP 1.0.02 reader/handler plus independent shipping Gold ENG/RUS code agree. Observed means the actual owned LGP retail process was driven and its presented frame and guarded memory read were retained privately. A file name, callback label, model render or passing engine repeat does not prove an executed quest consequence.
