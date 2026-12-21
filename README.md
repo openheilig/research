@@ -91,11 +91,9 @@ Quest 44 as a Seraphim and Underworld [Quest 32](formats/script-bytecode.md#unde
 as a Dwarf. The Seraphim opening exercises dialogue, quests, combat,
 generated loot, equipment and Save/Load/Continue.
 
-In a separate prepared session on December 19, the Godot 4.8 mounted
-check passed the pirate fight and reloaded Quest 37 at Fingoniel.
-The earlier check stopped at the twelfth death. The later result does not
-establish ordinary play through Quest 37, either campaign ending or parity
-with the original game.
+The prepared Godot 4.8 check now follows [Fingoniel's glyph to Quest 41](formats/script-bytecode.md#underworld-quest-37-to-41)
+and reloads Lareniar’s key demon hunt. It does not establish ordinary play
+through Quest 41, either campaign ending or parity with the original game.
 
 This repository records why a claim is trusted, not just whether code exists:
 
