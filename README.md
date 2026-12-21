@@ -11,6 +11,9 @@ The port requires **Godot 4.8 stable**.
 
 ## Portable relations database
 
+[Browse the database online](https://oh.rlinev.ru/relationsdb/) in **Research Explorer**.
+Search by name or ID, follow references and compare builds without downloading the archive.
+
 [Download the sanitized SQLite snapshot](progress/openheilig-relations.sqlite.gz)
 (31 MiB compressed, 107 MiB unpacked). The 28 tables connect native references,
 research assessments and game data. The `labels` table pairs names with IDs
