@@ -869,6 +869,17 @@ ends Quest 32. See [findings 1715 and 1716](../log/autoresearch-results.tsv)
 and [owner supplements](../engine/decompilation-corpus.md). Decode and
 runtime execution remain distinct.
 
+**December 21 · approaching the camp.** The 12 members of group 3201 use
+four bodies (178–181). Each has one level-linked member at initial level
+one and two ordinary peers in the Dwarf save. When confidence is low and
+the hero is outside contact range, `0x0819459a` clears the pending wake and
+can dispatch `0x081a2336`. The group assist check precedes the rest draw.
+The four pirate models have no motion at 166 or 180–192. A rest still
+takes its gesture draw and enters secondary phase 101 without replacing
+the current control. A short walk rolls X then Y within 150 native units
+of the actor and can instead return to its recovery point. This is the
+unlinked, nonnegative-flags branch, not a rule for all hostile NPCs.
+
 ## Underworld Quest 37 to 41
 
 **Dwarf, single player, December 21.** In tree 20, `od_fisban` writes the
