@@ -3,7 +3,7 @@
 **Status:** Historical integration observations.
 **Purpose:** Map retail's call order to the files each step reads. Port support
 and gaps below refer to the cited findings. See the [engine development
-status](https://github.com/openheilig/engine/blob/main/docs/development-status.md)
+status](https://github.com/openheilig/engine)
 for current playable routes and [open questions](../open-questions.md) for
 later corrections.
 
@@ -12,7 +12,7 @@ Provenance: the new-game trace through `install/sacred` (findings log rows
 were added from rows 1036–1051; the gap list is row 1052. Function addresses are
 virtual (`vaddr = 0x08048000 + file_offset`).
 
-For current port support, see [development status](https://github.com/openheilig/engine/blob/main/docs/development-status.md).
+For current port support, see [development status](https://github.com/openheilig/engine).
 The [Quest 32 trace](../formats/script-bytecode.md#underworld-quest-32)
 separates named script calls from operand admission and committed effects.
 The older MVP gaps below describe the cited measurements, not today's queue.

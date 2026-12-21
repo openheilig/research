@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "cross_build": [
     {"linux1002":"0x0825e2f2","win228eng":"0x0046c160","gold228-rus":"0x0046c540","line":78,"role":"StartQuest lifecycle"},
     {"linux1002":"0x0825ffe2","win228eng":"0x0046cbe0","gold228-rus":"0x0046cfc0","line":78,"role":"Finish quest lifecycle"},

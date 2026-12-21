@@ -51,7 +51,7 @@ For Android later: left-thumb movement and direct world taps, separate simultane
 
 ## Godot integration and failure modes
 
-Use Godot 4.8 stable. Check the [engine's development status](https://github.com/openheilig/engine/blob/main/docs/development-status.md)
+Use Godot 4.8 stable. Check the [engine's development status](https://github.com/openheilig/engine)
 for implementation evidence; the acceptance steps here are not device results.
 
 1. Bind gameplay buttons in `InputMap`, separate from camera `iso_*` and menu `ui_*`. Read stick events from the active device rather than merging devices through [`Input.get_vector()`](https://docs.godotengine.org/en/4.8/tutorials/inputs/controllers_gamepads_joysticks.html). Apply a radial deadzone, keep the magnitude for walk/run, and use the native isometric transform independently of the mouse.
