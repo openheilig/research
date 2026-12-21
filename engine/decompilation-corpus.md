@@ -38,11 +38,12 @@ statuses/exit codes. Original corpora are preserved, not rewritten as green.
 ## Private index · 2026-12-21
 
 All eight original manifests, 1,082 annotations and 174,744 lexical edges
-remain intact. The **45 variants beyond the originals** comprise 22 recovery
+remain intact. The **55 variants beyond the originals** comprise 22 recovery
 supplements (including three truncated demo records), eight December 17
 dispatch/group/NPCstate notes, five December 19 mount notes, two December 21
 notes on [pirate idle tasks](../formats/script-bytecode.md#underworld-quest-32)
-and eight on the [Dwarf's Chapter Four handoff](../formats/script-bytecode.md#underworld-quest-37-to-41).
+plus eight on the [Chapter Four handoff](../formats/script-bytecode.md#underworld-quest-37-to-41)
+and ten on the [key demon reward](../formats/script-bytecode.md#underworld-quest-41-to-51).
 These notes describe service flags, gate state, placement and the reward
 boundary. They neither replace original pseudocode nor establish a live
 identity. The [portable index](../README.md#portable-relations-database)

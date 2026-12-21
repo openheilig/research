@@ -94,6 +94,10 @@ Levels are cumulative within the recorded scope. Use the lowest supported level 
 | S4 · Independent verification | S3 plus a separate check that could have disagreed: original runtime entry/exit values, a separate conformance measurement, or an applicable independent oracle. Name the cases actually exercised. |
 | S5 · Reimplementation spec | S4 plus a contract complete enough to implement the stated scope without translating the original code: inputs, outputs, effects and ordering, numeric rules or failure boundaries, exclusions, and acceptance cases. This does not certify that the port implements it. |
 
+Version 4 adds scoped script assessments for the pirate idle path,
+Lareniar’s teleport and the key demon reward. They name branches, not
+complete functions, and retain inferred status.
+
 Version 3 counts S1a and S1b cumulatively, once per eligible Linux address.
 A generic slot such as `cCreature__vf27` gets S1a only. Assertion names such
 as `cCreature__pickupItem` support inferred S1b. Unqualified labels like

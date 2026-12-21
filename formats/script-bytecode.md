@@ -880,6 +880,14 @@ the current control. A short walk rolls X then Y within 150 native units
 of the actor and can instead return to its recovery point. This is the
 unlinked, nonnegative-flags branch, not a rule for all hostile NPCs.
 
+A Linux input-driven continuation from a cave save crossed both compass
+thresholds over the recorded route, reached camp and defeated all twelve
+pirates. An earlier save still had six survivors and an unfinished objective.
+F9, fresh load, clicking Percy and clicking `eq_32` in the successful run
+started the navigator rescue. A fresh load retained all twelve deaths and
+the Quest 33 target (3173,4483). This verifies a port route, not a native
+comparison.
+
 ## Underworld Quest 37 to 41
 
 **Dwarf, single player, December 21.** In tree 20, `od_fisban` writes the
@@ -907,6 +915,37 @@ The reply sets the compass to the live type 365 at (3141,91). The next
 callback, `od_keydemon`, executes `Gewinn(127,20,5)` at 81649 **before**
 granting the key. Linux `0x082c72ba` reseeds and has separate gold, XP
 and item paths. Skipping the reward to reach the key would change state.
+
+## Underworld Quest 41 to 51
+
+**Dwarf, single player, first main-route reward only.** The active quest
+guard (`0x0825d704`) precedes the award. For the mask, level and tier at
+81649, gold is `(floor(hero level / 2) + 1) × 600`. The sector's low
+and high levels supply `floor((low + high) / 2)`. Add two and multiply by
+200 for base XP, before difficulty and level scaling. The prepared level
+29 Dwarf in a sector with band 41–70 receives 9,000 gold and
+11,400 script XP. The combat award is separate.
+
+The first set counter cannot exceed a draw in 1–56. Equipment picks still
+consume draws and can reserve temporary references. Mask bit `0x40`
+replaces their result with the class selector (`0x0824b59e`), which rolls
+the common pool before the Dwarf table at `0x086ec6f8`. The two Linux
+images agree on its 64 bytes. The rune lies 40 native units ahead of the
+hero, not at the corpse. `CreateObj` at 81704 separately adds key 4611
+with resource 17830 to the main quest list. The check rejects an altered
+key marker without paying the script reward and verifies no second payment
+after reload. Shared random state, later set bonuses, high levels and other
+profiles remain unverified.
+
+Lareniar’s reply offers autosave 09 and restores his shop. Shaddar's
+reply offers autosave 10 and creates Ninocaur. The Dwarf sight branch
+requests the non-daemon line. The seventh glyph at 82553 belongs to the
+corpse; its handle also names the earlier portal. Taking it enables the
+rectangle at (5967,5673)–(5969,5676). The gate leads to a fourth Sakkara
+with the same handle but a new actor. The eighth glyph at 83302 instead
+uses `CPOS:HERO`. It returns the party and rebinds Shaddar. His reply calls
+`enable_pong_sports` before closing Quest 43. The optional merchant and
+both portals survive the transition to Valor’s Quest 51.
 
 ## Open
 

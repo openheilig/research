@@ -87,13 +87,13 @@ Compressed SHA-256: `07343fe261d4bb86b0d080a180e00fc1ad923395b71a6bc895385f68c16
 ## Project status and evidence coverage
 
 **December 2026 · playable early alpha.** Ordinary play reached Ancaria
-Quest 44 as a Seraphim and Underworld [Quest 32](formats/script-bytecode.md#underworld-quest-32)
-as a Dwarf. The Seraphim opening exercises dialogue, quests, combat,
+Quest 44 as a Seraphim. A Dwarf continuation through [the pirate camp](formats/script-bytecode.md#underworld-quest-32)
+reached Quest 33 and reloaded the navigator rescue. The Seraphim opening exercises dialogue, quests, combat,
 generated loot, equipment and Save/Load/Continue.
 
-The prepared Godot 4.8 check now follows [Fingoniel's glyph to Quest 41](formats/script-bytecode.md#underworld-quest-37-to-41)
-and reloads Lareniar’s key demon hunt. It does not establish ordinary play
-through Quest 41, either campaign ending or parity with the original game.
+The prepared Godot 4.8 check now follows [the key demon and final glyphs](formats/script-bytecode.md#underworld-quest-41-to-51)
+to Valor’s Chapter Five dialogue. It does not establish ordinary play
+through Quest 51, either campaign ending or parity with the original game.
 
 This repository records why a claim is trusted, not just whether code exists:
 

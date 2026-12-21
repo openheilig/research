@@ -8,7 +8,7 @@ Generated 2026-12-21 · binary checks run
 
 ## Evidence inventories
 
-S/I versions **3/2** · snapshot `0743990ab8f5` · 2026-12-21
+S/I versions **4/3** · snapshot `5e2abe6c31b5` · 2026-12-21
 
 These are **documented lower bounds**, not estimates of game completion. Supported counts include inferred assessments. Reviewed counts are separate. A dash means no denominator. Unmapped owners stay in the global total.
 
@@ -17,24 +17,24 @@ These are **documented lower bounds**, not estimates of game completion. Support
 | Threshold | Supported / inventory | Reviewed | Native bytes / inventory | Reviewed bytes |
 |---|---:|---:|---:|---:|
 | S0+ Recovered | 14,740/14,740 (100%) | 242/14,740 (1.6%) | 6,726,015/6,726,015 (100%) | 881,045/6,726,015 (13.1%) |
-| S1a+ Structural identity | 2,844/14,740 (19.3%) | 242/14,740 (1.6%) | 2,181,006/6,726,015 (32.4%) | 881,045/6,726,015 (13.1%) |
-| S1b+ Purpose identified | 469/14,740 (3.2%) | 242/14,740 (1.6%) | 1,343,514/6,726,015 (20.0%) | 881,045/6,726,015 (13.1%) |
+| S1a+ Structural identity | 2,848/14,740 (19.3%) | 242/14,740 (1.6%) | 2,196,329/6,726,015 (32.7%) | 881,045/6,726,015 (13.1%) |
+| S1b+ Purpose identified | 473/14,740 (3.2%) | 242/14,740 (1.6%) | 1,358,837/6,726,015 (20.2%) | 881,045/6,726,015 (13.1%) |
 | S2+ Mapped | 26/14,740 (0.2%) | 26/14,740 (0.2%) | 25,640/6,726,015 (0.4%) | 25,640/6,726,015 (0.4%) |
 | S3+ Understood | 17/14,740 (0.1%) | 17/14,740 (0.1%) | 1,975/6,726,015 (<0.1%) | 1,975/6,726,015 (<0.1%) |
 | S4+ Verified | 3/14,740 (<0.1%) | 3/14,740 (<0.1%) | 143/6,726,015 (<0.1%) | 143/6,726,015 (<0.1%) |
 | S5+ Specified | 1/14,740 (<0.1%) | 1/14,740 (<0.1%) | 10/6,726,015 (<0.1%) | 10/6,726,015 (<0.1%) |
-| I0+ Assessed | 65/66 (98.5%) | 0/66 (0%) | — | — |
-| I1+ Partial | 61/66 (92.4%) | 0/66 (0%) | — | — |
-| I2+ Functional | 55/66 (83.3%) | 0/66 (0%) | — | — |
-| I3+ Integrated | 22/66 (33.3%) | 0/66 (0%) | — | — |
-| I4+ Regression tested | 13/66 (19.7%) | 0/66 (0%) | — | — |
-| I5+ Retail verified | 0/66 (0%) | 0/66 (0%) | — | — |
+| I0+ Assessed | 66/67 (98.5%) | 0/67 (0%) | — | — |
+| I1+ Partial | 62/67 (92.5%) | 0/67 (0%) | — | — |
+| I2+ Functional | 56/67 (83.6%) | 0/67 (0%) | — | — |
+| I3+ Integrated | 23/67 (34.3%) | 0/67 (0%) | — | — |
+| I4+ Regression tested | 13/67 (19.4%) | 0/67 (0%) | — | — |
+| I5+ Retail verified | 0/67 (0%) | 0/67 (0%) | — | — |
 
 ### Identity evidence
 
-**2,375 structural only · 469 with an identified purpose.** S1a includes S1b. Class and virtual slot alone never establish purpose. An inferred name is not a verified behaviour.
+**2,375 structural only · 473 with an identified purpose.** S1a includes S1b. Class and virtual slot alone never establish purpose. An inferred name is not a verified behaviour.
 
-The original Linux export has 3,794 best-named records. 1,261 are outside the gameplay cohort. Documented roles also cover unnamed owners. Overlapping sources on eligible owners: Armalion name: 52, RTTI: 2,410, assert: 130, cross-build: 6, documented: 373, symbol: 11.
+The original Linux export has 3,794 best-named records. 1,261 are outside the gameplay cohort. Documented roles also cover unnamed owners. Overlapping sources on eligible owners: Armalion name: 52, RTTI: 2,410, assert: 130, cross-build: 6, documented: 377, symbol: 11.
 
 The August call-target census uses a different denominator. Earlier snapshots did not split S1.
 
@@ -42,9 +42,9 @@ The August call-target census uses a different denominator. Earlier snapshots di
 
 **75 research files · 1,708 findings · 74,592 original records in 8 builds.** Only explicit assessments contribute above S1b. The index includes negative and superseded results.
 
-**421 positive assessments across 373 distinct Linux owners.** Each owner contributes its bytes once. Branch assessments by scope, including overlapping studies: S1: 88, S2: 140, S3: 121, S4: 26, S5: 1.
+**426 positive assessments across 377 distinct Linux owners.** Each owner contributes its bytes once. Branch assessments by scope, including overlapping studies: S1: 88, S2: 145, S3: 121, S4: 26, S5: 1.
 
-Of 403 eligible exact-start candidates, 2 await triage. [Citation review](assessments/citation-review.tsv) withheld credit for 55 ambiguous or negative leads. Interior references alone do not qualify.
+Of 405 eligible exact-start candidates, 1 await triage. [Citation review](assessments/citation-review.tsv) withheld credit for 55 ambiguous or negative leads. Interior references alone do not qualify.
 
 Inferred finding categories (one per log entry): correction: 175, implementation: 83, measurement: 317, method: 32, missing body: 2, negative result: 183, open or proposed: 36, reported observation: 878, retrospective: 2.
 
@@ -52,7 +52,7 @@ Inferred finding categories (one per log entry): correction: 175, implementation
 
 Source files: assessment registry: 7, build comparison: 5, correction: 1, design: 1, engine study: 7, experiment: 2, findings: 1, format study: 12, generated catalogue: 11, index: 6, method: 4, native investigation: 15, open questions: 1, proposal: 2.
 
-Indexed units: assessment: 297, balance consumer: 348, balance field: 361, balance offset: 361, citation review: 179, combat art: 152, compiler keyword: 120, cross-build role: 6, dialogue: 1,026, dispatch case: 124, finding: 1,708, later reading: 10, method: 259, opcode profile: 254, prose: 4,572, resource comparison: 8, script API: 62, setting: 56, skill family: 32, topic: 8.
+Indexed units: assessment: 302, balance consumer: 348, balance field: 361, balance offset: 361, citation review: 179, combat art: 152, compiler keyword: 120, cross-build role: 6, dialogue: 1,026, dispatch case: 124, finding: 1,708, later reading: 10, method: 259, opcode profile: 254, prose: 4,578, resource comparison: 8, script API: 62, setting: 56, skill family: 32, topic: 8.
 
 2,001 references to log IDs. Finding signals (overlapping, not verdicts): correction: 356, descriptive: 139, empty: 2, implementation: 476, negative: 855, open: 547, profile: 119, proposal: 434, runtime: 417, static: 389, verification: 701.
 
@@ -64,21 +64,21 @@ Finding topics (overlapping): ai: 56, arts: 250, audio: 115, build: 365, campaig
 
 </details>
 
-Code references: interior: 1,590, start: 883, unresolved: 618. 544 distinct candidate Linux owners. An address inside a span is not an entry point or proof that the builds match.
+Code references: interior: 1,590, start: 885, unresolved: 619. 546 distinct candidate Linux owners. An address inside a span is not an entry point or proof that the builds match.
 
 See [classification rules](engine/progress-method.md#corpus-classification) and the [findings log](log/README.md).
 
-**11,896 eligible owners have no credit beyond recovery.** An S4 or S5 count of zero means no whole-function evidence at that level in this inventory, not zero research.
+**11,892 eligible owners have no credit beyond recovery.** An S4 or S5 count of zero means no whole-function evidence at that level in this inventory, not zero research.
 
 Original Linux owners only. Other builds and supplements do not add gameplay units. Excluded: aliases: 2, imports/PLT: 1,099, runtime: 163.
 
 Indexed examples, not exhaustive totals: constant: 1, correspondence: 1, field: 1, format: 2, opcode: 1, state: 2.
 
-Owners graded from branch evidence only (capped at S1): S1: 82, S2: 125, S3: 104, S4: 23, S5: 1.
+Owners graded from branch evidence only (capped at S1): S1: 81, S2: 130, S3: 104, S4: 23, S5: 1.
 
-132 explicit function-to-behaviour links. Evidence modes: fixture: 17, isolated: 2, ordinary: 44, unknown: 3.
+137 explicit function-to-behaviour links. Evidence modes: fixture: 17, isolated: 2, ordinary: 45, unknown: 3.
 
-Documented differences: **18**. Context only (no automatic credit): queue: 211, regression: 3, scenario: 3.
+Documented differences: **19**. Context only (no automatic credit): queue: 211, regression: 3, scenario: 3.
 
 ### Subsystem coverage
 
@@ -87,20 +87,20 @@ S columns count assigned native owners, not every function a subsystem might nee
 | System | S1a+ | S1b+ | S3+ | S4+ | S5+ | I2+ | I3+ | I4+ | I5 | Unknown I |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | world | 36/36 | 36/36 | 2/36 (5.6%) | 0/36 (0%) | 0/36 (0%) | 3/4 (75.0%) | 2/4 (50.0%) | 2/4 (50.0%) | 0/4 (0%) | 0 |
-| movement | 32/32 | 32/32 | 2/32 (6.2%) | 0/32 (0%) | 0/32 (0%) | 5/5 (100%) | 1/5 (20.0%) | 0/5 (0%) | 0/5 (0%) | 0 |
+| movement | 33/33 | 33/33 | 2/33 (6.1%) | 0/33 (0%) | 0/33 (0%) | 5/5 (100%) | 1/5 (20.0%) | 0/5 (0%) | 0/5 (0%) | 0 |
 | combat | 16/16 | 16/16 | 2/16 (12.5%) | 0/16 (0%) | 0/16 (0%) | 4/5 (80.0%) | 2/5 (40.0%) | 2/5 (40.0%) | 0/5 (0%) | 0 |
-| characters | 35/35 | 35/35 | 2/35 (5.7%) | 0/35 (0%) | 0/35 (0%) | 4/4 (100%) | 2/4 (50.0%) | 1/4 (25.0%) | 0/4 (0%) | 0 |
+| characters | 34/34 | 34/34 | 2/34 (5.9%) | 0/34 (0%) | 0/34 (0%) | 4/4 (100%) | 2/4 (50.0%) | 1/4 (25.0%) | 0/4 (0%) | 0 |
 | arts | 18/18 | 18/18 | 2/18 (11.1%) | 0/18 (0%) | 0/18 (0%) | 4/5 (80.0%) | 2/5 (40.0%) | 2/5 (40.0%) | 0/5 (0%) | 0 |
-| items | 40/40 | 40/40 | 2/40 (5.0%) | 0/40 (0%) | 0/40 (0%) | 4/4 (100%) | 3/4 (75.0%) | 1/4 (25.0%) | 0/4 (0%) | 0 |
-| ai | 9/9 | 9/9 | 0/9 (0%) | 0/9 (0%) | 0/9 (0%) | 3/4 (75.0%) | 1/4 (25.0%) | 0/4 (0%) | 0/4 (0%) | 0 |
-| campaigns | 27/27 | 27/27 | 1/27 (3.7%) | 1/27 (3.7%) | 1/27 (3.7%) | 7/10 (70.0%) | 4/10 (40.0%) | 2/10 (20.0%) | 0/10 (0%) | 1 |
+| items | 41/41 | 41/41 | 2/41 (4.9%) | 0/41 (0%) | 0/41 (0%) | 4/4 (100%) | 3/4 (75.0%) | 1/4 (25.0%) | 0/4 (0%) | 0 |
+| ai | 11/11 | 11/11 | 0/11 (0%) | 0/11 (0%) | 0/11 (0%) | 3/4 (75.0%) | 1/4 (25.0%) | 0/4 (0%) | 0/4 (0%) | 0 |
+| campaigns | 28/28 | 28/28 | 1/28 (3.6%) | 1/28 (3.6%) | 1/28 (3.6%) | 8/11 (72.7%) | 5/11 (45.5%) | 2/11 (18.2%) | 0/11 (0%) | 1 |
 | npcs | 6/6 | 6/6 | 1/6 (16.7%) | 0/6 (0%) | 0/6 (0%) | 2/3 (66.7%) | 1/3 (33.3%) | 1/3 (33.3%) | 0/3 (0%) | 0 |
 | mounts | 6/6 | 6/6 | 0/6 (0%) | 0/6 (0%) | 0/6 (0%) | 3/4 (75.0%) | 0/4 (0%) | 0/4 (0%) | 0/4 (0%) | 0 |
 | saves | 22/22 | 22/22 | 0/22 (0%) | 0/22 (0%) | 0/22 (0%) | 2/3 (66.7%) | 2/3 (66.7%) | 1/3 (33.3%) | 0/3 (0%) | 0 |
 | rendering | 49/49 | 49/49 | 2/49 (4.1%) | 1/49 (2.0%) | 0/49 (0%) | 5/5 (100%) | 0/5 (0%) | 0/5 (0%) | 0/5 (0%) | 0 |
 | audio | 8/8 | 8/8 | 0/8 (0%) | 0/8 (0%) | 0/8 (0%) | 5/5 (100%) | 0/5 (0%) | 0/5 (0%) | 0/5 (0%) | 0 |
 | ui | 69/69 | 69/69 | 1/69 (1.4%) | 1/69 (1.4%) | 0/69 (0%) | 4/5 (80.0%) | 2/5 (40.0%) | 1/5 (20.0%) | 0/5 (0%) | 0 |
-| unmapped | 2,471/14,367 | 96/14,367 | 0/14,367 (0%) | 0/14,367 (0%) | 0/14,367 (0%) | — | — | — | — | 0 |
+| unmapped | 2,471/14,363 | 96/14,363 | 0/14,363 (0%) | 0/14,363 (0%) | 0/14,363 (0%) | — | — | — | — | 0 |
 
 ### Graft file coverage
 
@@ -110,13 +110,13 @@ This counts hash-matched files across the three private integrations, including 
 
 ### Source resolution
 
-**7,960 source mentions** at the 2026-12-21 index snapshot. Status and category count the same mentions. Neither adds S/I credit.
+**7,986 source mentions** at the 2026-12-21 index snapshot. Status and category count the same mentions. Neither adds S/I credit.
 
-Queue: 137 of 880 distinct declared evidence paths need review. Counted 598 mirrored mentions once. This snapshot includes logs, text and directories omitted by earlier filename scans. Examples are not dependencies.
+Queue: 137 of 883 distinct declared evidence paths need review. Counted 599 mirrored mentions once. This snapshot includes logs, text and directories omitted by earlier filename scans. Examples are not dependencies.
 
-Status: ambiguous 38 · archived 99 · example 13 · external 187 · generated 3 · historical 2,112 · inferred 1,135 · missing 3 · retail 41 · unresolved 1,198 · verified 3,131
+Status: ambiguous 38 · archived 99 · example 13 · external 187 · generated 3 · historical 2,116 · inferred 1,139 · missing 3 · retail 41 · unresolved 1,201 · verified 3,146
 
-Category: ambiguous 12 · archived 99 · debug-name 55 · example 13 · external 187 · git-path 63 · historical 1,996 · inferred 1,059 · local-directory 1 · missing 3 · outside-scope 21 · retail 41 · retained-scratch 23 · rtti-export 9 · run-digest 2 · run-relative 67 · stale-anchor 7 · unbound-artifact 557 · unbound-basename 348 · unbound-digest 2 · unbound-path 121 · unverified-scratch 142 · verified 3,129 · withdrawn-export 3
+Category: ambiguous 12 · archived 99 · debug-name 55 · example 13 · external 187 · git-path 63 · historical 1,997 · inferred 1,059 · local-directory 1 · missing 3 · outside-scope 21 · retail 41 · retained-scratch 26 · rtti-export 9 · run-digest 2 · run-relative 71 · stale-anchor 7 · unbound-artifact 559 · unbound-basename 349 · unbound-digest 2 · unbound-path 121 · unverified-scratch 142 · verified 3,144 · withdrawn-export 3
 
 
 ### Armalion evidence rechecks
@@ -163,8 +163,6 @@ Compare within a version. A version change can add units without a regression. F
 
 | Date | S/I versions | S1a+ | S1b+ | S3+ | S4+ | S5+ | I2+ | I3+ | I4+ | I5 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
-| 2026-12-21 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-21 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-21 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-21 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
@@ -175,6 +173,8 @@ Compare within a version. A version change can add units without a regression. F
 | 2026-12-21 | 3/2 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 55/66 (83.3%) | 22/66 (33.3%) | 13/66 (19.7%) | 0/66 (0%) |
 | 2026-12-21 | 3/2 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 55/66 (83.3%) | 22/66 (33.3%) | 13/66 (19.7%) | 0/66 (0%) |
 | 2026-12-21 | 3/2 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 55/66 (83.3%) | 22/66 (33.3%) | 13/66 (19.7%) | 0/66 (0%) |
+| 2026-12-21 | 4/3 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 56/67 (83.6%) | 23/67 (34.3%) | 13/67 (19.4%) | 0/67 (0%) |
+| 2026-12-21 | 4/3 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 56/67 (83.6%) | 23/67 (34.3%) | 13/67 (19.4%) | 0/67 (0%) |
 
 Changes since the previous snapshot (supported counts, not percentage points):
 
@@ -199,7 +199,7 @@ Counts checked against the October 19 verification receipt. This is not a new co
 
 ## Implementation · playable early alpha
 
-December 2026 [route evidence](https://github.com/openheilig/engine/blob/main/docs/development-status.md): ordinary Seraphim play reached Ancaria Quest 44; ordinary Dwarf play reached Underworld Quest 32. A prepared 4.8 session verified pirate victory, Fingoniel’s glyph and the Quest 41 key demon objective after reload. Neither campaign ending is qualified.
+December 2026 [route evidence](https://github.com/openheilig/engine/blob/main/docs/development-status.md): ordinary Seraphim play reached Ancaria Quest 44; a Dwarf continuation through the pirate camp reached Underworld Quest 33. A prepared 4.8 session verified the key demon reward, the last two glyphs and Valor’s Quest 51 dialogue after reload. Neither campaign ending is qualified.
 
 **Work queue:** 1 active  ·  25 blocked  ·  172 done  ·  13 pending. Units vary in size and include research and testing. They are not a percentage of the game.
 
