@@ -240,7 +240,7 @@ which happened when Underworld grew it from 47k to 90k. A reader must take the
 split from `tiles.pak`'s count, not from the file version — all three are
 `OBJ` v1 with the same 16-byte record.
 
-> `checks/floor_check.gd` hardcodes `LOW17` and `TILE_COUNT := 90132`. That is
+> `checks/rendering/floor_check.gd` hardcodes `LOW17` and `TILE_COUNT := 90132`. That is
 > correct for the install this project targets and wrong for any pre-Underworld
 > data; it is a pinned assumption, not a general reader.
 
@@ -889,7 +889,7 @@ sector changes and admission changes rebuild the commands. Freeing commands
 also invalidates both ordering streams; the previous implementation could
 rebuild ground while silently dropping statics after a camera change.
 
-The asset-free `probes/canvas_pan_probe.gd` compares cached and freshly rebuilt
+The asset-free `probes/world/canvas_pan_probe.gd` compares cached and freshly rebuilt
 frames byte-for-byte across integer/fractional pans, cache-boundary crossing,
 zoom and resize, and checks that an initially offscreen static enters the
 frame. Run with Forward+/Vulkan and a display (or `xvfb-run`), not headless.

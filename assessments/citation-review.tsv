@@ -1,0 +1,180 @@
+address	system	level	source	assessment
+8052104	world	2	71	Wall clock converted to epoch milliseconds, not a simulation delta
+8053194	movement	0	engine/investigations/native-witness-build54-offline-correction-2026-10-17.md:9	Two call returns identify a producer path, not this callee's purpose
+80540d0	ui	2	1706	Outline bounds use the glyph CBox rather than allocated texture size
+80551f8	ui	2	1684	SDL middle button maps to engine mouse index one
+809302a	ui	2	974	Command-line argument validation and rejection of unsupported switches
+8097a42	ui	1	1678	Startup loading display without label text
+8099adc	ui	1	1678	Loading-screen resource selection from configured image groups
+809a3c0	ui	1	1678	Companion loading-screen resource selector
+80b803e	ui	2	1684	In-game load passes the flag that permits the progress bar
+80c76e8	ui	2	1684	Overview map receives separate middle-button press and release messages
+80c9fc6	saves	2	1678	Saving displays the save-game bitmap rather than a random loading image
+80d620c	rendering	1	1234	Scalar-sum projection used in actor placement
+80d6cd6	world	2	1012	Read environment byte at offset D7, not a complete walkability rule
+80d6cfe	world	1	1012	Companion environment byte accessor
+80d78ba	rendering	2	1255	Normalize screen Y with a float32 reciprocal, not double division
+80d79d6	movement	0	1132	Cell helper group only; callee-specific purpose unresolved
+80df8f0	rendering	1	1223	Flush between object rendering passes
+80ed0c0	movement	0	1133	Generic update dependency; no individual contract
+80ed194	world	2	1012	Get the cell at a world position
+80ed1f2	world	2	1012	Get the cell for a world position and a specific layer
+80ed352	world	0	1231	Shared citation for trigger state, insufficient to isolate this operation
+80ed4ac	world	1	1328	Resolve the parent object through the spatial grid
+80ed570	world	1	1328	Intermediate parent-object resolution for trigger ordinals
+80f1b76	movement	0	1464	Destination path cited as a group only
+80f7544	movement	0	1133	Update dependency without an individual contract
+80f7664	rendering	0	engine/granny-runtime-oracle.md:51	Clock or pose observation alone cannot identify the complete effect
+80f7fcc	movement	0	1132	Cell helper group only
+80fdbdc	rendering	1	1191	Planar projection path; not evidence that the start actor uses it
+80fe8da	rendering	2	1232	Compose a support-height shadow from five root and foot contributions
+8109cf8	ui	1	1687	Inventory weapon-model preview
+8112522	characters	1	36	Forward caller arguments into creature creation
+81171de	items	1	1691	Category lookup used to bucket inventory anchors
+811724c	ui	1	1689	Explicit item image for the inventory cursor
+811cd74	saves	2	36	Read a saved object header, construct the object and dispatch its load method
+811e508	saves	1	1369	Creature save path for discovery state, outside the A1 record
+812b3e6	characters	1	958	Load the balance dataset into runtime storage; not a complete layout claim
+81365c0	items	2	1691	Read definition byte 62 for inventory category sorting
+813813a	items	1	formats/granny-grn.md:125	First-hand predicate in the dual-weapon precedence rule
+81390f0	items	1	1687	Inventory item footprint lookup
+814d4e8	ui	1	1677	Weapon preview pose or offset input
+814d708	ui	1	1677	Companion weapon preview placement input
+814f74e	ui	1	1677	Type-selected catalogue portrait, not a live bust
+81504cc	characters	1	1579	Creature definition and base loading path
+815b774	world	0	730	Rejected lead: index arithmetic alone does not establish a placement reader
+8162606	world	2	1012	Link a creature into the world using cell and layer accessors
+816a194	characters	2	36	Select a constructor and forward the creature type to the factory branch
+816b34c	characters	0	32	Creature constructor clone pair; do not score duplicate compiler forms
+816b944	characters	0	32	Creature constructor clone pair; do not score duplicate compiler forms
+8184456	ai	1	734	Resolve a creature reference through the object manager
+81846d0	ai	0	1132	Switch target for case one, state meaning unestablished
+818a60c	characters	2	1058	Resurrection rebuilds ratings and restores both HP channels from the maximum
+818aa4e	ai	0	1132	Switch target for case nine, state meaning unestablished
+819459a	ai	0	1132	Switch target for case zero, state meaning unestablished
+819aaba	ai	2	734	Same-side test delegates unresolved pairs to a reference-based relationship lookup
+819ce16	saves	2	38	Directional creature serialization; field-by-field decoder contradicted by finding 1365
+819d7be	ai	1	1133	Dispatch per-tick creature and hero update work
+81a0124	npcs	0	1133	String or dialogue helper list only
+81a14de	characters	2	1058	Clamp the live HP channel against the maximum channel
+81b8aae	campaigns	2	1176	Recognize main-script keywords from the 61-entry table
+81bab0c	campaigns	1	1176	Additional quest configuration keyword lookup
+81d257a	ai	0	1132	Switch case eight is not a behavioural name
+81d83e8	ai	0	1132	Switch case four is not a behavioural name
+81ea706	characters	0	26	Embedded hero constructor pair, not independent creature behaviour
+81eaa96	characters	0	26	Embedded hero constructor pair, not independent creature behaviour
+81f8410	combat	0	30	Containing frame only
+81fa382	combat	0	30	Exclusive end of another frame, not evidence about the next owner
+821ae84	characters	0	1058	Call order during resurrection does not identify this callee
+821f2f6	saves	2	38	Serialize the embedded hero block and sentinel; exact outer layout remains open
+82205d6	characters	1	1133	Hero update called from the creature tick dispatcher
+824c4f6	campaigns	2	1134	Look up a named procedure in the FunkCode symbol vector
+825190a	campaigns	1	1177	Receive a formatted SelfTriggerQuest procedure name
+825cb68	campaigns	0	730	Negative placement-reader result, not an accepted gameplay role
+827a158	world	1	1130	Dungeon respawn and world update
+829ef44	campaigns	1	1134	Wrapper around named procedure lookup
+829f21e	campaigns	0	844	Frame shared by two opcode leads, not an independent handler identification
+82bae52	world	2	1339	Door executor sets or clears its own trigger bit and selects animation
+82c296c	ai	2	734	Register the creature reference in its group
+82c72ba	characters	1	1288	Experience award path, distinct from the ordinary single-player caller
+82e171e	ui	1	1677	Day, night and interior brush selection for exploration masks
+82e2cf2	world	2	1339	Second door executor applying trigger and open or close animation
+82f2b68	ai	0	1132	Switch case six without established meaning
+834210c	items	2	1687	Find the first inventory fit in column-major order
+83422b2	items	1	1688	Inventory vacancy test
+83429f2	items	2	1691	Largest-first repack fallback after restoring the failed category sort
+8342fa6	items	2	1691	Bucket inventory anchors by category and attempt ordered repacking
+834431a	ui	1	1687	Inventory cell geometry at 32 pixels per cell
+834645e	saves	1	1366	Inventory anchor serialization
+8346f6e	items	1	1691	Row-major inventory anchor traversal
+8347b50	saves	1	1366	Inventory record loader
+8347d98	world	2	1339	Check the door prerequisite before accepting the action
+836248e	items	1	1653	Difficulty-dependent amount calculation in the item path
+839daaa	ai	1	735	Lazy player-team table construction
+839db4a	ai	2	735	Read one-based team slot and mask its high flag bit
+839dc34	characters	2	engine/combat-formulas.md:527	Count group matches across the sixteen party slots
+83a004c	ai	2	735	Resolve player or owner references and compare nonzero team identifiers
+83a0174	ai	2	735	Index the sixteen-by-sixteen creature relationship matrix by class pair
+83a080c	movement	0	1132	No observed references to this candidate pathfinding virtual
+83a0822	movement	0	1132	No observed references to this candidate pathfinding virtual
+83a089a	movement	0	1132	No observed references to this candidate pathfinding virtual
+83a08b4	movement	0	1132	No observed references to this candidate pathfinding virtual
+83a08da	movement	0	1132	No observed references to this candidate pathfinding virtual
+83a093a	movement	0	1132	No observed references to this candidate pathfinding virtual
+83a0954	movement	0	1132	No observed references to this candidate pathfinding virtual
+83a097a	movement	0	1132	No observed references to this candidate pathfinding virtual
+83a38d0	ui	0	1034	UI caller suspected, not established
+83a3d64	movement	0	1133	Listed grid helper without a separate contract
+83a3fbc	characters	1	1288	High-level experience multiplier; argument meaning unresolved
+83a436c	saves	1	1369	Discovery-bit persistence within the creature record
+83a4e62	characters	0	engine/combat-formulas.md:482	Singleton supplying an unresolved multiplier argument
+83a51da	world	2	1339	Set trigger state bits by OR
+83a5ac8	world	2	1339	Reset selected trigger state bits
+83a81ea	saves	0	39	Duplicate frame shape only
+83b01d0	saves	1	36	Diagnostic logger used during object loading
+83b04de	campaigns	0	formats/generated/script-opcodes.json:/134	Shared handler candidate; build boundary match alone is insufficient
+83b27de	ui	1	1678	Find the configured loading image range
+83b3b44	rendering	0	engine/game-wiring.md:313	Chest lighting discussion, insufficient individual contract
+83b41f2	rendering	1	1011	Render state selection for blending; actual state not observed
+83b60b8	ui	2	1678	Draw progress width and centered label when the displayed width changes
+83b6676	ui	1	1678	Choose the loading image
+83b66be	ui	1	1678	Prepare progress bar art and label font
+83b6fd4	ui	1	1174	Draw a row in the portrait frame
+83c14c8	ui	2	1689	Cursor quad uses full UVs and signed offsets
+83c245a	ui	2	1689	Cursor quad companion with signed offsets
+83c258a	ui	2	1689	Item cursor replaces the pointer at a negative half-image offset
+83c593a	saves	2	40	Open the RAM-backed save stream before loading objects
+83c5aee	saves	2	40	Clamp reads to remaining bytes, advance the stream and return actual length
+83ca4c8	ui	1	105	Locale-switching case conversion helper
+83ca5b2	ui	1	105	Companion locale-switching case conversion helper
+83d03d0	world	1	engine/granny-runtime-oracle.md:209	Clock-duration input to timer adjustment
+83e3396	npcs	0	1133	String or dialogue helper list only
+84c5e3e	audio	2	1319	Resolve a sound name by linear table scan, not by using the ID as an index
+84e06e8	audio	2	1343	Fight music controlled by the active hostile count
+84e78c0	audio	2	1319	Resolve a named music resource to a lower-case OGG path
+84eb7b8	audio	2	1343	Choose a fight-end jingle then restore sector or atmospheric audio
+84fddf4	ui	1	1040	Reload interface resources, not the element draw path
+85032de	ui	1	1685	Main-menu quit action
+8503a3e	ui	1	1682	Construct a graphics element in the UI loader
+8503d86	ui	1	1682	Companion graphics element constructor
+850691c	ui	2	1691	Select the pressed or released autosort image from toggle state
+850da34	ui	1	1682	Build the password mask for the control
+8546142	ui	1	1163	Resolve the focused creature for statistics display
+855f4a0	ui	1	1687	Draw the inventory paper doll
+8560d56	ui	1	1687	Character-class equipment layouts
+8564aec	ui	1	1687	Inventory border rendering
+856923a	ui	1	1691	Read the autosort toggle on inventory interaction
+856bcb2	ui	2	1687	Position the inventory grid at its screen origin
+857027a	ui	0	1685	Main-menu group citation without individual role
+8570efc	ui	0	1685	Main-menu group citation without individual role
+85711fc	ui	0	1685	Main-menu group citation without individual role
+857188a	ui	0	1685	Main-menu group citation without individual role
+85742de	ui	1	1685	Main-menu credits action
+8576c4a	ui	2	1685	Supply world-map tile dimensions
+8579ba8	ui	1	1685	Draw the player cross on the map
+857a7ba	ui	1	1685	World-map drag and scroll interaction
+857b84a	ui	1	1685	Draw exploration fog diamonds
+857c1b2	ui	0	1685	Grouped transform citation without direction or individual role
+857c204	ui	0	1685	Grouped transform citation without direction or individual role
+857c252	ui	0	1685	Grouped transform citation without direction or individual role
+857c28c	ui	1	1685	Center the map on the hero
+857c312	ui	1	1685	Compose the tiled world map
+858a870	ui	1	1682	Mercenary UI constructor named in retrospective evidence only
+858aaae	ui	1	1682	Companion mercenary UI constructor named in retrospective evidence only
+858c520	ui	2	1677	Select the portrait image by character type
+858fed8	characters	0	39	Constructor clone citation only
+858ffe4	characters	0	39	Constructor clone citation only
+85e3036	ui	0	formats/ui-taskbar.md:691	Provenance list without a separate contract
+85e306a	ui	0	formats/ui-taskbar.md:691	Provenance list without a separate contract
+85e3102	ui	0	formats/ui-taskbar.md:691	Provenance list without a separate contract
+85e5ca0	ui	1	1677	Weapon preview rendering path
+85f9ed8	ui	2	1685	World-map frame placement and style
+85fe26c	saves	1	43	Read bytes through the file abstraction
+85fe454	saves	1	43	Open a file through the pack-aware abstraction
+86264f0	rendering	2	1229	Read cached graphics memory size with a unit discrepancy on the fallback path
+862c422	npcs	0	1133	String or dialogue helper list only
+862c7bc	npcs	0	1133	String or dialogue helper list only
+866b976	npcs	0	1133	String or dialogue helper list only
+867b3ce	campaigns	1	1169	Append a quest configuration record to the collection
+867bd2a	campaigns	2	1169	Insert an 88-byte quest record into a flat vector
+867e71e	campaigns	1	1134	Region setup distinct from the Enter callback

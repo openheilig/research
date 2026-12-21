@@ -6,7 +6,7 @@ live inside it.
 
 Section framing and the character stream both read;
 `tools/parity/pax_diff.py` censuses a section type across the eight-hero corpus, and
-`engine/checks/pax_check.gd` gates every section inflating to exactly its declared
+`engine/checks/saves/pax_check.gd` gates every section inflating to exactly its declared
 size.
 
 ## Header
@@ -159,7 +159,7 @@ a different record, or one of five that read as the table's value divided by
 
 ## The `0xC8` ids are `items.pak` record indices
 
-Settled 2026-08-16 with the control arm `engine/probes/pax_c8.gd` was built
+Settled 2026-08-16 with the control arm `engine/probes/items/pax_c8.gd` was built
 for. Over the union of 93 distinct ids from all eight `templates/*.ptx` and
 both `save/*.pax` in the retail install:
 
@@ -195,7 +195,7 @@ rather than contradict it.
 
 ## `templates/hero0N.ptx` are the new-game characters
 
-Reader: `engine/formats/hero.gd`. Gate: `engine/checks/pax_check.gd`.
+Reader: `engine/formats/hero.gd`. Gate: `engine/checks/saves/pax_check.gd`.
 
 The eight templates are `.pax` files in all but extension, and retail **never
 parses them**: `cUI_Character::executeAction` copies the chosen one 512 bytes
@@ -266,5 +266,5 @@ by those joins.
 
 ---
 Provenance: findings log rows tagged `pax-hero`; `tools/parity/pax_diff.py`;
-`engine/checks/pax_check.gd`.
+`engine/checks/saves/pax_check.gd`.
 

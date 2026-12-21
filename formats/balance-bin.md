@@ -276,7 +276,7 @@ cached only on first lookup, against the bytes opened through `Pak.resolve`.
 Unsigned lengths/counts are bounded by remaining bytes before stride
 multiplication or iteration; there is no arbitrary record-count limit.
 
-`engine/checks/balance_horse_check.gd` contains authored, non-retail
+`engine/checks/progression/balance_horse_check.gd` contains authored, non-retail
 fixtures for variable fixed lengths, preceding nested rows/pair maps,
 signed fields, zero-versus-absent profiles, absent collection counts,
 truncation of every byte prefix, oversized unsigned counts and incorrect

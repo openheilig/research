@@ -3,7 +3,7 @@
 **Status:** Solved
 **Purpose:** Every byte of a creature record, and what each one is called.
 
-Reader: `engine/formats/creatures.gd`. Gate: `engine/checks/creature_check.gd`.
+Reader: `engine/formats/creatures.gd`. Gate: `engine/checks/formats/creature_check.gd`.
 
 A **flat CIF table, not a `Sacred.Pak` container**: the magic passes but the
 bytes at `0x100` are header, not an index, so reading it through `Pak` silently

@@ -4,8 +4,9 @@
 **Purpose:** How a `.GRN` is laid out -- meshes, skeletons, per-bone animation
 -- and which parts of it the engine consumes.
 
-3413 of 3421 kind-65 entries decode under the current reader; row 1159 shows
-only **two** are genuine decoder gaps, while six are correct refusals.
+The 2026-09-07 census (finding 1235) decoded 3,415 of 3,421 kind-65 entries,
+with six refusals. This supersedes the earlier 3,413 count. Entry decoding
+does not establish that a body can play a given clip or match a native pose.
 
 The entries live inside `models.pak` (4993 of them). Two independent walkers
 exist and agree — `tools/formats/grn_tagwalk.py` in Python and the reader in
@@ -520,10 +521,9 @@ its identity is not in doubt:
 | Linux `sacred` | 122 | carries **all 101**, plus 21 `Granny*` error-enum names — statically linked |
 | DLL exports unused by either | — | **none** |
 
-So the export surface is exactly Sacred's Granny API. A harness against this
-DLL would read `.GRN` **natively** and remove the `grn2gr2` conversion from
-between our reader and the vendor's, which is the one step in the present
-chain nobody has audited.
+The later [native 1.x control observations](../engine/granny-runtime-oracle.md)
+used the DLL's exports without the blocked `grn2gr2` conversion. Those
+observations cover selected controls, not the entire animation pipeline.
 
 ~~Two open items above are the obvious first questions for it: the eight of
 3421 animation clips that do not decode, and `DUNKELELVE.GRN` and
@@ -609,7 +609,7 @@ running `28..441` *through* the skin's, so the slice put half a boot on a thigh.
 The invariant is exact: across a submesh's groups the indices cover `0..n-1`
 once — measured on 442/868/385 triangles, no gaps, no repeats.
 
-Both are gated by `engine/checks/skin_check.gd` (joins 6 and 7), and the
+Both are gated by `engine/checks/actors/skin_check.gd` (joins 6 and 7), and the
 interleave gate also requires at least one submesh to be non-contiguous,
 so it cannot be passed by the slice it replaced.
 
@@ -1078,7 +1078,7 @@ item-generation, all-equipment or complete starting-appearance parity.
 
 ### A weapon is a rigid prop, not a second garment
 
-Armour shares its wearer's skeleton (R1.4, `checks/equip_check.gd`). A weapon
+Armour shares its wearer's skeleton (R1.4, `checks/items/equip_check.gd`). A weapon
 does **not**. Pointing that same local-rest instrument at the hand meshes
 returned median own-agreement `1.0000` **and** median cross-control `1.0000` —
 the control scoring exactly as well as the subject, i.e. measuring nothing. The
@@ -1418,8 +1418,8 @@ Evidence: `tmp/workflow-reference-20261016/w1-canonical-unbound-track-source/`.
 ### Sampled fixture framing
 
 The cropped body 1 / clip 1578 image above was a fixture-camera defect:
-the camera used rest bounds after sampling an airborne pose. The installed
-Godot 4.7.2 `MeshInstance3D.bake_mesh_from_current_skeleton_pose` API supplies
+the camera used rest bounds after sampling an airborne pose. The original
+fixture used `MeshInstance3D.bake_mesh_from_current_skeleton_pose` to obtain
 actual sampled geometry bounds. Reframing only that private fixture camera
 produces a complete inspected bat image with 7,996 visible pixels and zero
 border pixels. Every sampled bone transform remains exactly unchanged across
