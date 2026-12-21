@@ -1,13 +1,41 @@
-# OpenHeilig — research
+# ![OpenHeilig Research](https://raw.githubusercontent.com/openheilig/engine/main/docs/screenshots/research-banner.jpg)
 
-Reverse-engineering findings on *Sacred Gold*: its file formats, script
-bytecode, balance data and engine behaviour.
+[Engine](https://github.com/openheilig/engine) · **Research** · [Tools](https://github.com/openheilig/tools)
 
-Start with the [format guides](formats/README.md), [engine findings](engine/README.md)
-or [open questions](open-questions.md). You can browse the notes, tables
-and sanitized SQLite snapshot without installing the game or Godot.
-For the playable port, see [engine development status](https://github.com/openheilig/engine).
-The port requires **Godot 4.8 stable**.
+**Trace a Sacred Gold file, quest or combat rule back to the evidence.**
+Read the format guides, follow a script across the game data or check what
+the Godot port reproduces. You don’t need an installation to browse the findings.
+
+[Status](#status) · [Screenshots](#screenshots) · [Start here](#start-here) · [Browse the database](#portable-relations-database) · [Coverage](#coverage) · [Layout](#layout)
+
+## Status
+
+The [dashboard](progress.md) covers **74,592 native records across eight builds**.
+A recovered function is not necessarily understood, implemented or verified in play.
+
+| Question | Start with |
+|---|---|
+| How does the game read a file? | [Format guides](formats/README.md) |
+| What does the original engine do with it? | [Engine findings](engine/README.md) |
+| What still needs a comparison? | [Open questions](open-questions.md) |
+
+## Screenshots
+
+**Follow a quest.** The Dwarf’s pirate camp calls a regional setup routine.
+The two offsets below lead from that routine to the horse trader.
+[Run the query](#query-with-sqlite) against the same snapshot.
+
+![Quest call chain from procedure 824 through 678 to 677](https://raw.githubusercontent.com/openheilig/engine/main/docs/screenshots/explorer-quest.png)
+
+<details>
+<summary><strong>Compare builds</strong> — follow a movement rule from Linux to Windows.</summary>
+
+![Stair command references and corresponding Windows addresses](https://raw.githubusercontent.com/openheilig/engine/main/docs/screenshots/explorer-references.png)
+
+The [grading method](engine/progress-method.md) explains why a matching
+address or a text reference alone cannot establish equivalent behavior.
+
+</details>
 
 ## Portable relations database
 
@@ -84,11 +112,11 @@ that a particular playthrough reached the trader. See the [export and query guid
 
 Compressed SHA-256: `20a279b929378969c029dca0f6e8f9ee5880770a1342c24b35cf49c1ad12fe98`
 
-## Project status and evidence coverage
+## Coverage
 
 **December 2026 · playable early alpha.** Ordinary play reached Ancaria
 Quest 44 as a Seraphim. A Dwarf continuation through [the navigator rescue](formats/script-bytecode.md#underworld-quest-33-and-the-two-ships)
-reached Quest 34 and reloaded Captain Vernon's amulet hunt.
+reached Quest 34 and reloaded with all three pieces of Captain Vernon’s amulet.
 The Seraphim opening exercises dialogue, quests, combat,
 generated loot, equipment and Save/Load/Continue.
 
@@ -135,7 +163,7 @@ Findings 1682 and 1683 document the preserved legacy ledger exceptions. The
 paired [log checker](https://github.com/openheilig/tools/blob/main/parity/log_check.py)
 checks the original records and validates new entries against the current format.
 
-## Start here — and what state each answer is in
+## Start here
 
 | I want… | Read | Status |
 |---|---|---|
