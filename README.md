@@ -11,11 +11,22 @@ The port requires **Godot 4.8 stable**.
 
 ## Portable relations database
 
+[Browse the database online](https://oh.rlinev.ru/relationsdb/) in **Research Explorer**.
+Search by name or ID, follow references and compare builds without downloading the archive.
+
 [Download the sanitized SQLite snapshot](progress/openheilig-relations.sqlite.gz)
-(31 MiB compressed, 107 MiB unpacked). The 28 tables connect native references,
+(32 MiB compressed, 110 MiB unpacked). The 36 tables connect native references,
 research assessments and game data. The `labels` table pairs names with IDs
 and their scope, such as a quest tree or character model. The snapshot
 excludes local paths, dialogue, books, code bodies and raw evidence.
+
+Version 4 adds 1,574 models, 25,538 textures and 2,264 model-scoped materials.
+Follow [GLADIATOR.GRN](https://oh.rlinev.ru/relationsdb/models?id=589) through
+[material 0](https://oh.rlinev.ru/relationsdb/materials?model=589&id=0) to
+[texture 7205](https://oh.rlinev.ru/relationsdb/textures?id=7205). The 2,083
+model texture lookups include 1,381 archive hits, 20 embedded alternatives and
+682 misses without an installed fallback. These are lookup counts, not unique
+images. The archive contains metadata only, not meshes or image payloads.
 
 Version 3 preserves the original labels and adds technical references as
 separate kinds. `quest_hook`, `spawn_slot`, `portal_source` and
@@ -49,7 +60,7 @@ sqlite3 -readonly progress/openheilig-relations.sqlite \
 The result is `824 → 678 → 677`. These are script references, not proof
 that a particular playthrough reached the trader. See the [export and query guide](https://github.com/openheilig/tools#portable-relations-database).
 
-Compressed SHA-256: `71ddef9692e619c13d620aac7ed8e75740fe154ce436f3b97c27b6af07402d4d`
+Compressed SHA-256: `e0a78208fc59a7514465fe1861e6c3a6eceaaee24e9df55a9647f8c85fe85900`
 
 ## Project status and evidence coverage
 
