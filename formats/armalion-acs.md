@@ -208,6 +208,10 @@ name one of them.
   build-specific ABI and consumer state still need execution tests.
   December `SCRIPTS/SCRIPT.PAK` has no `init`; the loader's missing-name
   lookup selects `invalid_function` (ID 0), not the separate `#026` archive.
+  The December 11 original under Wine reported an unknown `init` after
+  starting the Magician (hero 3, class 7) and equipping the mage staff in
+  slot 10. It then logged nine sector-entry names, ending in `064097`.
+  These are lookup observations, not proof that nine script bodies ran.
 
 ---
 Provenance: `tools/formats/armascript.py`, whose ratchets fail below 58

@@ -5,13 +5,11 @@ confirmed live on retail; resistances and elemental channels still unexercised
 **Purpose:** The combat arithmetic: to-hit end to end, the derived-stat kernel
 that feeds damage and resistance, and the resolution step that consumes them.
 
-Two things are recovered. **To-hit** is read end to end in two binaries —
-`armalion.exe` and `armalion_us.exe`, **both 2001 prerelease**, so "two
-binaries" is not "two generations", and **retail has never been checked**.
-Its call site in the prerelease also drops one of the four inputs; see the
-warning under *To-hit*. The **derived-stat pass** -- how a creature's damage
-and resistance numbers are built from its attributes and the balance table --
-is read off retail Linux and is confirmed only there.
+The first to-hit formula is from two **2001 prerelease** binaries,
+`armalion.exe` and `armalion_us.exe`. Their call site drops one of four
+inputs. Linux retail uses a different ratio, observed in combat (row 1035).
+Its derived-stat and damage samples do not establish nonzero resistance
+or elemental behaviour, or validate the Quest 32 horse's level adjustment.
 
 ## To-hit
 
@@ -123,10 +121,11 @@ roll   = (rand() % 1001) * 0.001          uniform 0.000 .. 1.000
 A live sample from that site, 26 identical swings: `a2 = 19.5, a3 = 26.4`
 → **42.5%**.
 
-**Which branch is the hit — settled (row 1037).** `fcomp` sets `C0` when
-`st(0) < operand`, so the `jne` is taken on **`roll < chance`**, and its target
-`0x81fc99d` is where the damage step continues. Breakpointing the comparison,
-the jump target and the fall-through together resolves it without inference:
+**Which branch continues — corrected from the original x87 bytes.** `fcomp`
+sets C0 on less-than and C3 on equality. `test ah,45h` includes both, so
+the native comparison passes for finite **`roll <= chance`**. The second
+site's branch target is `0x81fc99d`. The historical breakpoints (row 1037)
+cover below and above the threshold, not equality:
 
 | roll | branch | reached `0x81fc99d` |
 |---|---|---|
@@ -134,9 +133,12 @@ the jump target and the fall-through together resolves it without inference:
 | 0.939, 0.785, 0.516, 0.531, 0.554, 0.446, 0.676 | not taken | **no**, 7 of 7 |
 
 with `chance = 0.424837` throughout, which is `19.5/(19.5+26.4)` to six
-places. So `roll < chance` **hits** and the comparison is **strict**; a miss
-leaves through the fall-through, which builds a `std::string` and never
-reaches the damage step.
+places. The multiplication uses the stored binary32 constant `0x3a83126f`,
+not an exact decimal 0.001. The first and second comparisons are at
+`0x81fc61b` and `0x81fc733`. Other guards can still affect the outcome; for
+example the second comparison's failing path checks attacker type 189 and
+defender type 188. Catalogue `strike_resolution` keeps the original draw,
+curve output, branch prediction and damage return separate.
 
 One thing on that fall-through is worth recording so it is not re-investigated:
 between it and `0x81fc99d` sits a block at `0x81fc945`–`0x81fc99d` that scales

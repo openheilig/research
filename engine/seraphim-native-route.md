@@ -1,9 +1,16 @@
 # Seraphim native opening route — 0.0.1 oracle
 
-**Status:** Historical native route observations retained, not a currently admitted R0 reference. Required RE2–RE4 equipment/current-scene/owned Save/fresh continuity and a separate corrected R0 remain open under the current release plan; engine, full-frame/audio and resource-performance qualification are also incomplete.
+**Status:** Historical native route observations, not an admitted R0 reference. Equipment, current-scene and fresh-save continuity, corrected R0, full-frame/audio and performance qualification remain open. The [engine status](https://github.com/openheilig/engine/blob/main/docs/development-status.md) treats the opening as regression evidence; W7's mounted Underworld work does not close these gates.
 **Purpose:** Freeze the native causality and identity used by the bounded 0.0.1 Seraphim route without substituting the port's quest-74 demonstration.
 
 ## Evidence boundary
+
+[Findings 1712–1714](../log/autoresearch-results.tsv) (2026-12-04) revisit
+selected native movement attempts. Seeing intermediate steps did not prove
+that the active move reached the requested destination and held idle in time.
+Those attempts do not extend the historical equipment or restart evidence.
+The [engine's playable route](https://github.com/openheilig/engine/blob/main/docs/development-status.md)
+is separate evidence, not a replacement for the corrected native run.
 
 Source-supported means the live LGP 1.0.02 reader/handler plus independent shipping Gold ENG/RUS code agree. Observed means the actual owned LGP retail process was driven and its presented frame and guarded memory read were retained privately. A file name, callback label, model render or passing engine repeat does not prove an executed quest consequence.
 
@@ -540,7 +547,8 @@ hooks refuse before state mutation. Neither this engine-owned CLI witness nor
 the easier ordinary lane qualifies native C1/C2, player-facing save/load or
 the approved full reward/equipment C5 chain.
 
-Raw captures, item data, decompiler output and retail saves remain local.
+The supporting evidence remains private. No raw
+retail writing, item bytes, captures, decompiler output or native save is shipped.
 
 ## Bounded engine acknowledgement and restart correction — 2026-10-10
 
@@ -707,7 +715,7 @@ Private result/source bindings live under `build53-results/` and execution
 - Complete the current source gates and a separate corrected R0 before qualifying the engine journey and aligned full-frame/animation/audio chronology. Historical native recordings and strict engine repeats do not establish current source admission or engine-to-retail equality.
 - Preserve actual random generated state and refuse replay runs lacking a qualifying same-instance pickup/equip, live save, valid binding/profile or reward-preserving continuation. The no-item natural control must not become PASS.
 - Physical height/support surface selection and scripted trigger details beyond captured cell/support identity remain separate movement/render qualification; a support ordinal is not height.
-- Engine ordinary talk/pickup/equip/save UI, renderer/continuous travel and state-owner gaps remain separate milestone blockers; this research does not implement or waive them.
+- Compare the port's ordinary dialogue, pickup, equip, save and travel against the same native state and timing. An engine playthrough alone does not establish that match.
 
 ---
 Provenance: selected retail bytecode via existing `tools/formats/startcode.py` and Vectoren layout; source joins in LGP/Gold ENG/RUS; private source/runtime controls named above, especially `continuous-native-07/08` and `continuous-restart-09/10`. Exact evidence remains in `donotpublish/tmp/m001-oracle/native/`. No raw retail writing, captures, item bytes or decompiler output is included.

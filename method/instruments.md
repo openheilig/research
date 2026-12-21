@@ -76,7 +76,7 @@ built it.
 
 A matching output on replay qualifies only the captured frames and backend.
 If timing differences aren't repeatable, don't claim a speedup. See the
-[terrain discard experiment](../engine/terrain-discard-experiment.md) for a
+[terrain discard experiment](../engine/experiments/terrain-discard-experiment.md) for a
 case that preserved pixels without establishing a performance benefit.
 
 ## Related

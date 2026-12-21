@@ -30,6 +30,14 @@
 *.png
 *.jpg
 
+# Progress dashboard charts we authored: rendered by tools/progress/progress_report.py
+# from this repo's own measurement numbers — no game-derived bytes, no symbols.
+!/progress/progress.png
+!/progress/progress.svg
+
+# Only the reviewed, sanitized snapshot; never the source databases.
+!/progress/openheilig-relations.sqlite.gz
+
 # Prose/table suffixes do not make private dumps or caches publishable.
 /donotpublish/
 /install/
