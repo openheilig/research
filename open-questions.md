@@ -27,7 +27,7 @@ it there and strike it here.
 The [decoded chain](formats/script-bytecode.md#underworld-quest-32) now
 passes the integrated fixture, including the reciprocal bind, Percy handoff
 and victory reload. The exact native level adjustments and ordinary route
-through the pirate camp remain open. See the [W7 queue](../engine/docs/full-reimplementation-work-queue.json).
+through the pirate camp remain open. See the [campaign status](https://github.com/openheilig/engine/blob/main/docs/development-status.md#integrated-engine).
 
 ### Native Seraphim route — 2026-10-06
 

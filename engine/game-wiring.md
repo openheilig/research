@@ -12,7 +12,7 @@ Provenance: the new-game trace through `install/sacred` (findings log rows
 were added from rows 1036–1051; the gap list is row 1052. Function addresses are
 virtual (`vaddr = 0x08048000 + file_offset`).
 
-For the December 19 candidate, follow [development status](../../engine/docs/development-status.md).
+For current port support, see [development status](https://github.com/openheilig/engine/blob/main/docs/development-status.md).
 The [Quest 32 trace](../formats/script-bytecode.md#underworld-quest-32)
 separates named script calls from operand admission and committed effects.
 The older MVP gaps below describe the cited measurements, not today's queue.

@@ -105,7 +105,7 @@ completed normally. Quest74 reached `done=true` after9 swings/6 hits; foe HP40�
 
 ### Engine actual rendering and input
 
-Godot4.7.2.stable.arch_linux.ed1daf0bf, Forward+/Vulkan, RTX5070Ti Laptop GPU, Xvfb1024×768, Dummy audio. A fresh-process private probe loaded `main.tscn`, waited for production readiness, injected a real mouse click at700,400, sampled presented frames for5seconds and captured output. No OS disk-cache flush was performed; this is **not** a cold-storage benchmark.
+Historical Godot build `arch_linux.ed1daf0bf` (before 4.8), Forward+/Vulkan, RTX5070Ti Laptop GPU, Xvfb1024×768, Dummy audio. A fresh-process private probe loaded `main.tscn`, waited for production readiness, injected a real mouse click at700,400, sampled presented frames for5seconds and captured output. No OS disk-cache flush was performed; this is **not** a cold-storage benchmark.
 
 | Measurement | Observed |
 |---|---:|
@@ -296,15 +296,15 @@ Local source/prose references above are the factual baseline; current source win
 
 Official external references consulted:
 
-- [Godot runtime external loading](https://docs.godotengine.org/en/stable/tutorials/io/runtime_file_loading_and_saving.html): FileAccess/PackedByteArray and runtime image/audio loading; does not supply Sacred/Granny decoders or native MPEG-1 movie playback.
-- [Thread-safe APIs](https://docs.godotengine.org/en/stable/tutorials/performance/thread_safe_apis.html), [WorkerThreadPool](https://docs.godotengine.org/en/stable/classes/class_workerthreadpool.html): active scene-tree/shared-resource restrictions and task lifetime/join requirements.
-- [Profiler](https://docs.godotengine.org/en/stable/tutorials/scripting/debug/debugger_panel.html): distinguish script/physics profiling, render submission CPU and GPU timing.
-- [Data paths](https://docs.godotengine.org/en/stable/tutorials/io/data_paths.html), [FileDialog](https://docs.godotengine.org/en/stable/classes/class_filedialog.html): writable user data and native filesystem permission limits.
-- [PCK loading/security](https://docs.godotengine.org/en/stable/tutorials/export/exporting_pcks.html): replacement order/preload constraints; executable packs are not a sandbox.
-- [GDExtension](https://docs.godotengine.org/en/stable/engine_details/engine_api/gdextension/what_is_gdextension.html), [godot-cpp compatibility](https://docs.godotengine.org/en/stable/tutorials/scripting/cpp/about_godot_cpp.html), [exporting](https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html): native ABI/platform maintenance and export dependencies.
+- [Godot runtime external loading](https://docs.godotengine.org/en/4.8/tutorials/io/runtime_file_loading_and_saving.html): FileAccess/PackedByteArray and runtime image/audio loading; does not supply Sacred/Granny decoders or native MPEG-1 movie playback.
+- [Thread-safe APIs](https://docs.godotengine.org/en/4.8/tutorials/performance/thread_safe_apis.html), [WorkerThreadPool](https://docs.godotengine.org/en/4.8/classes/class_workerthreadpool.html): active scene-tree/shared-resource restrictions and task lifetime/join requirements.
+- [Profiler](https://docs.godotengine.org/en/4.8/tutorials/scripting/debug/debugger_panel.html): distinguish script/physics profiling, render submission CPU and GPU timing.
+- [Data paths](https://docs.godotengine.org/en/4.8/tutorials/io/data_paths.html), [FileDialog](https://docs.godotengine.org/en/4.8/classes/class_filedialog.html): writable user data and native filesystem permission limits.
+- [PCK loading/security](https://docs.godotengine.org/en/4.8/tutorials/export/exporting_pcks.html): replacement order/preload constraints; executable packs are not a sandbox.
+- [GDExtension](https://docs.godotengine.org/en/4.8/engine_details/engine_api/gdextension/what_is_gdextension.html), [godot-cpp compatibility](https://docs.godotengine.org/en/4.8/tutorials/scripting/cpp/about_godot_cpp.html), [exporting](https://docs.godotengine.org/en/4.8/tutorials/export/exporting_projects.html): native ABI/platform maintenance and export dependencies.
 - [OpenMW mod installation](https://openmw.readthedocs.io/en/openmw-0.49.0/reference/modding/mod-install.html), [configuration paths](https://openmw.readthedocs.io/en/latest/reference/modding/paths.html), [Lua sandbox](https://openmw.readthedocs.io/en/stable/reference/lua-scripting/overview.html): useful separation of data layers, enabled content, profiles and constrained script roles; not Sacred semantics to copy.
 
-These Godot stable pages identified4.7 when consulted. Pin the implementation's engine/API version; do not silently follow a future moving stable version.
+The original audit consulted the then-stable Godot documentation before 4.8. The links above now point to Godot 4.8 stable for development, not to the versions consulted during the audit.
 
 ## Open
 

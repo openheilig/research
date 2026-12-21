@@ -1,6 +1,6 @@
 # OpenHeilig — recovery, implementation and retail parity
 
-Generated 2026-12-20 · binary checks run
+Generated 2026-12-21 · binary checks run
 
 **The retained inventory is accounted for. The game is not finished.** The 17.6% figure measures recovered Linux callable identities in August, not overall progress.
 
@@ -8,11 +8,11 @@ Generated 2026-12-20 · binary checks run
 
 ## Evidence inventories
 
-S/I versions **3/1** · snapshot `33357fbf6d09` · 2026-12-20
+S/I versions **3/1** · snapshot `85fbb0538d8b` · 2026-12-21
 
 These are **documented lower bounds**, not estimates of game completion. Supported counts include inferred assessments. Reviewed counts are separate. A dash means no denominator. Unmapped owners stay in the global total.
 
-[Semantic evidence](assessments/semantics.json) · [Method](engine/progress-method.md) · [Behaviour catalogue](../engine/docs/behaviours.json) · [History](progress/coverage-history.json)
+[Semantic evidence](assessments/semantics.json) · [Method](engine/progress-method.md) · [Behaviour catalogue](https://github.com/openheilig/engine/blob/main/docs/behaviours.json) · [History](#inventory-history)
 
 | Threshold | Supported / inventory | Reviewed | Native bytes / inventory | Reviewed bytes |
 |---|---:|---:|---:|---:|
@@ -52,9 +52,9 @@ Inferred finding categories (one per log entry): correction: 175, implementation
 
 Source files: assessment registry: 7, build comparison: 5, correction: 1, design: 1, engine study: 7, experiment: 2, findings: 1, format study: 12, generated catalogue: 11, index: 6, method: 4, native investigation: 15, open questions: 1, proposal: 2.
 
-Indexed units: assessment: 297, balance consumer: 348, balance field: 361, balance offset: 361, citation review: 179, combat art: 152, compiler keyword: 120, cross-build role: 6, dialogue: 1,026, dispatch case: 124, finding: 1,708, later reading: 10, method: 259, opcode profile: 254, prose: 4,563, resource comparison: 8, script API: 62, setting: 56, skill family: 32, topic: 8.
+Indexed units: assessment: 297, balance consumer: 348, balance field: 361, balance offset: 361, citation review: 179, combat art: 152, compiler keyword: 120, cross-build role: 6, dialogue: 1,026, dispatch case: 124, finding: 1,708, later reading: 10, method: 259, opcode profile: 254, prose: 4,562, resource comparison: 8, script API: 62, setting: 56, skill family: 32, topic: 8.
 
-2,002 references to log IDs. Finding signals (overlapping, not verdicts): correction: 356, descriptive: 139, empty: 2, implementation: 476, negative: 855, open: 547, profile: 119, proposal: 434, runtime: 417, static: 389, verification: 701.
+2,001 references to log IDs. Finding signals (overlapping, not verdicts): correction: 356, descriptive: 139, empty: 2, implementation: 476, negative: 855, open: 547, profile: 119, proposal: 434, runtime: 417, static: 389, verification: 701.
 
 **113 opcodes occur in the static records.** The 116 combined readings include unused opcodes. Compiler names and later proposed readings are indexed separately.
 
@@ -64,7 +64,7 @@ Finding topics (overlapping): ai: 56, arts: 250, audio: 115, build: 365, campaig
 
 </details>
 
-Code references: interior: 1,591, start: 877, unresolved: 618. 544 distinct candidate Linux owners. An address inside a span is not an entry point or proof that the builds match.
+Code references: interior: 1,590, start: 877, unresolved: 618. 543 distinct candidate Linux owners. An address inside a span is not an entry point or proof that the builds match.
 
 See [classification rules](engine/progress-method.md#corpus-classification) and the [findings log](log/README.md).
 
@@ -104,19 +104,19 @@ S columns count assigned native owners, not every function a subsystem might nee
 
 ### Graft file coverage
 
-**1,556/1,556 (100%)** eligible files at the 2026-12-20 index snapshot. engine 1,250/1,250 · research 83/83 · tools 223/223.
+**1,557/1,557 (100%)** eligible files at the 2026-12-21 index snapshot. engine 1,250/1,250 · research 83/83 · tools 224/224.
 
 This counts hash-matched files across the three private integrations, including metadata-only records. It excludes the separate private allowlist. It does not measure resolved links, native ownership, understanding or parity. Run `./doctor graft` for live coverage.
 
 ### Source resolution
 
-**7,936 source mentions** at the 2026-12-20 index snapshot. Status and category count the same mentions. Neither adds S/I credit.
+**7,918 source mentions** at the 2026-12-21 index snapshot. Status and category count the same mentions. Neither adds S/I credit.
 
 Queue: 137 of 877 distinct declared evidence paths need review. Counted 595 mirrored mentions once. This snapshot includes logs, text and directories omitted by earlier filename scans. Examples are not dependencies.
 
-Status: ambiguous 37 · archived 99 · example 13 · external 161 · generated 3 · historical 2,107 · inferred 1,133 · missing 3 · retail 41 · unresolved 1,198 · verified 3,141
+Status: ambiguous 37 · archived 99 · example 13 · external 171 · generated 3 · historical 2,105 · inferred 1,134 · missing 3 · retail 41 · unresolved 1,195 · verified 3,117
 
-Category: ambiguous 11 · archived 99 · debug-name 55 · example 13 · external 161 · git-path 63 · historical 1,996 · inferred 1,058 · local-directory 1 · missing 3 · outside-scope 22 · retail 41 · retained-scratch 18 · rtti-export 9 · run-digest 2 · run-relative 66 · stale-anchor 7 · unbound-artifact 554 · unbound-basename 349 · unbound-digest 2 · unbound-path 122 · unverified-scratch 142 · verified 3,139 · withdrawn-export 3
+Category: ambiguous 11 · archived 99 · debug-name 55 · example 13 · external 171 · git-path 63 · historical 1,994 · inferred 1,059 · local-directory 1 · missing 3 · outside-scope 21 · retail 41 · retained-scratch 18 · rtti-export 9 · run-digest 2 · run-relative 66 · stale-anchor 7 · unbound-artifact 554 · unbound-basename 348 · unbound-digest 2 · unbound-path 121 · unverified-scratch 142 · verified 3,115 · withdrawn-export 3
 
 
 ### Armalion evidence rechecks
@@ -174,7 +174,7 @@ Compare within a version. A version change can add units without a regression. F
 | 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
-| 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
+| 2026-12-21 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 
 Changes since the previous snapshot (supported counts, not percentage points):
 
@@ -191,7 +191,7 @@ Changes since the previous snapshot (supported counts, not percentage points):
 | External imports | 952 | Identified as external, not reconstructed local implementations. |
 | Original exports with text | 73,548 / 74,592 (98.6%) | Includes 38 warnings; 1,044 original nulls remain recorded. |
 
-Counts checked against the October 19 verification receipt. This is not a new corpus audit. See [recovery and mapping](../engine/docs/workflow.md#complete-retained-build-recovery-and-mapping), [original exports](engine/decompilation-corpus.md) and [identity methods](engine/decompilation-coverage.md).
+Counts checked against the October 19 verification receipt. This is not a new corpus audit. See [recovery and mapping](engine/progress-method.md#keep-the-evidence-layers-separate), [original exports](engine/decompilation-corpus.md) and [identity methods](engine/decompilation-coverage.md).
 
 ## Semantic understanding
 
@@ -199,13 +199,13 @@ Counts checked against the October 19 verification receipt. This is not a new co
 
 ## Implementation · playable early alpha
 
-December 2026 [route evidence](../engine/docs/development-status.md): ordinary Seraphim play reached Ancaria Quest 44; ordinary Dwarf play reached Underworld Quest 32. A prepared 4.8 session verified pirate victory and the Quest 37 reload. Neither campaign ending is qualified.
+December 2026 [route evidence](https://github.com/openheilig/engine/blob/main/docs/development-status.md): ordinary Seraphim play reached Ancaria Quest 44; ordinary Dwarf play reached Underworld Quest 32. A prepared 4.8 session verified pirate victory and the Quest 37 reload. Neither campaign ending is qualified.
 
-**[Work queue](../engine/docs/full-reimplementation-work-queue.json):** 1 active  ·  25 blocked  ·  172 done  ·  13 pending. Units vary in size and include research and testing. They are not a percentage of the game.
+**Work queue:** 1 active  ·  25 blocked  ·  172 done  ·  13 pending. Units vary in size and include research and testing. They are not a percentage of the game.
 
 ## Verified retail parity · not qualified
 
-In four matched Linux opening pairs, HP, support and motion agreed in all four. Two middle positions differed by `(1,2)` native units. **0/4 frames matched exactly in RGB.** Repeatable engine runs are not comparisons against retail. See the [parity ledger](../engine/docs/parity-ledger.md).
+In four matched Linux opening pairs, HP, support and motion agreed in all four. Two middle positions differed by `(1,2)` native units. **0/4 frames matched exactly in RGB.** Repeatable engine runs are not comparisons against retail. See the [parity ledger](https://github.com/openheilig/engine/blob/main/docs/parity-ledger.md).
 
 R0: blocked  ·  C0–C1: blocked  ·  Release: blocked
 
@@ -293,7 +293,7 @@ pseudocode or semantic recovery.
 
 ## Binary checks · static file measurements, not gameplay
 
-Run 2026-12-20 against `donotpublish/install/sacred` (sha256 `8784ae11f876d1c7…`):
+Run 2026-12-21 against `sacred` (sha256 `8784ae11f876d1c7…`):
 
 | Oracle | Live | Recorded | Status | Note |
 |---|---:|---:|---|---|
@@ -311,6 +311,7 @@ All live oracles agree with the recorded expectations.
 | 2026-12-14 | `8784ae11f876…` | 8,530 | 318 | 130 | none |
 | 2026-12-19 | `8784ae11f876…` | 8,530 | 318 | 130 | none |
 | 2026-12-20 | `8784ae11f876…` | 8,530 | 318 | 130 | none |
+| 2026-12-21 | `8784ae11f876…` | 8,530 | 318 | 130 | none |
 
 Full history: [`progress-history.json`](progress/progress-history.json).
 

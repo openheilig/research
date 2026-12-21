@@ -5,7 +5,7 @@ The [semantic registry](../assessments/semantics.json) describes selected origin
 ## File coverage snapshots
 
 `progress_graft` stores the date, current file count and eligible file count
-per integration. The [refresh sequence](../../tools/binary/README.md#evidence-inventory-maintenance)
+per integration. The private evidence refresh
 records the measurement before generating the dashboard. Plain evidence
 sync keeps that measurement, not a claim that today's files still match.
 Use `./doctor graft` for live hashes. Neither the file count nor the number
@@ -76,7 +76,7 @@ destruction chain, or another build's early return.
 ## Keep the evidence layers separate
 
 - **Recovery:** the [retained corpus](decompilation-corpus.md) accounts for source forms and external interfaces over eight builds. Identity joins can establish identity or suggest purpose, not algorithm correctness.
-- **Semantics:** a registry `records` entry describes one original `linux1002` function start. `address` is a virtual address from the read-only `native.sqlite` `functions` table, with `build = 'linux1002'` and `variant = 'original'`. Normalize it to a lowercase `0x`-prefixed string. Do not enter an internal instruction, data constant, supplement, or address in another build as a second original function.
+- **Semantics:** a registry `records` entry describes one original `linux1002` function start. `address` is a virtual address from the read-only index's `functions` table, with `build = 'linux1002'` and `variant = 'original'`. Normalize it to a lowercase `0x`-prefixed string. Do not enter an internal instruction, data constant, supplement, or address in another build as a second original function.
 - **Implementation and retail parity:** `behaviours` links matching scopes in the engine's catalogue, not equivalent functions in its source. Implementation evidence shows that a path exists and has been exercised; parity requires an applicable comparison against retail. A behaviour link does not confer either status. An unlinked original function can still be understood.
 
 The index contains 16,004 original Linux records; a function outside this selection is unassessed here. The staged Linux build identity in the index is SHA-256 `55ede8a88103672d48ecc28c440f59c92ec4365a77b0399ca95a67bd8681c995`. This is not a claim that the staged and installed images are byte-identical. Use the existing source/byte binding where a live finding applies, and keep Windows builds separate. The August callable census used a different, 13,716-callable denominator; do not combine it with this registry or present either as overall game completion.

@@ -1,6 +1,6 @@
 # Seraphim native opening route — 0.0.1 oracle
 
-**Status:** Historical native route observations, not an admitted R0 reference. Equipment, current-scene and fresh-save continuity, corrected R0, full-frame/audio and performance qualification remain open. The [whole-game plan](../../engine/docs/full-reimplementation-plan.md) uses the opening as regression evidence; W7's mounted Underworld work does not close these gates.
+**Status:** Historical native route observations, not an admitted R0 reference. Equipment, current-scene and fresh-save continuity, corrected R0, full-frame/audio and performance qualification remain open. The [engine status](https://github.com/openheilig/engine/blob/main/docs/development-status.md) treats the opening as regression evidence; W7's mounted Underworld work does not close these gates.
 **Purpose:** Freeze the native causality and identity used by the bounded 0.0.1 Seraphim route without substituting the port's quest-74 demonstration.
 
 ## Evidence boundary
@@ -547,7 +547,7 @@ hooks refuse before state mutation. Neither this engine-owned CLI witness nor
 the easier ordinary lane qualifies native C1/C2, player-facing save/load or
 the approved full reward/equipment C5 chain.
 
-Evidence remains private in `donotpublish/tmp/m001-opening-travel/`. No raw
+The supporting evidence remains private. No raw
 retail writing, item bytes, captures, decompiler output or native save is shipped.
 
 ## Bounded engine acknowledgement and restart correction — 2026-10-10

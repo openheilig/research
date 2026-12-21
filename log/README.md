@@ -11,12 +11,11 @@ the refutations, which are kept deliberately.
 settled, or already dead. The log stands in for the git history of an analysis
 workspace that is not published.
 
-**Worktree boundary · 2026-12-19.** Rows 1712–1714 retain the sibling's
-December 4 movement retrospectives. Row 1715 records this candidate's
+**Reading the December 2026 results.** Rows 1712–1714 describe the
+December 4 movement observations. Row 1715 records the earlier
 [Quest 32 refusal](../formats/script-bytecode.md#underworld-quest-32).
-Row 1716 records the later integrated 4.8 result, not a reclassification of 1715.
-The two histories are not interchangeable. Never overwrite an earlier row
-to make the worktrees match.
+Row 1716 records the later Godot 4.8 result. A successful rerun does not
+change the earlier observation. Append a new row instead of rewriting it.
 
 ## Writing a row
 

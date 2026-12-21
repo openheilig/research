@@ -861,12 +861,11 @@ at 74493 and 57827 lead through `enable_uw_nq_pirate_region` to
 | 57769 | Bind horse 19598 to trader 19597 with tags 99 and 31 (value 40, not the 1000 stable sentinel). |
 | 74549 | Rebind Percy 17816 by dialogue name (tag 9). |
 
-Side-quest setup also runs in this chain. The pre-merge 4.7.2 fixture
+Side-quest setup also runs in this chain. The pre-merge fixture
 refused opcode 3 on death twelve without identifying the failing offset.
 The integrated 4.8 check now verifies the reciprocal link, level 40, Percy
 rebind and reload. Victory enables `eq_32`; the reply, not the death alone,
-ends Quest 32. See
-[record map and receipts](../../../glyph-quest25-probe/boundary-findings.md)
+ends Quest 32. See [findings 1715 and 1716](../log/autoresearch-results.tsv)
 and [owner supplements](../engine/decompilation-corpus.md). Decode and
 runtime execution remain distinct.
 

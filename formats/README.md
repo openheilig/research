@@ -7,7 +7,7 @@ Read the document before re-deriving anything: most questions here are
 already settled, and several were settled twice because nobody looked first.
 
 For the current campaign investigation see [Quest 32](script-bytecode.md#underworld-quest-32).
-The [catalogue](../../tools/formats/README.md#offline-retail-catalogue)
+The [portable catalogue](../README.md#portable-relations-database)
 keys script relations by tree; equal offsets alone do not identify an event.
 
 | Document | Format | Status |

@@ -3,17 +3,11 @@
 Reverse-engineering findings on *Sacred Gold*: its file formats, script
 bytecode, balance data and engine behaviour.
 
-This private integration contains research notes, tables and a sanitized
-SQLite export. The source databases, extracted assets, decompiler output,
-symbol dumps and memory traces stay outside Git.
-
-This is the private research worktree. Follow the [candidate status](../engine/docs/development-status.md)
-for this engine and the [public development status](https://github.com/openheilig/engine/blob/main/docs/development-status.md)
-for the separate source snapshot.
-The September29 audit and older milestone documents are historical evidence;
-later implementation does not turn native-parity gaps into completed gates.
-Private workflow proposals, capture payloads and operational ledgers are not
-part of the source update.
+Start with the [format guides](formats/README.md), [engine findings](engine/README.md)
+or [open questions](open-questions.md). You can browse the notes, tables
+and sanitized SQLite snapshot without installing the game or Godot.
+For the playable port, see [engine development status](https://github.com/openheilig/engine/blob/main/docs/development-status.md).
+The port requires **Godot 4.8 stable**.
 
 ## Portable relations database
 
@@ -31,10 +25,13 @@ names. An inactive type key identifies a descriptor with an empty item
 slot, not evidence that the game uses it. A `vtable_slot` is not a
 recovered function name.
 
-**Browse interactively** with [Research Explorer](../tools/README.md#portable-relations-database).
-From this checkout, run `python3 ../tools/progress/explorer.py` (Python 3.11+).
-The viewer opens the compressed archive directly. Search functions, follow
-script calls and inspect recovery and verification counts offline.
+**Browse offline** with [Research Explorer](https://github.com/openheilig/tools#portable-relations-database)
+and Python 3.11 or newer. Save [explorer.py](https://github.com/openheilig/tools/blob/main/progress/explorer.py)
+beside the compressed snapshot and run `python3 explorer.py openheilig-relations.sqlite.gz`.
+With `research` and `tools` checked out side by side, run
+`python3 ../tools/progress/explorer.py` from `research` instead.
+Search functions, follow script calls and inspect recovery and verification
+counts without unpacking the archive yourself.
 
 ### Query with SQLite
 
@@ -50,29 +47,22 @@ sqlite3 -readonly progress/openheilig-relations.sqlite \
 ```
 
 The result is `824 → 678 → 677`. These are script references, not proof
-that a particular playthrough reached the trader. See the [export and query guide](../tools/README.md#portable-relations-database).
+that a particular playthrough reached the trader. See the [export and query guide](https://github.com/openheilig/tools#portable-relations-database).
 
 Compressed SHA-256: `71ddef9692e619c13d620aac7ed8e75740fe154ce436f3b97c27b6af07402d4d`
 
 ## Project status and evidence coverage
 
-**December 19, 2026:** [Quest 32](formats/script-bytecode.md#underworld-quest-32)
-passes in the integrated 4.8 mounted fixture through a prepared Quest 37 reload.
-The former death-twelve refusal belongs to the pre-merge candidate. The
-[native corpus](engine/decompilation-corpus.md) now
-indexes the mount helpers individually. Neither result changes the dated
-[identity census](engine/decompilation-coverage.md). Maintain the [dashboard](progress.md)
-here on `integration/research` with the [integrated generator](../tools/progress/progress_report.py).
-The append-only private ledger retains rows 1715–1716 and its original wording;
-the public versions of 1688–1711 remain in snapshot `8092190`.
+**December 2026 · playable early alpha.** Ordinary play reached Ancaria
+Quest 44 as a Seraphim and Underworld [Quest 32](formats/script-bytecode.md#underworld-quest-32)
+as a Dwarf. The Seraphim opening exercises dialogue, quests, combat,
+generated loot, equipment and Save/Load/Continue.
 
-As of 2026-12-19, the local engine checkout is a **playable early alpha**
-targeting Godot 4.8 stable. The three local checkouts differ from their
-respective public `main` branches; use the engine revision you have for
-build requirements. The results below are dated observations, not a release.
-Its strongest end-to-end evidence is a bounded Seraphim opening through
-dialogue/quests, combat, generated loot, equipment and Save/Load/Continue.
-Broader classes, campaigns and full retail parity remain open.
+In a separate prepared session on December 19, the Godot 4.8 mounted
+check passed the pirate fight and reloaded Quest 37 at Fingoniel.
+The earlier check stopped at the twelfth death. The later result does not
+establish ordinary play through Quest 37, either campaign ending or parity
+with the original game.
 
 This repository records why a claim is trusted, not just whether code exists:
 
@@ -85,10 +75,7 @@ This repository records why a claim is trusted, not just whether code exists:
 Priority gaps include creature/class and campaign-script breadth; remaining art,
 item, trade and mount rules; and matched-state presentation/audio comparisons.
 The [engine priorities](https://github.com/openheilig/engine#next-priorities)
-describe the next playable handoffs. The December 5 engine snapshot documents
-ordinary Ancaria play to Quest 44 and Underworld play to the Quest 32 cold save,
-with mounted Underworld checks through Quest 37. The mounted checks do not
-extend the ordinary-play result or establish native parity.
+describe the next playable handoffs.
 
 The [progress dashboard](progress.md) separates source recovery, function
 identity, semantic understanding, implementation and retail parity. All
@@ -100,10 +87,11 @@ implemented. Likewise, a reading for every [script record](formats/script-byteco
 in the census does not mean every hook runs in the port.
 
 See the [grading method](engine/progress-method.md), [semantic registry](assessments/semantics.json)
-and [versioned inventory history](progress/coverage-history.json) for S0–S5 and I0–I5.
+and [versioned inventory history](progress.md#inventory-history) for S0–S5 and I0–I5.
 The dashboard separates inferred assessments from reviewed findings. It
 counts observed behaviour units, not work-queue tasks or lines of code.
-The [December 20 index report](engine/progress-method.md#workspace-discovery-and-citation-resolution) measures file discovery, not gameplay. W7 remains active with 172 of 211 tasks done. The prepared reload is not ordinary Quest 37 completion.
+The [December 20 index report](engine/progress-method.md#workspace-discovery-and-citation-resolution)
+measures file discovery, not gameplay.
 
 [Findings 1712–1714](log/autoresearch-results.tsv) distinguish observing
 movement and passing intermediate cells from completing the requested move.
@@ -222,22 +210,22 @@ Anything not stated is not claimed. Open questions are marked as open.
 This is one of three repositories:
 
 - [engine](https://github.com/openheilig/engine) — the reimplementation: an open Sacred Gold engine on
-  Godot that reads your own retail install. Use the private 4.8 integration branch for development.
+  Godot 4.8 stable that reads your own retail install.
 - [tools](https://github.com/openheilig/tools) — the analysis and extraction tools, and the Python half
   of every parity gate.
 
 ## Where work belongs
 
 Commit authored runtime code and its tests to `engine`, reusable tooling and
-its tests to `tools`, and authored findings to `research`. Start new work
-from the corresponding public `main`; publish reviewed changes through pull
-requests rather than merging private workspace history.
+its tests to `tools`, and authored findings to `research`. For a research
+pull request, name the build, inputs and method, cite the finding IDs and
+describe what remains unverified. The [dashboard](progress.md) is generated
+from the full research index. Do not edit the generated report by hand.
 
-Keep `donotpublish/` local for evidence and scratch data. Do not commit retail
-assets, saves, raw captures, decompiler exports, or credentials. Public notes
-may describe verified findings without embedding the underlying private
-payloads. Before publishing, review the outgoing diff and run the checks for
-the changed behavior.
+Keep source databases, unpacked snapshots, retail assets, saves, raw
+captures, memory traces, symbol dumps, decompiler output and credentials
+out of Git. Paths to private evidence in dated reports identify the
+original inputs, not files included in this repository.
 
 ## Licence
 

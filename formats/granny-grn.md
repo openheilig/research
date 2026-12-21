@@ -1418,8 +1418,8 @@ Evidence: `tmp/workflow-reference-20261016/w1-canonical-unbound-track-source/`.
 ### Sampled fixture framing
 
 The cropped body 1 / clip 1578 image above was a fixture-camera defect:
-the camera used rest bounds after sampling an airborne pose. The installed
-Godot 4.7.2 `MeshInstance3D.bake_mesh_from_current_skeleton_pose` API supplies
+the camera used rest bounds after sampling an airborne pose. The original
+fixture used `MeshInstance3D.bake_mesh_from_current_skeleton_pose` to obtain
 actual sampled geometry bounds. Reframing only that private fixture camera
 produces a complete inspected bat image with 7,996 visible pixels and zero
 border pixels. Every sampled bone transform remains exactly unchanged across
