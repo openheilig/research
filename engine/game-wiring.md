@@ -1,14 +1,21 @@
-# How retail wires itself together, and where the port stands
+# How retail wires itself together
 
-**Status:** Standing
-**Purpose:** The one document that answers "what is linked to what" — retail's
-own call order, each link's file, and whether this port has it. Written because
-the project had eleven format documents and no map of how the formats meet.
+**Status:** Historical integration observations.
+**Purpose:** Map retail's call order to the files each step reads. Port support
+and gaps below refer to the cited findings. See the [engine development
+status](https://github.com/openheilig/engine/blob/main/docs/development-status.md)
+for current playable routes and [open questions](../open-questions.md) for
+later corrections.
 
 Provenance: the new-game trace through `install/sacred` (findings log rows
 954–963), plus the readers and gates named per row. Combat and regeneration
 were added from rows 1036–1051; the gap list is row 1052. Function addresses are
 virtual (`vaddr = 0x08048000 + file_offset`).
+
+For current port support, see [development status](https://github.com/openheilig/engine/blob/main/docs/development-status.md).
+The [Quest 32 trace](../formats/script-bytecode.md#underworld-quest-32)
+separates named script calls from operand admission and committed effects.
+The older MVP gaps below describe the cited measurements, not today's queue.
 
 ---
 
@@ -68,7 +75,7 @@ reached through the name hash at `sub_80ACC3E`.
 
 ---
 
-## Link by link, against this port
+## Link by link, against the historical port
 
 | # | Link | Retail's file | Ours | Gate |
 |---|---|---|---|---|
@@ -131,7 +138,7 @@ a research gap — so this list no longer describes what is left.
 | 6 | The AT/PA base | **Closed.** `0.5·(STR+DEX)` and `0.2·STR + 0.8·DEX`. The MVP fight is 31%, entirely derived. |
 | 7 | Clip selection | **Closed.** The action is readable from the clip name even though the character is not; all five buildable bodies now play their IDLE instead of whatever scored highest. |
 
-### The current gap list (row 1052)
+### Historical gap list (row 1052)
 
 Ranked by effort, then by how much each unblocks. Each row cites what shows the
 gap is real, because the previous list stayed on this page for four days after
@@ -139,7 +146,7 @@ it stopped being true.
 
 | # | Gap | Effort | Unblocks | What shows it |
 |---|---|---|---|---|
-| ~~1~~ | ~~**Runtime clip switching**~~ **Landed 2026-08-20 (row 1053), with one body left out.** `PlayerView.play_action` switches a body to its clip for a named ACTION; `main.gd::_drive_hero_action` picks WALK or IDLE once per frame from whether the cell actually moved — the only movement signal the sim has, since `heading` is never written by click-to-move and `facing` is held. WALK and IDLE only: the port has one measured walk speed (row 1013), so there is no threshold to switch RUN on. **But SERAPHIM.GRN resolves no WALK**, and she is who a retail start spawns — see the new #1 below. | — | — | `checks/hero_anim_check.gd` switches a body, switches it back, and refuses an action it has no clip for. |
+| ~~1~~ | ~~**Runtime clip switching**~~ **Landed 2026-08-20 (row 1053), with one body left out.** `PlayerView.play_action` switches a body to its clip for a named ACTION; `main.gd::_drive_hero_action` picks WALK or IDLE once per frame from whether the cell actually moved — the only movement signal the sim has, since `heading` is never written by click-to-move and `facing` is held. WALK and IDLE only: the port has one measured walk speed (row 1013), so there is no threshold to switch RUN on. **But SERAPHIM.GRN resolves no WALK**, and she is who a retail start spawns — see the new #1 below. | — | — | `checks/actors/hero_anim_check.gd` switches a body, switches it back, and refuses an action it has no clip for. |
 | **2026-10-06 correction** | The render-frame displacement sampler oscillated IDLE/WALK between simulation ticks, and ordinary startup incorrectly installed the quest74 hero brain. Both are replaced by distinct simulated-tick sampling and an explicitly opt-in demonstration. Actual ordinary click travel reaches its intended cell and returns to IDLE; aligned native walking/animation chronology remains unqualified. | — | — | See the [bounded native route contract](seraphim-native-route.md). |
 | ~~1~~ | ~~**The Seraphim's two rig revisions**~~ **Closed 2026-08-21 (row 1056).** `Rigs._admit_by_prefix` learns a character's clip prefix from the one clip geometry proved and fills the actions geometry left empty. `hero_anim_check` reports `no_walk=[]` where it reported `[SERAPHIM.GRN]`; `rigs_check`'s permutation control still separates at real ≥0.844 vs permuted ≤0.489. **Every class body can walk, and the hero switches clip at runtime.** | — | — | — |
 | 2 | **The hero as a creature** — hit points, taking damage, a two-sided fight | Med-High | The ring gauge's driver, somewhere for experience to live, a fight that can be lost | `view/hud.gd::set_health` is called only by `hud_check`. The foe is a registry actor with `hp`; the hero is scalars on `Encounter`. Blocked on the max-HP derivation — likely inside `CalcResults`, which builds every other derived stat. |
@@ -762,4 +769,5 @@ derivation found before any of #2 can start.
   pixels (row 1104).
 
 - **`height_scale`** in `sector_view.gd` is still an admitted guess of 1.0.
-- **Eight of 3421 animation clips** do not decode.
+- ~~Eight of 3421 animation clips do not decode.~~ [Finding 1235](../formats/granny-grn.md)
+  records 3,415 decoded entries and six refusals after the storage-flag fix.

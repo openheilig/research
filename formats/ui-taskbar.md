@@ -3,8 +3,8 @@
 **Status:** Read
 **Purpose:** Where every piece of Sacred's taskbar comes from and where it goes.
 
-Reader: `engine/view/hud.gd`. Gate: `engine/checks/hud_check.gd`.
-Art census: `engine/probes/uiart_probe.gd`. Findings log row 962.
+Reader: `engine/view/hud.gd`. Gate: `engine/checks/ui/hud_check.gd`.
+Art census: `engine/probes/media/uiart_probe.gd`. Findings log row 962.
 
 ## It is a table, not a thousand call sites
 
@@ -564,7 +564,7 @@ a mounted hero's slots show the mount's attack rather than her own arts.
 > says the slot picks one of three whole per-art images and SLICES it at the
 > regeneration waterline. The section is kept for the negative results in it.
 
-## Open — a filled art slot is a composite, not a blit
+### Earlier composite hypothesis — refuted by finding 1050
 
 Recorded because the obvious searches are already spent (row 1021).
 

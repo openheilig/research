@@ -1,30 +1,57 @@
 # The decompilation corpus — availability and identity admission
 
-**Status:** Standing
+**Status:** Partial
 **Purpose:** The machine-readable RE layer under `analysis/decomp/` (private,
 never published): per-function exports and manifests, identity joins and a
 cross-binary class matrix. This document says what exists, how it was made,
 and how to regenerate it. Companion: [decompilation-coverage.md](decompilation-coverage.md)
 owns the *naming* question; this one owns the *corpus*.
 
-Historical2026-08-29 claim: ~~every function of every build decompiled:
-74,592 functions,0 failures,0 timeouts~~. **Superseded2026-10-12:** the exporter
-counted null Hex-Rays returns as successful `"None"` text. All74,592 manifest
-records join their headers, but1,044 bodies are null,38 nonempty bodies carry
-explicit decompiler warnings, and the current admission gate correctly fails.
-Only73,548 records contain nonempty text;73,510 have no measured warning marker.
-Neither count establishes semantic correctness or complete mapping.
+The [dashboard](../progress.md) reports the **original 2026-08-29 exports**
+as audited on **2026-10-12**. The exporter counted null returns as successful
+`"None"` text, so the original claim of complete decompilation was wrong.
+All 74,592 manifest records match their headers, but 1,044 bodies are null.
+Of 73,548 nonempty bodies, 38 carry explicit decompiler warnings. The other
+73,510 lack those warning markers; that does not establish correct boundaries,
+signatures, control flow or meaning.
+
+The versioned [dashboard](../progress.md#evidence-inventories) joins
+semantic notes to original Linux owners in separate `progress_*` relations.
+It never upgrades export labels. The other seven builds, supplements and
+interior aliases do not multiply the gameplay denominator.
+The `progress_native` projection classifies each of the 74,592 originals
+by its historical export status, effective form and ownership role. It does
+not count the extra cleanup roots as new original functions or change a
+warning into a clean export. [Research indexing](progress-method.md#corpus-classification)
+uses different units from this build inventory. [Graft discovery](progress-method.md#workspace-discovery-and-citation-resolution) counts files, not recovered native bodies or verified function identities.
+
+Later private supplementary notes are separate evidence. They neither
+replace the original bodies nor change these totals. A note or a lookup hit
+is not proof that the relevant function is complete or that its behaviour
+matches retail.
 
 The new `tools/binary/decompile_audit.py` reports private binary identity,
 manifest/header/summary joins, availability, warnings and a targeted repair
 queue. `decompile_dump.py` now rejects null/empty returns and records truthful
 statuses/exit codes. Original corpora are preserved, not rewritten as green.
 
+## Private index · 2026-12-19
+
+The private index preserves all eight original manifests, 1,082 annotations
+and 174,744 lexical edges. Its **35 variants beyond the originals** are 22
+recovery supplements (including three truncated demo records), eight
+December 17 dispatch/group/NPCstate notes and five December 19 mount-related
+notes. The latter index the resource operand, relation 1384 reader and
+writer, level writer and NPCstate branch. The branch has two dated notes
+for one owner. None of the notes replaces original pseudocode or establishes
+a live identity. See the [portable index](../README.md#portable-relations-database)
+and the [script evidence](../formats/script-bytecode.md#underworld-quest-32).
+
 ## The builds
 
 | label | binary | role | funcs | historical header-ok | vftables (slots) | structurally best-named |
 |---|---|---|---|---|---|---|
-| `linux1002` | staged LGP 1.0.02 patched copy | current live oracle has identical `.text`, different VRAM-cache data; see caveat | 16,004 | 16,004 | 2,413 vmethods via `extract_vtables_elf.py` | 3,794 (23.7%) |
+| `linux1002` | staged LGP 1.0.02 patched copy (i386, not ARM) | current live oracle has identical `.text`, different VRAM-cache data; see caveat | 16,004 | 16,004 | 2,413 vmethods via `extract_vtables_elf.py` | 3,794 (23.7%) |
 | `win228eng` | Gold 2.28 ENG (`builds/windows-disc/eng/extracted`) | shipping-truth pixel oracle | 9,642 | 9,642 | 328 (1,988) | 2,246 (23.3%) |
 | `demo-usa` | 2004 USA demo (`analysis/builds/demo-usa`) | structure oracle (202 vftables, §10) | 8,354 | 8,354 | 200 (1,341) | 1,889 (22.6%) |
 | `armalion-sep01` | 2001-09-20 `armalion.exe` | the narrating debug build | 7,388 | 7,388 | 127 (736) | 786 (10.6%) |
@@ -51,17 +78,15 @@ includes imports/RTTI-slot identities; it is not live method-behaviour coverage.
 990 nulls are at most six bytes. Actual import-table/relocation joins now prove
 989 external imports or import-bound jumps; RUS00640020 is a truncated SEH
 prologue, not a thunk. None is counted as successfully decompiled pseudocode.
-The prior supplemental ledger labels21 original nulls as recovered private
-text: seven each ENG/RUS, six demo and one server. **Workflow2026-10-16
-correction:** three retained demo text values actually end in explicit truncation
-markers (0054A690/0054D220/00611640). Do not treat their `body_available` label
-as a complete function. A later approved Linux08113DEE repair adds a22nd
-supplement; the new navigation index classifies19 as unwarned and3 truncated.
-Original exports/ledgers remain unchanged. These labels are not semantics.
+The 2026-10-16 review also found that an availability label could coexist
+with a truncation marker. Check the actual evidence before relying on it.
 All original manifest/header joins still pass. Legacy summaries remain
 hash-unbound; current input hashes do not establish historical export provenance.
-The 11 patch-series builds are **not** dumped: UPX-packed with a tampered
-packer and closed as provenance-only (RESEARCH §16).
+The 11 earlier patch distributions (10 distinct clients) are **not** dumped.
+The old UPX identification based on section names is superseded. The clients
+carry VOB ProtectCD/DVD signatures and wrapper builds 1042, 1046, 1050 or
+1118. `win_patch_coverage` records the build stamp and client hash separately
+from companion server evidence. This does not identify an inner compressor.
 
 ## What is on disk
 
@@ -76,7 +101,7 @@ output is decompiler output, § Publishing):
 | `vftables.tsv` | MSVC builds: `class, slot, target_addr, target_name` from IDA's RTTI parser |
 | `vmethod-names.tsv` | vftables normalized to `addr → class::vfNN` for the join |
 | `assert-names.tsv` | linux1002 only: the 130 addresses named by the wider assert-string scan (`tools/binary/assert_names.py`) |
-| `doc-roles.tsv` | linux1002 only: 251 (address, role) pairs machine-extracted from all 31 research docs, 159 distinct addresses |
+| `doc-roles.tsv` | linux1002 only: historical extraction from 31 documents, 251 pairs at 159 distinct addresses; not a current document count |
 | `names.tsv` | the join: addr, end, size, ida_name, best_name, name_sources, roles |
 
 ## Identity layers, joined
@@ -90,11 +115,17 @@ priority: assert > RTTI > IDA; every source that fired is kept in
 Two denominators, both correct, do not mix: **16,004** is IDA functions for
 `linux1002` (thunks, chunks and handler clones included); **13,716** in
 [decompilation-coverage.md](decompilation-coverage.md) is distinct call
-targets. The 17.6%-named figure there counts that census's two oracles; the
-23.7% here is the union over four layers including IDA's own names — a
-superset, not a contradiction. The honest statement is unchanged: the
-majority of the engine has no recovered identity, and **no name has been
-confirmed by behaviour** (see the coverage document's Open section).
+targets. The 17.6% is the dated identity census (2,413 targets); 23.7%
+counts 3,794 `best_name` entries, including imports and structural slot
+names. A document role is an annotation, not a `best_name` source. Neither
+ratio measures semantic recovery, and subtracting them does not measure
+progress.
+
+For the version 3 gameplay inventory, `progress_identity` retains the Linux
+name, evidence routes, exclusion status and specific cross-build references.
+RTTI-only slots are structural. Assertion-derived purposes are inferred.
+Legacy document fragments are not promoted simply because they mention
+an address; the scoped assessment records carry the document evidence.
 
 ## Cross-binary class matrix
 
@@ -112,7 +143,8 @@ six builds, one column each:
 
 ENG and RUS carry byte-identical class sets — the localization-rebuild
 verdict (RESEARCH §15.1), now at class granularity. Linux ∩ 2.28 = 323 of
-325: the two independent compilers built the same class graph.
+325 class names in common. This comparison does not test class layouts,
+inheritance edges or method behaviour.
 
 ## Regenerating
 
@@ -153,12 +185,10 @@ pseudocode and TSVs are the artifacts; a re-run is cheap and reproducible.
   names only, and no Armalion-catalogue join has been applied to them.
 
 ## Open
-- Required owner repair/admission precedes source-dependent feature work;
-  this is not a mandate to repair every global gap before a bounded task.
-  Original1082 repair records and their historical classification are retained.
-  The current private reference workspace records original availability,
-  supplemental truncation and build identity separately; see the engine
-  workflow guide. Source correctness remains unqualified and originals unchanged.
+- For a source-dependent claim, establish the build and function boundary,
+  resolve missing or warned text on that path and check the interpretation
+  independently. The 1,082 original null or warned records are not a list of
+  prerequisites for every task.
 - Gold dispatch44A9D0/44AD80 recovers after independently proven no-argument
   singleton401660 replaces a five-argument type in private copies. Four sector
   accessors recover after independent callee/caller proof establishes variadic
@@ -172,14 +202,15 @@ pseudocode and TSVs are the artifacts; a re-run is cheap and reproducible.
   consumers include movement/idle/retirement, split damage/render ownership
   and save-UI lifetime; library/network roles never waive their warnings.
 
-- **Behavioural confirmation remains at zero** for every build — the corpus
-  makes that arm cheap, it does not do it. Owned by
-  [decompilation-coverage.md](decompilation-coverage.md).
+- The [Linux identity census](decompilation-coverage.md) reports zero
+  behaviourally confirmed function names. This is not a count of all runtime
+  observations in the project.
 - MSVC naming beyond RTTI slots: the two routes that worked on Linux (debug
   strings, `eh_frame`) do not exist in the Windows builds; a third route
   (cross-build structural transfer) is unexplored.
 
 ---
-Provenance: this session's dumps (2026-08-29); tools `decompile_dump.py`,
-`extract_vftables_idalib.py`, `identity_join.py` in `tools/binary/`;
-per-build totals from each `summary.json`.
+Provenance: original exports (2026-08-29), corrected availability audit
+(2026-10-12); `decompile_dump.py`, `decompile_audit.py`,
+`extract_vftables_idalib.py` and `identity_join.py` in `tools/binary/`.
+Historical summaries alone do not distinguish null bodies from usable text.

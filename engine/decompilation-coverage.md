@@ -1,4 +1,4 @@
-# What is not decompiled, and what it would take
+# Retail Linux identity coverage and behavioural checks
 
 **Status:** Partial
 **Purpose:** How much of the retail engine has a recovered identity, which
@@ -8,19 +8,39 @@ survive before it counts.
 Measured against `install/sacred`, the LGP Linux binary the port is verified
 against. Numbers are from 2026-08-15; the method is repeatable and stated so
 the numbers can be re-derived rather than believed.
-> **Historical2026-08-29 claim:** ~~every retail build is fully decompiled~~.
-> The corrected [corpus audit](decompilation-corpus.md) records74,592 original
-> owners,73,548 nonempty bodies (38 warned) and1,044 nulls. Exported/header-ok
-> is not usable pseudocode or semantic recovery. The identity measurements below
-> retain their own dated definitions; the current private reference index adds
-> deterministic build/address/source lookup without changing qualification.
+
+The [dashboard](../progress.md) separates this census from repeat checks of
+frame counts, typeinfo classes, raw vtable slots and assert-string names.
+Agreement on those counts does not rerun the call-target census or establish
+what any function does. The [original export audit](decompilation-corpus.md)
+measures something else: pseudocode availability across eight builds.
+
+**December 19 reconciliation.** The [supplements](decompilation-corpus.md#private-index--2026-12-19)
+describe existing owners, not new call targets. The original 2,413/13,716
+identity result and zero behavioural confirmations remain the dated baseline.
+The [dashboard](../progress.md) checks the installed image's
+frame, vtable and assert-string measurements, not the whole callable union.
+Its installed-image digest is not the staged `linux1002` index key.
+
+The [semantic inventory](../assessments/semantics.json) is a different measure. Its S levels
+use one original Linux owner per address, not the call-target union. Byte
+weights use native sizes, not pseudocode lengths. A branch observation is
+not proof of the rest of the function. [Method](progress-method.md).
+Version 2 indexes the full [findings log](../log/README.md) and includes
+separate scoped assessments from each study family. Neither address mentions
+nor negative or superseded findings automatically add a callable identity.
+
+Version 3 separates **S1a** (structural identity or better) from **S1b**
+(identified purpose or better) on eligible staged Linux owners. The
+[dashboard](../progress.md#identity-evidence) reconciles the overlapping
+sources. This does not revise the August callable census below.
 
 ## Coverage
 
 | | Count |
 |---|---|
 | Direct-call targets in `.text`, excluding PLT | 11,406 |
-| Virtual targets (vtable slots) | 2,413 |
+| Distinct virtual targets (deduplicated across slots) | 2,413 |
 | **Callables (union)** | **13,716** |
 | **With any recovered identity** | **2,413 — 17.6%** |
 | With none | 11,303 |
@@ -94,8 +114,9 @@ than one string, the strings must agree on a frame. 35 methods qualify:
 - 4 disagree — `cEngine::cEngine`, `cObjectManager::create` (three frames),
   `cWeapon3D::toggleVisuals`, `cArrow3D::toggleVisuals`.
 
-**11% disagreement**, from inlining and adjacent frames. That is the measured
-error rate of the inference, and it is why a name needs a second arm:
+**11% disagreement** in this multi-string sample, from inlining and adjacent
+frames. This is not an error rate for all inferred names. A name needs two
+checks:
 
 1. **A second source.** 34 of the 131 also appear in the Armalion symbol
    catalogue of 789 game-class names — an agreement about a **name**.
@@ -118,8 +139,8 @@ could not contain the answer cannot argue against it.
 
 ## Where the value is
 
-Ranked by what the engine still lacks, against how much the oracle already
-hands over with an address attached:
+The August ranking compared gaps in the port at that time with the number
+of candidate names per subsystem:
 
 | Subsystem | Named methods with an address | Notable |
 |---|---|---|
@@ -137,43 +158,28 @@ hands over with an address attached:
 > 844.** Counting the `name` column of the static opcode table alone gives 34
 > of 141 and looks like a large gap. Counting the behaviour table with it gives
 > **116 opcodes with a recovered meaning and 25 without — and all 25 have zero
-> records in the shipped scripts.** Every one of the 1,360,204 records the game
-> actually runs is covered. Script semantics is not a bottleneck.
+> records in the shipped scripts.** All 1,360,204 records in that static
+> census therefore have an opcode reading. This is not an execution trace,
+> proof of each reading, or coverage of the port's interpreter. The
+> [script notes](../formats/script-bytecode.md) distinguish compiler names,
+> operand handling, reachability and host effects.
 
-> **2026-08-29 — first behavioural confirmation (partial).** The script-spawn
-> path is confirmed live: retail's own log names every script spawn
-> (`Spawncreature ohne Waffenpool:TYPE_NPC_X Sector:cx,cy`), and across the
-> archived 18-sector walk (tmp/ab6/ctl-debug.log) every observed spawn lies in
-> the sector's `Funk.rolls_for` prediction (BLACK_RIDER in 32,38/33,38/34,38),
-> while every zero-roll sector entered produced zero spawns — the control arm.
-> Thief ids (259/260) were predicted but never drawn in this single walk, so
-> per-id confirmation stays open. Still unconfirmed-by-behaviour: every
-> recovered function *name*; the opcode-115/51 spawn semantics are now the
-> one verified exception.
+## Open
 
-No name and no opcode reading has been confirmed by **behaviour**. Cross-source
-agreement covers 34 of 131 names against the Armalion catalogue and 18 of 130
-against the RTTI vtable walk; the behavioural arm covers nothing at all.
-Until a claim survives both, this document reports a method and a ranking, not
-a set of established facts.
+**No recovered function name in this census has passed the behavioural
+test above.** A predicted outcome is not evidence that a specific address
+produced it. The startup `makeSpawnInfo` message, for example, is not a
+per-spawn trace.
 
-The cheap behavioural oracles were checked and do not exist: retail's
-`debug.log` emits `makeSpawnInfo` once, as a `TypeManager` startup phase
-marker, not per spawn. What remains is live-process observation, which needs
-the game driven to a chosen sector — and that route is already recorded as
-abandoned, so establishing the behavioural arm means first solving navigation
-or finding a different observation point.
-
-The first experiment to run, stated so it can be argued with before it costs
-anything: opcode 115 declares spawn groups that only opcode 51 reads, and every
-one of its 184 distinct ids is a `creature.pak` id. Predict the creature set
-for a specific sector from the script data, observe what the running game
-actually instantiates there, and — this is the half that makes it a test —
-predict a *different* set for a second sector and check the observation
-changes with it. Without that control the first sector proves nothing, because
-common creatures appear nearly everywhere.
+The 2026-08-29 sector walk did provide a separate behavioural check: every
+logged script spawn was predicted for its sector, and none occurred in the
+six zero-roll sectors of the 18-sector walk. The predicted thief ids 259
+and 260 were never drawn, so those cases remain open. The walk does not
+prove the proposed relationship between opcodes 115 and 51. The later
+[dispatcher analysis](../formats/script-bytecode.md) found that the
+observed 115 forms evaluate their operands and then skip in that interpreter.
 
 ---
 Provenance: `tools/binary/ehframe_funcs.py` and `vtables.py` for the
 inventories; the call-target scan and the string-reference scan are described
-above in full so they can be re-run; findings log row 843.
+above in full so they can be re-run; findings log rows 843–844.
