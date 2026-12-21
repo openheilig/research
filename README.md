@@ -15,10 +15,24 @@ The port requires **Godot 4.8 stable**.
 Search by name or ID, follow references and compare builds without downloading the archive.
 
 [Download the sanitized SQLite snapshot](progress/openheilig-relations.sqlite.gz)
-(34 MiB compressed, 117 MiB unpacked). The 39 tables connect native references,
+(34 MiB compressed, 119 MiB unpacked). The 40 tables connect native references,
 research assessments and game data. The `labels` table pairs names with IDs
 and their scope, such as a quest tree or character model. The snapshot
 excludes local paths, dialogue, books, code bodies and raw evidence.
+
+Version 6 resolves 27,843 NPC script sites to 690 distinct English names.
+Join `placement_name` to `npc` on **tree, file and offset**. A name belongs
+to the placement, not necessarily every instance of the type. For example,
+[type 146](https://oh.rlinev.ru/relationsdb/npcs?id=146&tree=1) has both
+“Ice Elf” and “Captain of the Ice Elves”. Of 24 creature types without a
+localized type name, 16 have placement names and eight retain technical identifiers.
+[Daemon Projection](https://oh.rlinev.ru/relationsdb/npcs?id=707) is a named
+NPC reference, not a new creature definition.
+
+Search [Names](https://oh.rlinev.ru/relationsdb/names?q=Pferdeh%C3%A4ndler)
+for `Pferdehändler` or `Pferdehaendler`. German spellings in identifiers
+are preserved, not treated as localized names. Inactive slots, unresolved
+types and unnamed materials or textures are labeled separately.
 
 Version 5 links 473 [creature types](https://oh.rlinev.ru/relationsdb/creatures),
 4,883 [equipment descriptors](https://oh.rlinev.ru/relationsdb/equipment)
@@ -68,7 +82,7 @@ sqlite3 -readonly progress/openheilig-relations.sqlite \
 The result is `824 → 678 → 677`. These are script references, not proof
 that a particular playthrough reached the trader. See the [export and query guide](https://github.com/openheilig/tools#portable-relations-database).
 
-Compressed SHA-256: `93ca30a1f0a713799f9f588ba992b0a172335b9f8698cce6360efafdf10e9d33`
+Compressed SHA-256: `07343fe261d4bb86b0d080a180e00fc1ad923395b71a6bc895385f68c164ff31`
 
 ## Project status and evidence coverage
 
