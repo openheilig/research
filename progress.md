@@ -8,7 +8,7 @@ Generated 2026-12-21 · binary checks run
 
 ## Evidence inventories
 
-S/I versions **4/4** · snapshot `cb02e150496b` · 2026-12-21
+S/I versions **4/4** · snapshot `c55e6c86d910` · 2026-12-21
 
 These are **documented lower bounds**, not estimates of game completion. Supported counts include inferred assessments. Reviewed counts are separate. A dash means no denominator. Unmapped owners stay in the global total.
 
@@ -104,19 +104,19 @@ S columns count assigned native owners, not every function a subsystem might nee
 
 ### Graft file coverage
 
-**1,563/1,563 (100%)** eligible files at the 2026-12-21 index snapshot. engine 1,256/1,256 · research 83/83 · tools 224/224.
+**1,537/1,537 (100%)** eligible files at the 2026-12-21 index snapshot. engine 1,230/1,230 · research 83/83 · tools 224/224.
 
 This counts hash-matched files across the three private integrations, including metadata-only records. It excludes the separate private allowlist. It does not measure resolved links, native ownership, understanding or parity. Run `./doctor graft` for live coverage.
 
 ### Source resolution
 
-**8,005 source mentions** at the 2026-12-21 index snapshot. Status and category count the same mentions. Neither adds S/I credit.
+**7,166 source mentions** at the 2026-12-21 index snapshot. Status and category count the same mentions. Neither adds S/I credit.
 
-Queue: 137 of 892 distinct declared evidence paths need review. Counted 600 mirrored mentions once. This snapshot includes logs, text and directories omitted by earlier filename scans. Examples are not dependencies.
+Queue: 137 of 892 distinct declared evidence paths need review. Counted 603 mirrored mentions once. This snapshot includes logs, text and directories omitted by earlier filename scans. Examples are not dependencies.
 
-Status: ambiguous 38 · archived 99 · example 13 · external 187 · generated 3 · historical 2,125 · inferred 1,141 · missing 3 · retail 41 · unresolved 1,201 · verified 3,154
+Status: ambiguous 29 · archived 96 · example 11 · external 128 · generated 3 · historical 1,984 · inferred 1,090 · missing 6 · retail 39 · unresolved 1,202 · verified 2,578
 
-Category: ambiguous 12 · archived 99 · debug-name 55 · example 13 · external 187 · git-path 63 · historical 1,997 · inferred 1,059 · local-directory 1 · missing 3 · outside-scope 21 · retail 41 · retained-scratch 35 · rtti-export 9 · run-digest 2 · run-relative 73 · stale-anchor 7 · unbound-artifact 559 · unbound-basename 349 · unbound-digest 2 · unbound-path 121 · unverified-scratch 142 · verified 3,152 · withdrawn-export 3
+Category: ambiguous 3 · archived 96 · debug-name 55 · example 11 · external 128 · git-path 60 · historical 1,860 · inferred 1,015 · local-directory 1 · missing 6 · outside-scope 25 · retail 39 · retained-scratch 34 · rtti-export 9 · run-digest 2 · run-relative 66 · stale-anchor 7 · unbound-artifact 525 · unbound-basename 348 · unbound-digest 2 · unbound-path 153 · unverified-scratch 142 · verified 2,576 · withdrawn-export 3
 
 
 ### Armalion evidence rechecks
@@ -165,13 +165,13 @@ Compare within a version. A version change can add units without a regression. F
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 2026-12-21 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-21 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
-| 2026-12-21 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-21 | 3/2 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 55/66 (83.3%) | 22/66 (33.3%) | 13/66 (19.7%) | 0/66 (0%) |
 | 2026-12-21 | 3/2 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 55/66 (83.3%) | 22/66 (33.3%) | 13/66 (19.7%) | 0/66 (0%) |
 | 2026-12-21 | 3/2 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 55/66 (83.3%) | 22/66 (33.3%) | 13/66 (19.7%) | 0/66 (0%) |
 | 2026-12-21 | 3/2 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 55/66 (83.3%) | 22/66 (33.3%) | 13/66 (19.7%) | 0/66 (0%) |
 | 2026-12-21 | 4/3 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 56/67 (83.6%) | 23/67 (34.3%) | 13/67 (19.4%) | 0/67 (0%) |
 | 2026-12-21 | 4/3 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 56/67 (83.6%) | 23/67 (34.3%) | 13/67 (19.4%) | 0/67 (0%) |
+| 2026-12-21 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
 | 2026-12-21 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
 | 2026-12-21 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
 | 2026-12-21 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
@@ -199,7 +199,7 @@ Counts checked against the October 19 verification receipt. This is not a new co
 
 ## Implementation · playable early alpha
 
-December 2026 [route evidence](https://github.com/openheilig/engine/blob/main/docs/development-status.md): ordinary Seraphim play reached Ancaria Quest 44; the Dwarf rescued the navigator and accepted Vernon's amulet hunt in Underworld Quest 34. A prepared 4.8 session verified the key demon reward, the last two glyphs and Valor’s Quest 51 dialogue after reload. Neither campaign ending is qualified.
+December 2026 [route evidence](https://github.com/openheilig/engine): ordinary Seraphim play reached Ancaria Quest 44; the Dwarf rescued the navigator and accepted Vernon's amulet hunt in Underworld Quest 34. A prepared 4.8 session verified the key demon reward, the last two glyphs and Valor’s Quest 51 dialogue after reload. Neither campaign ending is qualified.
 
 **Work queue:** 1 active  ·  25 blocked  ·  172 done  ·  13 pending. Units vary in size and include research and testing. They are not a percentage of the game.
 

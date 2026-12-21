@@ -27,7 +27,7 @@ it there and strike it here.
 The [decoded chain](formats/script-bytecode.md#underworld-quest-32) now
 passes the integrated fixture, including the reciprocal bind, Percy handoff
 and victory reload. The exact native level adjustments and ordinary route
-through the pirate camp remain open. See the [campaign status](https://github.com/openheilig/engine/blob/main/docs/development-status.md#integrated-engine).
+through the pirate camp remain open. See the [campaign status](https://github.com/openheilig/engine).
 
 ### Native Seraphim route — 2026-10-06
 
@@ -199,7 +199,7 @@ establish how those triggers behave.
 
 ## Historical integration notes
 
-These describe the cited revisions. Consult the [engine development status](https://github.com/openheilig/engine/blob/main/docs/development-status.md)
+These describe the cited revisions. Consult the [engine development status](https://github.com/openheilig/engine)
 before treating a missing caller or reader as a current gap.
 - **Scripted-cast NPC state (finding 1268):** cast NPCs are simulation
   actors and their rigs follow them. Two evidence gaps were initially left open rather than

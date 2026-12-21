@@ -6,7 +6,7 @@ bytecode, balance data and engine behaviour.
 Start with the [format guides](formats/README.md), [engine findings](engine/README.md)
 or [open questions](open-questions.md). You can browse the notes, tables
 and sanitized SQLite snapshot without installing the game or Godot.
-For the playable port, see [engine development status](https://github.com/openheilig/engine/blob/main/docs/development-status.md).
+For the playable port, see [engine development status](https://github.com/openheilig/engine).
 The port requires **Godot 4.8 stable**.
 
 ## Portable relations database
