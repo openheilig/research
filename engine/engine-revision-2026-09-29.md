@@ -2,11 +2,10 @@
 
 **Status:** Research audit and proposed product contract; no engine implementation authorized or changed.
 **Scope:** Sacred Gold retail capability, current production paths, playable and strict parity, performance, resource/mod architecture, and release readiness.
-**Implementation proposal:** [Detailed implementation plan](https://github.com/openheilig/engine/blob/main/docs/implementation-plan-2026-09-29.md).
 
 **Historical evidence boundary:** this audit records September29 observations,
 not the current engine's feature/proof status. Later work and the approved
-[0.0.1 Seraphim scope](https://github.com/openheilig/engine/blob/main/docs/milestone-0.0.1.md)
+0.0.1 Seraphim scope
 are recorded separately; repository publication is not release qualification.
 
 ## 1. Conclusion

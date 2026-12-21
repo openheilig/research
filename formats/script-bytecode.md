@@ -869,6 +869,93 @@ ends Quest 32. See [findings 1715 and 1716](../log/autoresearch-results.tsv)
 and [owner supplements](../engine/decompilation-corpus.md). Decode and
 runtime execution remain distinct.
 
+**December 21 · approaching the camp.** The 12 members of group 3201 use
+four bodies (178–181). Each has one level-linked member at initial level
+one and two ordinary peers in the Dwarf save. When confidence is low and
+the hero is outside contact range, `0x0819459a` clears the pending wake and
+can dispatch `0x081a2336`. The group assist check precedes the rest draw.
+The four pirate models have no motion at 166 or 180–192. A rest still
+takes its gesture draw and enters secondary phase 101 without replacing
+the current control. A short walk rolls X then Y within 150 native units
+of the actor and can instead return to its recovery point. This is the
+unlinked, nonnegative-flags branch, not a rule for all hostile NPCs.
+
+A Linux input-driven continuation from a cave save crossed both compass
+thresholds over the recorded route, reached camp and defeated all twelve
+pirates. An earlier save still had six survivors and an unfinished objective.
+F9, fresh load, clicking Percy and clicking `eq_32` in the successful run
+started the navigator rescue. A fresh load retained all twelve deaths and
+the Quest 33 target (3173,4483). This verifies a port route, not a native
+comparison.
+
+## Underworld Quest 33 and the two ships
+
+The rescue compass switches at the pier, **before** the rowboat trigger.
+The Dwarf's `OMO33trg_qkompass_hq_33` points to the queen. The single-cell
+rectangle at (3173,4478) separately dispatches FunkCode 19642 and lands at
+(3037,5147). On the return leg the escort threshold is (3039,5148), one
+cell before the boat at (3039,5149). These are not interchangeable.
+
+`CreateNPC` at 76607 binds type 348, group 3301, death handler `od_3301`
+and level operand 1000. The island checkpoint has a level-one queen.
+She can take the same low-confidence idle branch as the pirate group.
+Unlike all four pirate bodies, her model has gesture 180. Rest 166 and
+gestures 181–192 are absent. At `0x081a2336`, after the one-in-ten rest
+branch, an even draw selects the gesture search. Only available slots
+consume another draw. An odd draw for 180 selects it for one repetition;
+an even one leaves the absent rest selected and the old control in place.
+
+The secondary handler `0x08195b34` has a stack warning. Its 101/102 branches
+suggest a 0.25 nominal blend, movement speed from `0x0821efd6`, no pickup
+multiplier, and a wait for promotion before the 0.2-second end margin.
+The port checks a saved blend, release and the no-gesture alternative.
+This is inferred timing, not a frame comparison. A gameplay run resumed
+on the north beach, defeated the queen and reloaded with the compass on
+the freed navigator, not yet a follower.
+
+The larger ship at (3215,4462)–(3216,4465) uses **six records**, not a
+plain teleport. Quest 34 sets bit zero of `thomas_hilfsbit` at 78850.
+The condition at 19722 gates the Vernon compass (19747) and reset (19767).
+The teleport at 19801 follows the branch and always runs. Before Quest 34
+the ship therefore carries the party to (2718,4970) without inventing a
+Vernon objective. The return ship at x=2720 lands at (3218,4462). The
+next outbound trip must not replace an active amulet objective.
+
+Both initial states were exercised with gameplay inputs from separate
+quicksaves. On the rescue route, Cook joined through `btn_ok_wilfotony_hq_33c`.
+The two adjacent triggers fired in order, and both passengers returned.
+Percy's `eq_33` released Cook and wrote `uw_autosave_07`. The next boarding
+cleared the bit and set the objective to Vernon at (2696,4981). Accepting
+his offer redirected it to the first keeper at (6297,5921). Repeat boarding
+after acceptance is covered separately in the prepared test.
+
+## Underworld Quest 34 crypts
+
+The Dwarf takes the three amulet pieces in **dungeon order 02, 03, 01**.
+Vernon's acceptance at 77353 creates the first keeper at (6297,5921).
+The first two Take callbacks create the next keeper and mark the way out.
+Each exterior rectangle then points to its keeper and deletes itself.
+The third callback rebinds Vernon. The ordinary controls follow the same
+route as the prepared check; they also exercise pursuit and floor changes.
+
+Two independent failures appeared on the first round trip:
+
+- **Entry.** The Dwarf stepped onto the doorway at (2576,4797) with
+  pirates in pursuit. All four pursuer types 178–181 are category 3,
+  class 5, unmounted and unlinked in the approach save. The category
+  test at `0x081369a2` and horse exclusion at `0x08136a78` admit them
+  in `0x0811577a`. `0x08246046` connects class 9 from layer 0 to 1
+  and class 10 back to 0. The port uses its existing single-door route,
+  not a direct hit across floors. A separate controlled check exercises
+  both directions, contact and save boundaries with the same four bodies.
+- **Exit.** `pos_AMU_DUNGEON_02_raus` has DefPos operands
+  `(2575,4796,0,1)`. The zero is the radius, not the floor. The destination
+  fails the ground query but passes on the first child of parent 595415.
+  The Teleport handler `0x0829e54a` forwards the layer to `0x081a08ea`.
+  Trigger 1811 selects mask 2 on arrival and mask 1 on departure. The
+  hero retained support 595416 on a fresh load, then stepped outside and
+  crossed `qk_34_1` to target the second keeper at (6038,5986).
+
 ## Underworld Quest 37 to 41
 
 **Dwarf, single player, December 21.** In tree 20, `od_fisban` writes the
@@ -896,6 +983,37 @@ The reply sets the compass to the live type 365 at (3141,91). The next
 callback, `od_keydemon`, executes `Gewinn(127,20,5)` at 81649 **before**
 granting the key. Linux `0x082c72ba` reseeds and has separate gold, XP
 and item paths. Skipping the reward to reach the key would change state.
+
+## Underworld Quest 41 to 51
+
+**Dwarf, single player, first main-route reward only.** The active quest
+guard (`0x0825d704`) precedes the award. For the mask, level and tier at
+81649, gold is `(floor(hero level / 2) + 1) × 600`. The sector's low
+and high levels supply `floor((low + high) / 2)`. Add two and multiply by
+200 for base XP, before difficulty and level scaling. The prepared level
+29 Dwarf in a sector with band 41–70 receives 9,000 gold and
+11,400 script XP. The combat award is separate.
+
+The first set counter cannot exceed a draw in 1–56. Equipment picks still
+consume draws and can reserve temporary references. Mask bit `0x40`
+replaces their result with the class selector (`0x0824b59e`), which rolls
+the common pool before the Dwarf table at `0x086ec6f8`. The two Linux
+images agree on its 64 bytes. The rune lies 40 native units ahead of the
+hero, not at the corpse. `CreateObj` at 81704 separately adds key 4611
+with resource 17830 to the main quest list. The check rejects an altered
+key marker without paying the script reward and verifies no second payment
+after reload. Shared random state, later set bonuses, high levels and other
+profiles remain unverified.
+
+Lareniar’s reply offers autosave 09 and restores his shop. Shaddar's
+reply offers autosave 10 and creates Ninocaur. The Dwarf sight branch
+requests the non-daemon line. The seventh glyph at 82553 belongs to the
+corpse; its handle also names the earlier portal. Taking it enables the
+rectangle at (5967,5673)–(5969,5676). The gate leads to a fourth Sakkara
+with the same handle but a new actor. The eighth glyph at 83302 instead
+uses `CPOS:HERO`. It returns the party and rebinds Shaddar. His reply calls
+`enable_pong_sports` before closing Quest 43. The optional merchant and
+both portals survive the transition to Valor’s Quest 51.
 
 ## Open
 
