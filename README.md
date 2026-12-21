@@ -82,13 +82,14 @@ sqlite3 -readonly progress/openheilig-relations.sqlite \
 The result is `824 → 678 → 677`. These are script references, not proof
 that a particular playthrough reached the trader. See the [export and query guide](https://github.com/openheilig/tools#portable-relations-database).
 
-Compressed SHA-256: `07343fe261d4bb86b0d080a180e00fc1ad923395b71a6bc895385f68c164ff31`
+Compressed SHA-256: `20a279b929378969c029dca0f6e8f9ee5880770a1342c24b35cf49c1ad12fe98`
 
 ## Project status and evidence coverage
 
 **December 2026 · playable early alpha.** Ordinary play reached Ancaria
-Quest 44 as a Seraphim. A Dwarf continuation through [the pirate camp](formats/script-bytecode.md#underworld-quest-32)
-reached Quest 33 and reloaded the navigator rescue. The Seraphim opening exercises dialogue, quests, combat,
+Quest 44 as a Seraphim. A Dwarf continuation through [the navigator rescue](formats/script-bytecode.md#underworld-quest-33-and-the-two-ships)
+reached Quest 34 and reloaded Captain Vernon's amulet hunt.
+The Seraphim opening exercises dialogue, quests, combat,
 generated loot, equipment and Save/Load/Continue.
 
 The prepared Godot 4.8 check now follows [the key demon and final glyphs](formats/script-bytecode.md#underworld-quest-41-to-51)

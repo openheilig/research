@@ -888,6 +888,47 @@ started the navigator rescue. A fresh load retained all twelve deaths and
 the Quest 33 target (3173,4483). This verifies a port route, not a native
 comparison.
 
+## Underworld Quest 33 and the two ships
+
+The rescue compass switches at the pier, **before** the rowboat trigger.
+The Dwarf's `OMO33trg_qkompass_hq_33` points to the queen. The single-cell
+rectangle at (3173,4478) separately dispatches FunkCode 19642 and lands at
+(3037,5147). On the return leg the escort threshold is (3039,5148), one
+cell before the boat at (3039,5149). These are not interchangeable.
+
+`CreateNPC` at 76607 binds type 348, group 3301, death handler `od_3301`
+and level operand 1000. The island checkpoint has a level-one queen.
+She can take the same low-confidence idle branch as the pirate group.
+Unlike all four pirate bodies, her model has gesture 180. Rest 166 and
+gestures 181–192 are absent. At `0x081a2336`, after the one-in-ten rest
+branch, an even draw selects the gesture search. Only available slots
+consume another draw. An odd draw for 180 selects it for one repetition;
+an even one leaves the absent rest selected and the old control in place.
+
+The secondary handler `0x08195b34` has a stack warning. Its 101/102 branches
+suggest a 0.25 nominal blend, movement speed from `0x0821efd6`, no pickup
+multiplier, and a wait for promotion before the 0.2-second end margin.
+The port checks a saved blend, release and the no-gesture alternative.
+This is inferred timing, not a frame comparison. A gameplay run resumed
+on the north beach, defeated the queen and reloaded with the compass on
+the freed navigator, not yet a follower.
+
+The larger ship at (3215,4462)–(3216,4465) uses **six records**, not a
+plain teleport. Quest 34 sets bit zero of `thomas_hilfsbit` at 78850.
+The condition at 19722 gates the Vernon compass (19747) and reset (19767).
+The teleport at 19801 follows the branch and always runs. Before Quest 34
+the ship therefore carries the party to (2718,4970) without inventing a
+Vernon objective. The return ship at x=2720 lands at (3218,4462). The
+next outbound trip must not replace an active amulet objective.
+
+Both initial states were exercised with gameplay inputs from separate
+quicksaves. On the rescue route, Cook joined through `btn_ok_wilfotony_hq_33c`.
+The two adjacent triggers fired in order, and both passengers returned.
+Percy's `eq_33` released Cook and wrote `uw_autosave_07`. The next boarding
+cleared the bit and set the objective to Vernon at (2696,4981). Accepting
+his offer redirected it to the first keeper at (6297,5921). Repeat boarding
+after acceptance is covered separately in the prepared test.
+
 ## Underworld Quest 37 to 41
 
 **Dwarf, single player, December 21.** In tree 20, `od_fisban` writes the
