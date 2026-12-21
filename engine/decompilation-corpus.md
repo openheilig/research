@@ -35,17 +35,17 @@ manifest/header/summary joins, availability, warnings and a targeted repair
 queue. `decompile_dump.py` now rejects null/empty returns and records truthful
 statuses/exit codes. Original corpora are preserved, not rewritten as green.
 
-## Private index · 2026-12-19
+## Private index · 2026-12-21
 
-The private index preserves all eight original manifests, 1,082 annotations
-and 174,744 lexical edges. Its **35 variants beyond the originals** are 22
-recovery supplements (including three truncated demo records), eight
-December 17 dispatch/group/NPCstate notes and five December 19 mount-related
-notes. The latter index the resource operand, relation 1384 reader and
-writer, level writer and NPCstate branch. The branch has two dated notes
-for one owner. None of the notes replaces original pseudocode or establishes
-a live identity. See the [portable index](../README.md#portable-relations-database)
-and the [script evidence](../formats/script-bytecode.md#underworld-quest-32).
+All eight original manifests, 1,082 annotations and 174,744 lexical edges
+remain intact. The **43 variants beyond the originals** comprise 22 recovery
+supplements (including three truncated demo records), eight December 17
+dispatch/group/NPCstate notes, five December 19 mount notes and eight
+December 21 notes on the [Dwarf's Chapter Four handoff](../formats/script-bytecode.md#underworld-quest-37-to-41).
+These notes describe service flags, gate state, placement and the reward
+boundary. They neither replace original pseudocode nor establish a live
+identity. The [portable index](../README.md#portable-relations-database)
+contains variant metadata, not the underlying bodies.
 
 ## The builds
 
