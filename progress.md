@@ -8,7 +8,7 @@ Generated 2026-12-21 · binary checks run
 
 ## Evidence inventories
 
-S/I versions **3/1** · snapshot `f07c0fc1625e` · 2026-12-21
+S/I versions **3/1** · snapshot `b58421760b69` · 2026-12-21
 
 These are **documented lower bounds**, not estimates of game completion. Supported counts include inferred assessments. Reviewed counts are separate. A dash means no denominator. Unmapped owners stay in the global total.
 
@@ -52,7 +52,7 @@ Inferred finding categories (one per log entry): correction: 175, implementation
 
 Source files: assessment registry: 7, build comparison: 5, correction: 1, design: 1, engine study: 7, experiment: 2, findings: 1, format study: 12, generated catalogue: 11, index: 6, method: 4, native investigation: 15, open questions: 1, proposal: 2.
 
-Indexed units: assessment: 297, balance consumer: 348, balance field: 361, balance offset: 361, citation review: 179, combat art: 152, compiler keyword: 120, cross-build role: 6, dialogue: 1,026, dispatch case: 124, finding: 1,708, later reading: 10, method: 259, opcode profile: 254, prose: 4,562, resource comparison: 8, script API: 62, setting: 56, skill family: 32, topic: 8.
+Indexed units: assessment: 297, balance consumer: 348, balance field: 361, balance offset: 361, citation review: 179, combat art: 152, compiler keyword: 120, cross-build role: 6, dialogue: 1,026, dispatch case: 124, finding: 1,708, later reading: 10, method: 259, opcode profile: 254, prose: 4,563, resource comparison: 8, script API: 62, setting: 56, skill family: 32, topic: 8.
 
 2,001 references to log IDs. Finding signals (overlapping, not verdicts): correction: 356, descriptive: 139, empty: 2, implementation: 476, negative: 855, open: 547, profile: 119, proposal: 434, runtime: 417, static: 389, verification: 701.
 
@@ -110,13 +110,13 @@ This counts hash-matched files across the three private integrations, including 
 
 ### Source resolution
 
-**7,917 source mentions** at the 2026-12-21 index snapshot. Status and category count the same mentions. Neither adds S/I credit.
+**7,920 source mentions** at the 2026-12-21 index snapshot. Status and category count the same mentions. Neither adds S/I credit.
 
 Queue: 137 of 877 distinct declared evidence paths need review. Counted 595 mirrored mentions once. This snapshot includes logs, text and directories omitted by earlier filename scans. Examples are not dependencies.
 
-Status: ambiguous 37 · archived 99 · example 13 · external 174 · generated 3 · historical 2,105 · inferred 1,134 · missing 3 · retail 41 · unresolved 1,195 · verified 3,113
+Status: ambiguous 37 · archived 99 · example 13 · external 177 · generated 3 · historical 2,105 · inferred 1,134 · missing 3 · retail 41 · unresolved 1,195 · verified 3,113
 
-Category: ambiguous 11 · archived 99 · debug-name 55 · example 13 · external 174 · git-path 63 · historical 1,994 · inferred 1,059 · local-directory 1 · missing 3 · outside-scope 21 · retail 41 · retained-scratch 18 · rtti-export 9 · run-digest 2 · run-relative 66 · stale-anchor 7 · unbound-artifact 554 · unbound-basename 348 · unbound-digest 2 · unbound-path 121 · unverified-scratch 142 · verified 3,111 · withdrawn-export 3
+Category: ambiguous 11 · archived 99 · debug-name 55 · example 13 · external 177 · git-path 63 · historical 1,994 · inferred 1,059 · local-directory 1 · missing 3 · outside-scope 21 · retail 41 · retained-scratch 18 · rtti-export 9 · run-digest 2 · run-relative 66 · stale-anchor 7 · unbound-artifact 554 · unbound-basename 348 · unbound-digest 2 · unbound-path 121 · unverified-scratch 142 · verified 3,111 · withdrawn-export 3
 
 
 ### Armalion evidence rechecks
@@ -172,7 +172,7 @@ Compare within a version. A version change can add units without a regression. F
 | 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
-| 2026-12-20 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
+| 2026-12-21 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-21 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-21 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 
