@@ -15,10 +15,18 @@ The port requires **Godot 4.8 stable**.
 Search by name or ID, follow references and compare builds without downloading the archive.
 
 [Download the sanitized SQLite snapshot](progress/openheilig-relations.sqlite.gz)
-(32 MiB compressed, 110 MiB unpacked). The 36 tables connect native references,
+(34 MiB compressed, 117 MiB unpacked). The 39 tables connect native references,
 research assessments and game data. The `labels` table pairs names with IDs
 and their scope, such as a quest tree or character model. The snapshot
 excludes local paths, dialogue, books, code bodies and raw evidence.
+
+Version 5 links 473 [creature types](https://oh.rlinev.ru/relationsdb/creatures),
+4,883 [equipment descriptors](https://oh.rlinev.ru/relationsdb/equipment)
+and 99,560 [NPC references](https://oh.rlinev.ru/relationsdb/npcs) to the asset catalogue.
+References identify script sites by tree, file and offset, not unique characters or live spawns.
+[Fading Spirit](https://oh.rlinev.ru/relationsdb/creatures?id=125) uses skin
+8041 in place of its model’s default 8040. A texture’s reverse links distinguish
+model defaults from the types that actually select them in the catalogue.
 
 Version 4 adds 1,574 models, 25,538 textures and 2,264 model-scoped materials.
 Follow [GLADIATOR.GRN](https://oh.rlinev.ru/relationsdb/models?id=589) through
@@ -60,7 +68,7 @@ sqlite3 -readonly progress/openheilig-relations.sqlite \
 The result is `824 → 678 → 677`. These are script references, not proof
 that a particular playthrough reached the trader. See the [export and query guide](https://github.com/openheilig/tools#portable-relations-database).
 
-Compressed SHA-256: `e0a78208fc59a7514465fe1861e6c3a6eceaaee24e9df55a9647f8c85fe85900`
+Compressed SHA-256: `93ca30a1f0a713799f9f588ba992b0a172335b9f8698cce6360efafdf10e9d33`
 
 ## Project status and evidence coverage
 
