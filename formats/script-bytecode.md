@@ -929,6 +929,33 @@ cleared the bit and set the objective to Vernon at (2696,4981). Accepting
 his offer redirected it to the first keeper at (6297,5921). Repeat boarding
 after acceptance is covered separately in the prepared test.
 
+## Underworld Quest 34 crypts
+
+The Dwarf takes the three amulet pieces in **dungeon order 02, 03, 01**.
+Vernon's acceptance at 77353 creates the first keeper at (6297,5921).
+The first two Take callbacks create the next keeper and mark the way out.
+Each exterior rectangle then points to its keeper and deletes itself.
+The third callback rebinds Vernon. The ordinary controls follow the same
+route as the prepared check; they also exercise pursuit and floor changes.
+
+Two independent failures appeared on the first round trip:
+
+- **Entry.** The Dwarf stepped onto the doorway at (2576,4797) with
+  pirates in pursuit. All four pursuer types 178–181 are category 3,
+  class 5, unmounted and unlinked in the approach save. The category
+  test at `0x081369a2` and horse exclusion at `0x08136a78` admit them
+  in `0x0811577a`. `0x08246046` connects class 9 from layer 0 to 1
+  and class 10 back to 0. The port uses its existing single-door route,
+  not a direct hit across floors. A separate controlled check exercises
+  both directions, contact and save boundaries with the same four bodies.
+- **Exit.** `pos_AMU_DUNGEON_02_raus` has DefPos operands
+  `(2575,4796,0,1)`. The zero is the radius, not the floor. The destination
+  fails the ground query but passes on the first child of parent 595415.
+  The Teleport handler `0x0829e54a` forwards the layer to `0x081a08ea`.
+  Trigger 1811 selects mask 2 on arrival and mask 1 on departure. The
+  hero retained support 595416 on a fresh load, then stepped outside and
+  crossed `qk_34_1` to target the second keeper at (6038,5986).
+
 ## Underworld Quest 37 to 41
 
 **Dwarf, single player, December 21.** In tree 20, `od_fisban` writes the
