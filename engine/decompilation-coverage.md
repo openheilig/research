@@ -15,7 +15,7 @@ Agreement on those counts does not rerun the call-target census or establish
 what any function does. The [original export audit](decompilation-corpus.md)
 measures something else: pseudocode availability across eight builds.
 
-**December 19 reconciliation.** The [supplements](decompilation-corpus.md#private-index--2026-12-19)
+**December 21 reconciliation.** The [supplements](decompilation-corpus.md#private-index--2026-12-21)
 describe existing owners, not new call targets. The original 2,413/13,716
 identity result and zero behavioural confirmations remain the dated baseline.
 The [dashboard](../progress.md) checks the installed image's
