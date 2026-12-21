@@ -869,6 +869,34 @@ ends Quest 32. See [findings 1715 and 1716](../log/autoresearch-results.tsv)
 and [owner supplements](../engine/decompilation-corpus.md). Decode and
 runtime execution remain distinct.
 
+## Underworld Quest 37 to 41
+
+**Dwarf, single player, December 21.** In tree 20, `od_fisban` writes the
+journal and drops type 4944 at the dying actor (`FunkCode` 80363), not
+at the hero. `ot_glyphe_hq_37` registers `trg_eq_37` at 80447. Its corners
+are reversed: the inclusive ground rectangle spans (6243,157) to (6245,159).
+The compass points back to (6244,158). Taking the glyph does not end the
+quest. Entering the rectangle updates the journal, targets the destination
+gate with a zero vector, clears the compass and ends Quest 37. The exit
+removes the rectangle and sets up Quest 41 directly. The reverse route
+in the setup hook is multiplayer-only.
+
+Lareniar keeps his original actor reference. NPCstate 60148 made him a
+trader after Quest 12. At 81892 marker 67 removes the service before 81908
+binds his Chapter Four dialogue. The Linux reader `0x08294750` maps markers
+36 and 67 to different request words; `0x0824f354` sets bit `0x2000` at
++512 for trade and clears the service mask `0x4007000` on the return.
+The requested destination (2489,425) was blocked in the mounted check.
+The ordinary nonhero retry branch of `0x0829e54a` draws Y before X up to
+15 times within three cells, then layer, Y and X up to 25 times within
+six. The engine stages draws after the key demon birth and accepts only
+ground landings. The resulting location is not a retail RNG comparison.
+
+The reply sets the compass to the live type 365 at (3141,91). The next
+callback, `od_keydemon`, executes `Gewinn(127,20,5)` at 81649 **before**
+granting the key. Linux `0x082c72ba` reseeds and has separate gold, XP
+and item paths. Skipping the reward to reach the key would change state.
+
 ## Open
 
 The framing is closed. The compiler tables name 120 of 141 opcodes. For
