@@ -100,7 +100,7 @@ sqlite3 -readonly progress/openheilig-relations.sqlite \
 The result is `824 → 678 → 677`. These are script references, not proof
 that a particular playthrough reached the trader. See the [export and query guide](https://github.com/openheilig/tools#portable-relations-database).
 
-Compressed SHA-256: `20a279b929378969c029dca0f6e8f9ee5880770a1342c24b35cf49c1ad12fe98`
+Compressed SHA-256: `d08f22abdb7de5421c71cb64f51f7b1a0a0b43a7fd72dd79fc10797dce061263`
 
 ## Coverage
 
