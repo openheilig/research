@@ -6,7 +6,7 @@
 Read the format guides, follow a script across the game data or check what
 the Godot port reproduces. You don’t need an installation to browse the findings.
 
-[Status](#status) · [Screenshots](#screenshots) · [Start here](#start-here) · [Browse the database](#portable-relations-database) · [Coverage](#coverage) · [Layout](#layout)
+[Status](#status) · [Progress](#progress) · [Start here](#start-here) · [Browse the database](#portable-relations-database) · [Coverage](#coverage) · [Layout](#layout)
 
 ## Status
 
@@ -19,28 +19,18 @@ A recovered function is not necessarily understood, implemented or verified in p
 | What does the original engine do with it? | [Engine findings](engine/README.md) |
 | What still needs a comparison? | [Open questions](open-questions.md) |
 
-## Screenshots
+## Progress
 
-**Follow a quest.** The Dwarf’s pirate camp calls a regional setup routine.
-The two offsets below lead from that routine to the horse trader.
-[Run the query](#query-with-sqlite) against the same snapshot.
+[![Coverage of source recovery, engine implementation and comparisons with the original game](progress/progress.png)](progress.md)
 
-![Quest call chain from procedure 824 through 678 to 677](https://raw.githubusercontent.com/openheilig/engine/main/docs/screenshots/explorer-quest.png)
-
-<details>
-<summary><strong>Compare builds</strong> — follow a movement rule from Linux to Windows.</summary>
-
-![Stair command references and corresponding Windows addresses](https://raw.githubusercontent.com/openheilig/engine/main/docs/screenshots/explorer-references.png)
-
-The [grading method](engine/progress-method.md) explains why a matching
-address or a text reference alone cannot establish equivalent behavior.
-
-</details>
+[Read the grading method](engine/progress-method.md) or
+[see the full results](progress.md#inventory-history).
 
 ## Portable relations database
 
-[Browse the database online](https://oh.rlinev.ru/relationsdb/) in **Research Explorer**.
-Search by name or ID, follow references and compare builds without downloading the archive.
+[Open Research Explorer](https://oh.rlinev.ru/relationsdb/) or
+[take the screenshot tour](https://github.com/openheilig/tools#screenshots).
+You can also [trace the Dwarf’s pirate camp setup with SQL](#query-with-sqlite).
 
 [Download the sanitized SQLite snapshot](progress/openheilig-relations.sqlite.gz)
 (34 MiB compressed, 119 MiB unpacked). The 40 tables connect native references,
