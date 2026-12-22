@@ -70,3 +70,24 @@ equivalence for these recorded frames on this backend, not for untested
 scenes or devices. The summed terrain-draw GPU durations did not show a
 repeatable improvement. They do not measure CPU rebuilds or end-to-end frame
 time. Keep discard out of the production renderer on this evidence.
+
+## What this rules out for [Research #2](https://github.com/openheilig/research/issues/2)
+
+The shader experiment tested transparent fragments, **not** early depth
+ordering. Reordering overlapping translucent sprites can change the visible
+result. A candidate needs identical draw inputs, a full-frame comparison
+and a repeatable timing gain before replacing the current painter order.
+
+The Godot 4.8 Linux package also sampled 360 live frames after 120 warmup
+frames at 1024×768 (Forward+, Vulkan, RTX 5070 Ti Laptop, Xvfb, Dummy audio,
+fresh application caches, no fixed FPS). Wall time was 26.91 ms median,
+33.78 ms p95, 39.93 ms p99 and 44.12 ms maximum. Floor synchronization
+took 5.09 ms p95. The measured rig mesh decode and surface submission
+counters were both zero throughout the window. That gives no evidence for
+parallel mesh loading as a fix for this slowdown. It says nothing about
+pose evaluation, SIMD throughput or the cost of loading a new sector.
+
+The live click selected ground rather than the novice. This is a walking
+sample, not a timed quest run, a GPU profile or a comparison with another
+engine. It misses the frame budget and does not justify changing resolution,
+lighting or asset readers to meet it.
