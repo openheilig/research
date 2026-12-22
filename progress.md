@@ -8,7 +8,7 @@ Generated 2026-12-22 · binary checks run
 
 ## Evidence inventories
 
-S/I versions **4/4** · snapshot `24ac75bdd9da` · 2026-12-22
+S/I versions **4/4** · snapshot `0733e2ee21a8` · 2026-12-22
 
 These are **documented lower bounds**, not estimates of game completion. Supported counts include inferred assessments. Reviewed counts are separate. A dash means no denominator. Unmapped owners stay in the global total.
 
@@ -114,9 +114,9 @@ This counts hash-matched files across the three private integrations, including 
 
 Queue: 137 of 892 distinct declared evidence paths need review. Counted 603 mirrored mentions once. This snapshot includes logs, text and directories omitted by earlier filename scans. Examples are not dependencies.
 
-Status: ambiguous 47 · archived 96 · example 11 · external 138 · generated 3 · historical 2,000 · inferred 1,090 · missing 6 · retail 39 · unresolved 1,177 · verified 2,588
+Status: ambiguous 47 · archived 96 · example 11 · external 138 · generated 3 · historical 2,000 · inferred 1,090 · missing 6 · retail 39 · unresolved 1,175 · verified 2,590
 
-Category: ambiguous 3 · archived 96 · debug-name 55 · example 11 · external 138 · git-path 94 · historical 1,860 · inferred 1,015 · local-directory 1 · missing 6 · outside-scope 25 · retail 39 · retained-scratch 34 · rtti-export 9 · run-digest 2 · run-relative 66 · stale-anchor 7 · unbound-artifact 536 · unbound-basename 325 · unbound-digest 2 · unbound-path 140 · unverified-scratch 142 · verified 2,586 · withdrawn-export 3
+Category: ambiguous 3 · archived 96 · debug-name 55 · example 11 · external 138 · git-path 94 · historical 1,860 · inferred 1,015 · local-directory 1 · missing 6 · outside-scope 25 · retail 39 · retained-scratch 34 · rtti-export 9 · run-digest 2 · run-relative 66 · stale-anchor 7 · unbound-artifact 536 · unbound-basename 325 · unbound-digest 2 · unbound-path 138 · unverified-scratch 142 · verified 2,588 · withdrawn-export 3
 
 
 ### Armalion evidence rechecks
@@ -163,7 +163,6 @@ Compare within a version. A version change can add units without a regression. F
 
 | Date | S/I versions | S1a+ | S1b+ | S3+ | S4+ | S5+ | I2+ | I3+ | I4+ | I5 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-21 | 3/2 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 55/66 (83.3%) | 22/66 (33.3%) | 13/66 (19.7%) | 0/66 (0%) |
 | 2026-12-21 | 4/3 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 56/67 (83.6%) | 23/67 (34.3%) | 13/67 (19.4%) | 0/67 (0%) |
 | 2026-12-21 | 4/3 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 56/67 (83.6%) | 23/67 (34.3%) | 13/67 (19.4%) | 0/67 (0%) |
 | 2026-12-21 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
@@ -175,14 +174,13 @@ Compare within a version. A version change can add units without a regression. F
 | 2026-12-22 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
 | 2026-12-22 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
 | 2026-12-22 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 25/68 (36.8%) | 15/68 (22.1%) | 0/68 (0%) |
+| 2026-12-22 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 25/68 (36.8%) | 15/68 (22.1%) | 0/68 (0%) |
 
 Changes since the previous snapshot (supported counts, not percentage points):
 
 | System | Eligible owners | S3+ | S4+ | S5+ | Behaviours | I2+ | I3+ | I4+ | I5 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| all | +0 | +0 | +0 | +0 | +0 | +0 | +1 | +2 | +0 |
-| campaigns | +0 | +0 | +0 | +0 | +0 | +0 | +0 | +1 | +0 |
-| movement | +0 | +0 | +0 | +0 | +0 | +0 | +1 | +1 | +0 |
+| all | +0 | +0 | +0 | +0 | +0 | +0 | +0 | +0 | +0 |
 
 ## Source recovery · eight retained builds
 
