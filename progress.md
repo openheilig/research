@@ -1,6 +1,6 @@
 # OpenHeilig — recovery, implementation and retail parity
 
-Generated 2026-12-21 · binary checks run
+Generated 2026-12-22 · binary checks run
 
 **The retained inventory is accounted for. The game is not finished.** The 17.6% figure measures recovered Linux callable identities in August, not overall progress.
 
@@ -8,7 +8,7 @@ Generated 2026-12-21 · binary checks run
 
 ## Evidence inventories
 
-S/I versions **4/4** · snapshot `a13117daf7be` · 2026-12-21
+S/I versions **4/4** · snapshot `26da80dfc7d4` · 2026-12-22
 
 These are **documented lower bounds**, not estimates of game completion. Supported counts include inferred assessments. Reviewed counts are separate. A dash means no denominator. Unmapped owners stay in the global total.
 
@@ -60,11 +60,11 @@ Indexed units: assessment: 302, balance consumer: 348, balance field: 361, balan
 
 Balance keys: 343 with file offset and global, 18 offset only, 5 global only.
 
-Finding topics (overlapping): ai: 56, arts: 250, audio: 115, build: 365, campaigns: 545, characters: 1,094, combat: 379, execution: 368, format: 1,010, identity: 284, items: 424, lifetime: 158, method: 871, mounts: 44, movement: 805, npcs: 353, platform: 564, rendering: 1,028, saves: 388, tooling: 792, ui: 366, world: 752.
+Finding topics (overlapping): ai: 56, arts: 250, audio: 115, build: 365, campaigns: 545, characters: 1,094, combat: 379, execution: 368, format: 1,010, identity: 284, items: 424, lifetime: 158, method: 871, mounts: 44, movement: 805, npcs: 353, platform: 565, rendering: 1,028, saves: 388, tooling: 792, ui: 366, world: 752.
 
 </details>
 
-Code references: interior: 1,590, start: 894, unresolved: 619. 549 distinct candidate Linux owners. An address inside a span is not an entry point or proof that the builds match.
+Code references: interior: 1,593, start: 894, unresolved: 619. 549 distinct candidate Linux owners. An address inside a span is not an entry point or proof that the builds match.
 
 See [classification rules](engine/progress-method.md#corpus-classification) and the [findings log](log/README.md).
 
@@ -104,13 +104,13 @@ S columns count assigned native owners, not every function a subsystem might nee
 
 ### Graft file coverage
 
-**1,539/1,539 (100%)** eligible files at the 2026-12-21 index snapshot. engine 1,232/1,232 · research 83/83 · tools 224/224.
+**1,539/1,539 (100%)** eligible files at the 2026-12-22 index snapshot. engine 1,232/1,232 · research 83/83 · tools 224/224.
 
 This counts hash-matched files across the three private integrations, including metadata-only records. It excludes the separate private allowlist. It does not measure resolved links, native ownership, understanding or parity. Run `./doctor graft` for live coverage.
 
 ### Source resolution
 
-**7,195 source mentions** at the 2026-12-21 index snapshot. Status and category count the same mentions. Neither adds S/I credit.
+**7,195 source mentions** at the 2026-12-22 index snapshot. Status and category count the same mentions. Neither adds S/I credit.
 
 Queue: 137 of 892 distinct declared evidence paths need review. Counted 603 mirrored mentions once. This snapshot includes logs, text and directories omitted by earlier filename scans. Examples are not dependencies.
 
@@ -163,7 +163,6 @@ Compare within a version. A version change can add units without a regression. F
 
 | Date | S/I versions | S1a+ | S1b+ | S3+ | S4+ | S5+ | I2+ | I3+ | I4+ | I5 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-12-21 | 3/1 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 54/65 (83.1%) | 22/65 (33.8%) | 13/65 (20.0%) | 0/65 (0%) |
 | 2026-12-21 | 3/2 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 55/66 (83.3%) | 22/66 (33.3%) | 13/66 (19.7%) | 0/66 (0%) |
 | 2026-12-21 | 3/2 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 55/66 (83.3%) | 22/66 (33.3%) | 13/66 (19.7%) | 0/66 (0%) |
 | 2026-12-21 | 3/2 | 2,844/14,740 | 469/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 55/66 (83.3%) | 22/66 (33.3%) | 13/66 (19.7%) | 0/66 (0%) |
@@ -175,6 +174,7 @@ Compare within a version. A version change can add units without a regression. F
 | 2026-12-21 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
 | 2026-12-21 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
 | 2026-12-21 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
+| 2026-12-22 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
 
 Changes since the previous snapshot (supported counts, not percentage points):
 
@@ -293,7 +293,7 @@ pseudocode or semantic recovery.
 
 ## Binary checks · static file measurements, not gameplay
 
-Run 2026-12-21 against `sacred` (sha256 `8784ae11f876d1c7…`):
+Run 2026-12-22 against `sacred` (sha256 `8784ae11f876d1c7…`):
 
 | Oracle | Live | Recorded | Status | Note |
 |---|---:|---:|---|---|
@@ -312,6 +312,7 @@ All live oracles agree with the recorded expectations.
 | 2026-12-19 | `8784ae11f876…` | 8,530 | 318 | 130 | none |
 | 2026-12-20 | `8784ae11f876…` | 8,530 | 318 | 130 | none |
 | 2026-12-21 | `8784ae11f876…` | 8,530 | 318 | 130 | none |
+| 2026-12-22 | `8784ae11f876…` | 8,530 | 318 | 130 | none |
 
 Full history: [`progress-history.json`](progress/progress-history.json).
 

@@ -151,7 +151,7 @@ inheritance edges or method behaviour.
 ## Regenerating
 
 ```
-venv=~/.claude/plugins/cache/mrexodia/ida-pro-mcp/0.1.0/.venv/bin/python
+venv=${IDALIB_PYTHON:-python3}
 $venv analysis/tools/binary/decompile_dump.py <binary> <outdir>        # 40 s … 7.7 min
 $venv analysis/tools/binary/extract_vftables_idalib.py <binary> <outdir>/vftables.tsv
 /usr/bin/python3 analysis/tools/binary/assert_names.py install/sacred > <outdir>/assert-names.tsv

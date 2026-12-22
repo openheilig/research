@@ -1090,7 +1090,7 @@ built against OBSERVED operand shapes with real samples as test fixtures;
 115 and 100 first need their handlers pointed at in the decompiler (the
 profiles bound what a correct implementation must accept, not what it
 must do). The engine's ScriptVM now decodes all of this exactly
-(commit 2f2994e, finding 1294).
+(commit c759a88, finding 1294).
 
 ## The dispatcher is two-stage, and the second stage is keyed on the LAST TAG
 ## (2026-09-30, completed)
