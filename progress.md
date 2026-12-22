@@ -8,7 +8,7 @@ Generated 2026-12-22 · binary checks run
 
 ## Evidence inventories
 
-S/I versions **4/4** · snapshot `3667a3e7e5a0` · 2026-12-22
+S/I versions **4/4** · snapshot `3deaae6542d2` · 2026-12-22
 
 These are **documented lower bounds**, not estimates of game completion. Supported counts include inferred assessments. Reviewed counts are separate. A dash means no denominator. Unmapped owners stay in the global total.
 
@@ -114,9 +114,9 @@ This counts hash-matched files across the three private integrations, including 
 
 Queue: 137 of 892 distinct declared evidence paths need review. Counted 603 mirrored mentions once. This snapshot includes logs, text and directories omitted by earlier filename scans. Examples are not dependencies.
 
-Status: ambiguous 48 · archived 96 · example 11 · external 138 · generated 3 · historical 2,002 · inferred 1,090 · missing 6 · retail 39 · unresolved 1,175 · verified 2,590
+Status: ambiguous 47 · archived 96 · example 11 · external 138 · generated 3 · historical 2,003 · inferred 1,090 · missing 6 · retail 39 · unresolved 1,175 · verified 2,590
 
-Category: ambiguous 4 · archived 96 · debug-name 55 · example 11 · external 138 · git-path 94 · historical 1,861 · inferred 1,015 · local-directory 1 · missing 6 · outside-scope 25 · retail 39 · retained-scratch 35 · rtti-export 9 · run-digest 2 · run-relative 66 · stale-anchor 7 · unbound-artifact 537 · unbound-basename 324 · unbound-digest 2 · unbound-path 138 · unverified-scratch 142 · verified 2,588 · withdrawn-export 3
+Category: ambiguous 3 · archived 96 · debug-name 55 · example 11 · external 138 · git-path 94 · historical 1,862 · inferred 1,015 · local-directory 1 · missing 6 · outside-scope 25 · retail 39 · retained-scratch 35 · rtti-export 9 · run-digest 2 · run-relative 66 · stale-anchor 7 · unbound-artifact 536 · unbound-basename 325 · unbound-digest 2 · unbound-path 138 · unverified-scratch 142 · verified 2,588 · withdrawn-export 3
 
 
 ### Armalion evidence rechecks
@@ -167,10 +167,10 @@ Compare within a version. A version change can add units without a regression. F
 | 2026-12-21 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
 | 2026-12-21 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
 | 2026-12-21 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
-| 2026-12-21 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
 | 2026-12-22 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
 | 2026-12-22 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
 | 2026-12-22 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
+| 2026-12-22 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 25/68 (36.8%) | 15/68 (22.1%) | 0/68 (0%) |
 | 2026-12-22 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 25/68 (36.8%) | 15/68 (22.1%) | 0/68 (0%) |
 | 2026-12-22 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 25/68 (36.8%) | 15/68 (22.1%) | 0/68 (0%) |
 | 2026-12-22 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 25/68 (36.8%) | 15/68 (22.1%) | 0/68 (0%) |
