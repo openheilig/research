@@ -46,5 +46,17 @@
    "assert_names": 130
   },
   "drift": []
+ },
+ {
+  "date": "2026-12-22",
+  "sha256": "8784ae11f876d1c7aeb2f9afeb4d721c8c6ac0c1788ac71b5d817095812528a4",
+  "live": {
+   "sha256": "8784ae11f876d1c7aeb2f9afeb4d721c8c6ac0c1788ac71b5d817095812528a4",
+   "ehframe_frames": 8530,
+   "vtable_classes": 318,
+   "vtable_slots_raw": 3136,
+   "assert_names": 130
+  },
+  "drift": []
  }
 ]
