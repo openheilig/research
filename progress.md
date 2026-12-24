@@ -1,6 +1,6 @@
 # OpenHeilig — recovery, implementation and retail parity
 
-Generated 2026-12-22 · binary checks run
+Generated 2026-12-24 · binary checks run
 
 **The retained inventory is accounted for. The game is not finished.** The 17.6% figure measures recovered Linux callable identities in August, not overall progress.
 
@@ -8,7 +8,7 @@ Generated 2026-12-22 · binary checks run
 
 ## Evidence inventories
 
-S/I versions **4/4** · snapshot `3deaae6542d2` · 2026-12-22
+S/I versions **4/4** · snapshot `335aec9a7c4f` · 2026-12-24
 
 These are **documented lower bounds**, not estimates of game completion. Supported counts include inferred assessments. Reviewed counts are separate. A dash means no denominator. Unmapped owners stay in the global total.
 
@@ -166,7 +166,6 @@ Compare within a version. A version change can add units without a regression. F
 | 2026-12-21 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
 | 2026-12-21 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
 | 2026-12-21 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
-| 2026-12-21 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
 | 2026-12-22 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
 | 2026-12-22 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
 | 2026-12-22 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 24/68 (35.3%) | 13/68 (19.1%) | 0/68 (0%) |
@@ -175,6 +174,7 @@ Compare within a version. A version change can add units without a regression. F
 | 2026-12-22 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 25/68 (36.8%) | 15/68 (22.1%) | 0/68 (0%) |
 | 2026-12-22 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 25/68 (36.8%) | 15/68 (22.1%) | 0/68 (0%) |
 | 2026-12-22 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 25/68 (36.8%) | 15/68 (22.1%) | 0/68 (0%) |
+| 2026-12-24 | 4/4 | 2,848/14,740 | 473/14,740 | 17/14,740 (0.1%) | 3/14,740 (<0.1%) | 1/14,740 (<0.1%) | 57/68 (83.8%) | 25/68 (36.8%) | 15/68 (22.1%) | 0/68 (0%) |
 
 Changes since the previous snapshot (supported counts, not percentage points):
 
@@ -293,7 +293,7 @@ pseudocode or semantic recovery.
 
 ## Binary checks · static file measurements, not gameplay
 
-Run 2026-12-22 against `sacred` (sha256 `8784ae11f876d1c7…`):
+Run 2026-12-24 against `sacred` (sha256 `8784ae11f876d1c7…`):
 
 | Oracle | Live | Recorded | Status | Note |
 |---|---:|---:|---|---|
@@ -313,6 +313,7 @@ All live oracles agree with the recorded expectations.
 | 2026-12-20 | `8784ae11f876…` | 8,530 | 318 | 130 | none |
 | 2026-12-21 | `8784ae11f876…` | 8,530 | 318 | 130 | none |
 | 2026-12-22 | `8784ae11f876…` | 8,530 | 318 | 130 | none |
+| 2026-12-24 | `8784ae11f876…` | 8,530 | 318 | 130 | none |
 
 Full history: [`progress-history.json`](progress/progress-history.json).
 
